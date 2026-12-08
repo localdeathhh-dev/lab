@@ -193,7 +193,15 @@ textarea.input{min-height:80px;resize:vertical}
 .vgroup{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--surface-2)}
 .vgroup-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .vgroup-head .input{flex:1}
-.vopt{display:grid;grid-template-columns:28px 1fr 84px 84px 34px;gap:7px;align-items:center;margin-top:7px}
+.vopt{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 84px 34px;gap:7px;align-items:center;margin-top:7px}
+.vopt .input{min-width:0;width:100%}
+@media(max-width:900px){
+  .vopt{grid-template-columns:28px minmax(0,1fr) 72px 32px;row-gap:6px}
+  .vopt .vg-name{grid-column:2/4;grid-row:1}
+  .vopt .rm{grid-column:4;grid-row:1}
+  .vopt .vg-stock{grid-column:2;grid-row:2}
+  .vopt .vg-extra{grid-column:3/4;grid-row:2}
+}
 .vopt input[type="color"]{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:none;padding:0}
 .vopt .input{padding:8px 9px;font-size:12px;border-radius:9px}
 .vopt .rm{width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:15px}
@@ -296,10 +304,6 @@ textarea.input{min-height:80px;resize:vertical}
         <svg viewBox="0 0 24 24"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4L10 20l-2-1.4L6 20zM9 8h6M9 11.5h6"/></svg>
         Заказы <span class="nav-badge" id="newBadge" hidden>0</span>
       </button>
-      <button class="nav-btn" data-tab="messages">
-        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12.5h5"/></svg>
-        Сообщения <span class="nav-badge" id="msgBadge" hidden>0</span>
-      </button>
       <button class="nav-btn" data-tab="products">
         <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4zM4 7.5l8 4 8-4M12 11.5v9"/></svg>
         Товары
@@ -383,7 +387,6 @@ let lastSyncAt = 0;
 
 const TITLES = {
   orders: ['Заказы', 'Все заказы магазина'],
-  messages: ['Сообщения', 'Заявки на VIP, сервис и розыгрыши'],
   products: ['Товары', 'Каталог, цены и остатки'],
   categories: ['Категории', 'Разделы каталога'],
   banners: ['Баннеры', 'Промо на главной'],
@@ -1205,7 +1208,6 @@ function render() {
   updateBadge();
   renderHealth();
   if (tab === 'orders') renderOrders();
-  else if (tab === 'messages') renderMessages();
   else if (tab === 'products') renderProducts();
   else if (tab === 'categories') renderCategories();
   else if (tab === 'banners') renderBanners();
@@ -1502,6 +1504,28 @@ function catLabel(key) {
   const c = (data.categories || []).find(x => x.key === key);
   return c ? c.label : (key || 'Без категории');
 }
+function productStockValue(p) {
+  const price = Number(p.price) || 0;
+  let units = 0;
+  let finite = false;
+  (p.groups || []).forEach(g => (g.options || []).forEach(o => {
+    if (o && typeof o.stock === 'number') { units += o.stock; finite = true; }
+  }));
+  if (!(p.groups || []).length && typeof p.stock === 'number') { units = p.stock; finite = true; }
+  if (!finite) return null;
+  return { units, value: units * price };
+}
+function inventoryStats() {
+  let units = 0, value = 0, positions = 0;
+  (data.products || []).forEach(p => {
+    const s = productStockValue(p);
+    if (!s) return;
+    positions++;
+    units += s.units;
+    value += s.value;
+  });
+  return { units, value, positions };
+}
 function productCard(p) {
   const img = p.img ? '<img class="prod-img" src="' + esc(p.img) + '" alt="">' : '<div class="prod-img"></div>';
   const variants = (p.groups || []).reduce((n, g) => n + (g.options || []).length, 0);
@@ -1510,14 +1534,22 @@ function productCard(p) {
     + '<div class="prod-main"><span class="cat">' + esc(catLabel(p.cat)) + '</span>'
     + '<h3>' + esc(p.title || 'Без названия') + (p.hidden ? ' · скрыт' : '') + '</h3>'
     + '<p>' + money(p.price) + '</p>'
-    + '<small>Вкусов/вариантов: ' + variants + ' · остаток: ' + productStock(p) + '</small></div>'
+    + '<small>Вкусов/вариантов: ' + variants + ' · остаток: ' + productStock(p)
+      + (() => { const sv = productStockValue(p); return sv ? ' · на ' + money(sv.value) : ''; })()
+      + '</small></div>'
     + '<div class="prod-actions"><button class="btn ghost sm" data-edit="' + esc(p.id) + '">Изменить</button>'
     + '<button class="btn danger sm" data-del="' + esc(p.id) + '">Удалить</button></div>'
     + '</article>';
 }
 
 function renderProducts() {
-  $('#content').innerHTML = '<div class="toolbar">'
+  const inv = inventoryStats();
+  $('#content').innerHTML = '<div class="stat-row">'
+    + '<div class="card stat"><span>Позиций</span><b>' + (data.products || []).length + '</b></div>'
+    + '<div class="card stat"><span>Остаток, шт.</span><b>' + fmt(inv.units) + '</b></div>'
+    + '<div class="card stat"><span>Цена остатка</span><b style="color:var(--green)">' + money(inv.value) + '</b></div>'
+    + '</div>'
+    + '<div class="toolbar">'
     + '<input class="input" id="prodSearch" placeholder="Поиск по названию или категории…">'
     + '<button class="btn" id="prodAdd">+ Добавить товар</button></div>'
     + '<div class="grid" id="prodGrid"></div>';
