@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
   --bg:#f4f6fb; --surface:#ffffff; --surface-2:#fbfcff; --line:#e4e9f3; --line-2:#d3dbea;
@@ -79,6 +80,31 @@ a{color:var(--accent);text-decoration:none}
 .sync.err i{background:#ff6b62}
 .sync.load i{background:#f0b429}
 .side-link{font-size:12px;color:#aebbe0;display:flex;align-items:center;gap:7px}
+.back-shop{width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:#dfe7ff;font-weight:700;font-size:12px;padding:9px 11px;border-radius:10px;transition:background .18s}
+.back-shop:hover{background:rgba(255,255,255,.13)}
+.top-back{display:none}
+@media(max-width:900px){.top-back{display:inline-flex}}
+.ui-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.ui-style-grid{grid-template-columns:1fr}}
+.ui-style{border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:left;background:var(--surface);transition:border-color .18s,transform .15s}
+.ui-style:hover{transform:translateY(-1px)}
+.ui-style.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ui-style b{display:block;font-size:13px;margin-top:8px}
+.ui-style small{display:block;color:var(--text-3);font-size:10.5px;margin-top:3px;line-height:1.35}
+.ui-prev{height:104px;border-radius:11px;overflow:hidden;border:1px solid var(--line);position:relative;display:flex}
+.ui-prev.classic{background:#f7f7f9;padding:8px;flex-direction:column;gap:6px}
+.ui-prev.classic i{display:block;height:26px;border-radius:7px;background:linear-gradient(135deg,#151517,#3a3a3c)}
+.ui-prev.classic .row{display:flex;gap:6px;flex:1}
+.ui-prev.classic .row span{flex:1;border-radius:7px;background:#fff;border:1px solid #e6e6ea}
+.ui-prev.wallet{background:#000;padding:9px;flex-direction:column;gap:7px}
+.ui-prev.wallet .bal{height:30px;border-radius:10px;background:linear-gradient(135deg,#2c2c2e,#3a3a3c);border:1px solid #3a3a3c}
+.ui-prev.wallet .li{display:flex;align-items:center;gap:6px}
+.ui-prev.wallet .li u{width:16px;height:16px;border-radius:50%;background:#2c2c2e;flex:none;text-decoration:none}
+.ui-prev.wallet .li s{flex:1;height:7px;border-radius:4px;background:#2c2c2e;text-decoration:none}
+.id-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.id-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:5px 7px 5px 10px;font-size:12px;font-weight:700}
+.id-chip button{color:var(--red);font-size:13px;line-height:1}
+.deep-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid rgba(91,99,211,.22);color:var(--accent);border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;margin-bottom:14px}
 .logout{font-size:12px;color:#ffb3ad;text-align:left;padding:8px 0}
 
 main{margin-left:246px;padding:24px 28px 70px;min-height:100vh}
@@ -197,6 +223,15 @@ textarea.input{min-height:80px;resize:vertical}
 .progress{height:10px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin:10px 0}
 .progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5b63d3,#7e85fe);transition:width .25s}
 .export-log{max-height:200px;overflow:auto;font-size:11.5px;line-height:1.6;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap}
+.district-row-edit{display:grid;grid-template-columns:1fr 100px 130px 34px;gap:8px;align-items:center;margin-top:8px}
+.district-row-edit .d-free-label{padding:0;white-space:nowrap}
+@media(max-width:640px){.district-row-edit{grid-template-columns:1fr 90px 34px}.district-row-edit .d-free-label{grid-column:1/3}}
+.audit-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.audit-row:last-child{border-bottom:0}
+.audit-row span{color:var(--text-2)}
+.audit-row b{font-size:13px}
+.audit-row b.good{color:var(--green)}
+.audit-row b.bad{color:var(--red)}
 /* ── DATA ── */
 .drop{border:1.5px dashed var(--line-2);border-radius:14px;padding:18px;text-align:center;color:var(--text-2);font-size:12.5px;background:var(--surface-2)}
 .note{font-size:11.5px;color:var(--text-3);line-height:1.55}
@@ -231,9 +266,9 @@ textarea.input{min-height:80px;resize:vertical}
     </div>
     <h1>Вход администратора</h1>
     <p>Войдите в аккаунт Supabase, чтобы управлять магазином и заказами.</p>
-    <div class="field">
+    <div class="field" id="emailField">
       <label for="loginEmail">Email</label>
-      <input class="input" id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com" required>
+      <input class="input" id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com">
     </div>
     <div class="field">
       <label for="loginPassword">Пароль</label>
@@ -241,6 +276,7 @@ textarea.input{min-height:80px;resize:vertical}
     </div>
     <button class="btn block" id="loginBtn" type="submit">Войти</button>
     <div class="login-error" id="loginError"></div>
+    <p class="login-note" id="loginAccountLine" hidden>Аккаунт: <b id="loginAccount"></b> · <a href="#" id="changeEmail">сменить email</a></p>
     <p class="login-note">Аккаунт создаётся в Supabase: Authentication → Users → Add user.
       Включите «Auto Confirm User», иначе вход не сработает.<br><br>
       Если пароль не подходит: Supabase → Authentication → Users → ваш пользователь →
@@ -284,6 +320,10 @@ textarea.input{min-height:80px;resize:vertical}
         <svg viewBox="0 0 24 24"><path d="M20 4 4 10.8l6 2.2 2.2 6zM10 13l10-9"/></svg>
         Выгрузка
       </button>
+      <button class="nav-btn" data-tab="audit">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Сверка
+      </button>
       <button class="nav-btn" data-tab="data">
         <svg viewBox="0 0 24 24"><path d="M5 5.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5zM5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
         Данные
@@ -291,6 +331,7 @@ textarea.input{min-height:80px;resize:vertical}
     </nav>
     <div class="nav-foot">
       <div class="sync" id="sync"><i></i><span>Supabase</span></div>
+      <button class="back-shop" id="backToShop" type="button">← Вернуться в магазин</button>
       <a class="side-link" href="index.html" target="_blank">↗ Открыть магазин</a>
       <button class="logout" id="logout">Выйти</button>
     </div>
@@ -303,11 +344,13 @@ textarea.input{min-height:80px;resize:vertical}
         <small id="pageSub">Все заказы магазина</small>
       </div>
       <div class="top-actions">
+        <button class="btn ghost sm top-back" id="backToShopTop" type="button">← В магазин</button>
         <button class="btn ghost sm" id="refreshBtn">Обновить</button>
         <span class="note" id="lastSync"></span>
       </div>
     </div>
     <div class="health hidden" id="health"></div>
+    <div class="deep-bar hidden" id="deepBar"></div>
     <div class="content" id="content"></div>
   </main>
 </div>
@@ -331,6 +374,7 @@ let session = null;
 let data = {};
 let orders = [];
 let notifications = [];
+let botSettings = null;
 let health = { app: 0, orders: 0, notes: 0 };
 let tab = 'orders';
 let orderFilter = 'all';
@@ -345,6 +389,7 @@ const TITLES = {
   banners: ['Баннеры', 'Промо на главной'],
   design: ['Оформление', 'Темы, цвета и витрина'],
   export: ['Выгрузка', 'Отправка товаров в Telegram'],
+  audit: ['Сверка', 'Проверка каталога, остатков и заказов'],
   data: ['Данные', 'Импорт, экспорт и перенос из JSONBin']
 };
 
@@ -362,6 +407,20 @@ const DEFAULT_BANNERS = [
   { tag: 'Бонусная программа', title: 'Приглашай друга — получайте привилегии', on: true, color: '#1c1c1e' },
   { tag: 'FREE', title: 'Бесплатная доставка от 2 000 ₽', on: true, color: '#232326' },
   { tag: 'Новинка', title: 'Новая линейка уже в магазине', on: true, color: '#2a2a2e' }
+];
+
+const DEFAULT_DISTRICTS = [
+  { id: 'vyya', name: 'Выя', price: 50 },
+  { id: 'krasny', name: 'Красный камень', price: 50 },
+  { id: 'center', name: 'Центр', price: 50 },
+  { id: 'prirech', name: 'Приречный', price: 50 },
+  { id: 'lebyazhka', name: 'Лебяжка', price: 50 },
+  { id: 'ggm', name: 'ГГМ', price: 100 },
+  { id: 'kirpich', name: 'Кирпичный', price: 100 },
+  { id: 'vmz', name: 'ВМЗ', price: 100 },
+  { id: 'tagilstroy', name: 'Тагилстрой', price: 150 },
+  { id: 'vagonka', name: 'Вагонка', price: 200 },
+  { id: 'staratel', name: 'Старатель', price: 200 }
 ];
 
 const THEMES = [
@@ -695,16 +754,43 @@ function showApp() {
   $('#shell').classList.remove('hidden');
 }
 
+function maskEmail(email) {
+  const value = String(email || '');
+  const at = value.indexOf('@');
+  if (at < 1) return value;
+  const name = value.slice(0, at);
+  return name.slice(0, Math.min(2, name.length)) + '•••' + value.slice(at);
+}
+const savedAdminEmail = (() => { try { return localStorage.getItem('cl_admin_email') || ''; } catch (e) { return ''; } })();
+if (savedAdminEmail) {
+  $('#loginEmail').value = savedAdminEmail;
+  $('#emailField').hidden = true;
+  $('#loginAccountLine').hidden = false;
+  $('#loginAccount').textContent = maskEmail(savedAdminEmail);
+}
+$('#changeEmail').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#emailField').hidden = false;
+  $('#loginAccountLine').hidden = true;
+  $('#loginEmail').focus();
+});
+
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('#loginBtn');
   const err = $('#loginError');
   err.textContent = '';
+  const email = $('#loginEmail').value.trim();
+  if (!email) { err.textContent = 'Укажите email администратора'; $('#emailField').hidden = false; $('#loginEmail').focus(); return; }
   btn.disabled = true;
   btn.textContent = 'Входим…';
   try {
-    session = await loginRequest($('#loginEmail').value.trim(), $('#loginPassword').value);
+    session = await loginRequest(email, $('#loginPassword').value);
     saveSession(session);
+    try { localStorage.setItem('cl_admin_email', email); } catch (e) {}
+    $('#emailField').hidden = true;
+    $('#loginAccountLine').hidden = false;
+    $('#loginAccount').textContent = maskEmail(email);
     showApp();
     await boot();
   } catch (error) {
@@ -724,6 +810,205 @@ $('#logout').addEventListener('click', () => {
   location.reload();
 });
 
+/* ───────────────────── навигация и мини-приложение ───────────────────── */
+const TG_APP = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+
+function goShop() {
+  try {
+    if (TG_APP) {
+      if (TG_APP.close && (!history.length || history.length <= 1)) { TG_APP.close(); return; }
+    }
+  } catch (e) {}
+  if (history.length > 1) history.back();
+  else location.href = 'index.html';
+}
+
+function initBackNavigation() {
+  if (!TG_APP) return;
+  try {
+    if (TG_APP.BackButton) {
+      TG_APP.BackButton.show();
+      TG_APP.BackButton.onClick(goShop);
+    }
+    if (TG_APP.expand) TG_APP.expand();
+    if (TG_APP.ready) TG_APP.ready();
+  } catch (e) {}
+}
+
+initBackNavigation();
+const backBtn = $('#backToShop');
+if (backBtn) backBtn.addEventListener('click', goShop);
+const backBtnTop = $('#backToShopTop');
+if (backBtnTop) backBtnTop.addEventListener('click', goShop);
+
+/* ───────────────────── администраторы и уведомления ───────────────────── */
+const ADMIN_IDS_KEY = 'cl_admin_ids';
+
+function parseIds(value) {
+  return String(value || '').split(/[^0-9]+/).map(x => x.trim()).filter(x => x.length >= 4);
+}
+function savedAdminIds() {
+  try { return parseIds(localStorage.getItem(ADMIN_IDS_KEY) || ''); } catch (e) { return []; }
+}
+function adminIds() {
+  const fromDb = (botSettings && Array.isArray(botSettings.admin_ids)) ? botSettings.admin_ids.filter(Boolean).map(String) : [];
+  const fromData = (data && data.settings && Array.isArray(data.settings.adminChatIds)) ? data.settings.adminChatIds.filter(Boolean).map(String) : [];
+  const list = fromDb.concat(fromData, savedAdminIds(), tgChat() ? [String(tgChat())] : []);
+  return Array.from(new Set(list.map(x => String(x).trim()).filter(x => /^\d{4,}$/.test(x))));
+}
+function adminBaseUrl() {
+  if (botSettings && botSettings.admin_base_url) return String(botSettings.admin_base_url).replace(/[?&].*$/, '');
+  return location.origin + location.pathname;
+}
+async function syncBotSettings(ids) {
+  try {
+    const r = await api('/rest/v1/bot_settings?on_conflict=id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        id: 'main',
+        bot_token: tgToken(),
+        chat_id: ids && ids.length ? ids[0] : null,
+        admin_ids: ids || [],
+        admin_base_url: adminBaseUrl()
+      })
+    });
+    if (!r.ok) return false;
+    botSettings = { id: 'main', bot_token: tgToken(), chat_id: ids && ids.length ? ids[0] : null, admin_ids: ids || [], admin_base_url: adminBaseUrl() };
+    return true;
+  } catch (e) { return false; }
+}
+function orderTelegramText(o) {
+  const p = o.payload || {};
+  const c = p.customer || {};
+  const lines = [];
+  lines.push('🛒 <b>Новый заказ</b> <code>' + esc(o.id) + '</code>');
+  lines.push('🕒 ' + dt(o.created_at));
+  lines.push('👤 ' + esc(c.name || o.customer_name || '—'));
+  lines.push('📞 ' + esc(c.phone || o.phone || '—'));
+  lines.push('✈️ ' + esc(c.telegram || o.telegram || '—'));
+  const manager = p.manager || o.manager;
+  if (manager) lines.push('🧑‍💼 Менеджер: @' + esc(String(manager).replace(/^@+/, '')));
+  if (p.method === 'pickup') lines.push('🏪 Самовывоз: ' + esc(p.address || '—'));
+  else lines.push('🚚 Доставка: ' + esc(p.address || '—') + (p.district ? ' · ' + esc(p.district) : ''));
+  if (p.receiptTime) lines.push('⏰ ' + esc(p.receiptTime));
+  if (p.payment) lines.push('💳 ' + esc(p.payment));
+  const items = p.items || [];
+  if (items.length) {
+    lines.push('');
+    lines.push('📦 <b>Состав</b>');
+    items.forEach(it => {
+      const qty = Number(it.qty) || 1;
+      lines.push('• ' + esc(it.title || 'Товар') + (it.variant ? ' / ' + esc(it.variant) : '') + ' × ' + qty + ' — ' + money((Number(it.price) || 0) * qty));
+    });
+  }
+  const total = p.total != null ? p.total : o.total;
+  lines.push('');
+  lines.push('💰 <b>Итого: ' + money(total) + '</b>');
+  if (p.comment) lines.push('💬 ' + esc(p.comment));
+  return lines.join('\n');
+}
+function orderKeyboard(o) {
+  const base = adminBaseUrl() + '?o=' + encodeURIComponent(o.id);
+  return { inline_keyboard: [[
+    { text: '✅ Отдан', web_app: { url: base + '&a=done' } },
+    { text: '❌ Отменить', web_app: { url: base + '&a=cancel' } }
+  ]] };
+}
+function rememberMessage(orderId, chatId, messageId) {
+  try {
+    const map = JSON.parse(localStorage.getItem('cl_tg_msgs') || '{}');
+    map[orderId] = map[orderId] || {};
+    map[orderId][chatId] = messageId;
+    localStorage.setItem('cl_tg_msgs', JSON.stringify(map));
+  } catch (e) {}
+}
+async function sendOrderToTelegram(o, chatId) {
+  const res = await tgApi('sendMessage', {
+    chat_id: chatId,
+    text: orderTelegramText(o),
+    parse_mode: 'HTML',
+    disable_web_page_preview: true,
+    reply_markup: orderKeyboard(o)
+  });
+  if (res && res.message_id) rememberMessage(o.id, chatId, res.message_id);
+  return res;
+}
+let flushBusy = false;
+async function flushOrderNotifications(silent) {
+  if (flushBusy) return { sent: 0 };
+  if (!tgToken()) { if (!silent) toast('Сначала укажите токен бота', 'err'); return { sent: 0, reason: 'no-token' }; }
+  const ids = adminIds();
+  if (!ids.length) { if (!silent) toast('Добавьте ID администраторов', 'err'); return { sent: 0, reason: 'no-admin' }; }
+  const fresh = Date.now() - 48 * 3600 * 1000;
+  const pending = orders.filter(o => {
+    if (o.notified) return false;
+    if ((o.status || 'new') !== 'new') return false;
+    const t = Date.parse(o.created_at || '');
+    return !isFinite(t) || t >= fresh;
+  });
+  if (!pending.length) { if (!silent) toast('Новых заказов для отправки нет', 'ok'); return { sent: 0 }; }
+  flushBusy = true;
+  let sent = 0;
+  let failed = 0;
+  for (const o of pending.slice(0, 20)) {
+    let okOne = true;
+    for (const id of ids) {
+      try { await sendOrderToTelegram(o, id); sent++; }
+      catch (e) { okOne = false; failed++; }
+    }
+    if (okOne) {
+      try {
+        await api('/rest/v1/orders?id=eq.' + encodeURIComponent(o.id), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ notified: true })
+        });
+        o.notified = true;
+      } catch (e) {}
+    }
+  }
+  flushBusy = false;
+  if (!silent) {
+    if (sent) toast('Отправлено сообщений: ' + sent + (failed ? ', ошибок: ' + failed : ''), 'ok');
+    else toast('Не удалось отправить: ' + (failed ? 'проверьте токен и ID' : 'нет данных'), 'err');
+  }
+  return { sent, failed };
+}
+
+/* ───────────────────── действия из кнопок Telegram ───────────────────── */
+function deepAction() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const id = p.get('o');
+    const act = p.get('a');
+    if (!id) return null;
+    if (act !== 'done' && act !== 'cancel') return null;
+    return { id, act };
+  } catch (e) { return null; }
+}
+async function applyDeepAction() {
+  const a = deepAction();
+  if (!a) return;
+  const bar = $('#deepBar');
+  const o = orders.find(x => String(x.id) === String(a.id));
+  if (!o) {
+    if (bar) { bar.classList.remove('hidden'); bar.textContent = 'Заказ ' + a.id + ' не найден'; }
+    return;
+  }
+  if (o.status !== 'new') {
+    if (bar) { bar.classList.remove('hidden'); bar.textContent = 'Заказ ' + a.id + ' уже обработан'; }
+    return;
+  }
+  const label = a.act === 'done' ? 'отметить как «Отдан»' : 'отменить';
+  if (bar) { bar.classList.remove('hidden'); bar.textContent = 'Заказ ' + a.id + ' · ' + label + '…'; }
+  const ok = confirm('Заказ ' + a.id + '\n' + (a.act === 'done' ? 'Отметить как отдан?' : 'Отменить заказ и вернуть остатки?'));
+  if (!ok) { if (bar) bar.classList.add('hidden'); return; }
+  await changeOrderStatus(o, a.act === 'done' ? 'done' : 'canceled', true);
+  if (bar) { bar.classList.remove('hidden'); bar.textContent = 'Готово: ' + a.id + ' · ' + (a.act === 'done' ? 'отдан' : 'отменён'); }
+  try { history.replaceState({}, '', location.pathname); } catch (e) {}
+}
+
 /* ───────────────────────────── data ───────────────────────────── */
 function ensureData() {
   if (!data || typeof data !== 'object' || Array.isArray(data)) data = {};
@@ -734,14 +1019,16 @@ function ensureData() {
   delete data.deletedOrders;
   if (!data.categories.length) data.categories = DEFAULT_CATS.map(c => Object.assign({}, c));
   if (!data.banners.length) data.banners = DEFAULT_BANNERS.map(b => Object.assign({}, b));
+  if (!Array.isArray(data.districts) || !data.districts.length) data.districts = DEFAULT_DISTRICTS.map(d => Object.assign({}, d));
   data.settings = Object.assign({
     shopName: 'cloud.lab',
-    deliveryPrice: 200,
     freeFrom: 2000,
+    freeDeliveryDistricts: ['vyya', 'krasny', 'center'],
     supportLink: 'https://t.me/',
     topPad: 8,
     acceptOrders: true,
     skin: 'classic',
+    ui: 'classic',
     accentCustom: false,
     accent1: '#151517',
     accent2: '#3a3a3c',
@@ -772,6 +1059,13 @@ async function loadData() {
       if (notesRes.ok) {
         const list = await notesRes.json();
         notifications = Array.isArray(list) ? list : [];
+      }
+    } catch (e) {}
+    try {
+      const botRes = await api('/rest/v1/bot_settings?id=eq.main&select=*');
+      if (botRes.ok) {
+        const rows = await botRes.json();
+        botSettings = (rows && rows[0]) || null;
       }
     } catch (e) {}
     ensureData();
@@ -818,6 +1112,15 @@ async function boot() {
   showApp();
   await loadData();
   render();
+  await flushOrderNotifications(true);
+  await applyDeepAction();
+  if (!window.__clNotifyTimer) {
+    window.__clNotifyTimer = setInterval(async () => {
+      if (!session) return;
+      try { await refreshOrders(); } catch (e) {}
+      await flushOrderNotifications(true);
+    }, 45000);
+  }
 }
 
 /* ───────────────────────────── render ───────────────────────────── */
@@ -835,6 +1138,7 @@ function render() {
   else if (tab === 'banners') renderBanners();
   else if (tab === 'design') renderDesign();
   else if (tab === 'export') renderExport();
+  else if (tab === 'audit') renderAudit();
   else if (tab === 'data') renderData();
 }
 
@@ -912,6 +1216,7 @@ function orderCard(o) {
       + (manager ? '<br>🧑‍💼 Менеджер: <b>@' + esc(String(manager).replace(/^@+/, '')) + '</b>' : '')
       + '</div>'
     + '<div class="order-block">' + method + '<br>' + address + district
+      + (p.method !== 'pickup' ? '<br>🚚 Доставка: ' + (Number(p.delivery) ? money(p.delivery) : 'бесплатно') : '')
       + (p.receiptTime ? '<br>⏰ ' + esc(p.receiptTime) : '')
       + (p.payment ? '<br>💳 ' + esc(p.payment) : '')
       + '</div>'
@@ -980,6 +1285,65 @@ function renderOrdersList() {
   box.innerHTML = list.length ? list.map(orderCard).join('') : '<div class="card pad" style="text-align:center;color:var(--text-3)">Заказов нет</div>';
 }
 
+function orderItemVariants(it) {
+  if (Array.isArray(it.variants) && it.variants.length) return it.variants;
+  return [];
+}
+function findProductForItem(it, products) {
+  return products.find(p => String(p.id) === String(it.productId)) || null;
+}
+async function adjustStockForOrder(o, direction) {
+  const products = Array.isArray(data.products) ? data.products : [];
+  const items = (o.payload && o.payload.items) || [];
+  let changed = false;
+  items.forEach(it => {
+    const p = findProductForItem(it, products);
+    if (!p) return;
+    const qty = Math.max(1, Number(it.qty) || 1);
+    const variants = orderItemVariants(it);
+    if (variants.length) {
+      variants.forEach(v => {
+        const g = (p.groups || [])[Number(v.gi)];
+        const opt = g && (g.options || [])[Number(v.oi)];
+        if (opt && typeof opt.stock === 'number') {
+          opt.stock = Math.max(0, opt.stock + direction * Math.max(1, Number(v.qty) || 1));
+          changed = true;
+        }
+      });
+    } else if (!(p.groups || []).length && typeof p.stock === 'number') {
+      p.stock = Math.max(0, p.stock + direction * qty);
+      changed = true;
+    }
+  });
+  if (changed) {
+    try { await saveData(); } catch (e) { toast('Статус сохранён, остатки не обновились', 'err'); }
+  }
+  return changed;
+}
+async function changeOrderStatus(o, status, fromDeep) {
+  const prev = o.status || 'new';
+  if (prev === status) return;
+  const r = await api('/rest/v1/orders?id=eq.' + encodeURIComponent(o.id), {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify({ status })
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  if (status === 'canceled' && prev !== 'canceled') {
+    const done = await adjustStockForOrder(o, +1);
+    if (done) toast('Остатки возвращены в каталог', 'ok');
+  }
+  if (prev === 'canceled' && status !== 'canceled') {
+    const done = await adjustStockForOrder(o, -1);
+    if (done) toast('Остатки снова списаны', 'ok');
+  }
+  o.status = status;
+  if (!fromDeep) {
+    if (tab === 'orders') renderOrders();
+    updateBadge();
+  }
+  toast(status === 'done' ? 'Заказ отмечен как отдан' : status === 'canceled' ? 'Заказ отменён, остатки возвращены' : 'Заказ возвращён в новые', 'ok');
+}
 async function onOrderAction(e) {
   const btn = e.target.closest('[data-act]');
   if (!btn) return;
@@ -998,21 +1362,10 @@ async function onOrderAction(e) {
     return;
   }
   const status = act === 'done' ? 'done' : act === 'cancel' ? 'canceled' : 'new';
-  try {
-    const r = await api('/rest/v1/orders?id=eq.' + encodeURIComponent(id), {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ status })
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const o = orders.find(x => x.id === id);
-    if (o) o.status = status;
-    renderOrders();
-    updateBadge();
-    toast(status === 'done' ? 'Заказ отмечен как отдан' : status === 'canceled' ? 'Заказ отменён' : 'Заказ возвращён в новые', 'ok');
-  } catch (error) {
-    toast('Не удалось сохранить статус', 'err');
-  }
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  try { await changeOrderStatus(o, status); }
+  catch (error) { toast('Не удалось сохранить статус', 'err'); }
 }
 
 /* ───────────────────────────── messages ───────────────────────────── */
@@ -1470,7 +1823,17 @@ function themeCard(t) {
 }
 function renderDesign() {
   const s = data.settings;
+  const ui = s.ui === 'wallet' ? 'wallet' : 'classic';
   $('#content').innerHTML = '<div class="card pad">'
+    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Меняется вся витрина: шапка, карточки товаров, навигация. Темы ниже работают внутри выбранного стиля.</p>'
+    + '<div class="ui-style-grid" id="uiStyleGrid">'
+    + '<button class="ui-style' + (ui === 'classic' ? ' on' : '') + '" data-ui="classic" type="button">'
+    + '<div class="ui-prev classic"><i></i><div class="row"><span></span><span></span></div></div>'
+    + '<b>Классика</b><small>Текущий вид: баннеры, крупные фото, 13 тем</small></button>'
+    + '<button class="ui-style' + (ui === 'wallet' ? ' on' : '') + '" data-ui="wallet" type="button">'
+    + '<div class="ui-prev wallet"><div class="bal"></div><div class="li"><u></u><s></s></div><div class="li"><u></u><s></s></div><div class="li"><u></u><s></s></div></div>'
+    + '<b>Wallet</b><small>Стиль Telegram Wallet: тёмный iOS, список активов, баланс</small></button>'
+    + '</div></div>'
     + '<div class="design-block"><h3>Тема магазина</h3><p>Выберите общий вид. Он применится у всех гостей после обновления страницы.</p>'
     + '<div class="theme-grid" id="themeGrid">' + THEMES.map(themeCard).join('') + '</div></div>'
     + '<div class="design-block"><h3>Акцент</h3><p>Свои цвета перекрывают акцент темы.</p>'
@@ -1482,15 +1845,29 @@ function renderDesign() {
     + '<div class="form-grid">'
     + '<div class="field"><label>Название магазина</label><input class="input" id="shopName" value="' + esc(s.shopName || 'cloud.lab') + '"></div>'
     + '<div class="field"><label>Бесплатная доставка от, ₽</label><input class="input" id="freeFrom" type="number" value="' + (Number(s.freeFrom) || 2000) + '"></div>'
-    + '<div class="field"><label>Стоимость доставки, ₽</label><input class="input" id="deliveryPrice" type="number" value="' + (Number(s.deliveryPrice) || 200) + '"></div>'
     + '<div class="field"><label>Отступ сверху, px</label><input class="input" id="topPad" type="number" value="' + (Number(s.topPad) || 0) + '"></div>'
     + '<div class="field full"><label>Бренды на главной (через запятую)</label><input class="input" id="brandsLine" value="' + esc(s.brandsLine || '') + '"></div>'
     + '<div class="field full"><label>Ссылка поддержки</label><input class="input" id="supportLink" value="' + esc(s.supportLink || '') + '"></div>'
     + '<div class="field full"><label class="check"><input type="checkbox" id="acceptOrders"' + (s.acceptOrders !== false ? ' checked' : '') + '><span>Принимать заказы</span></label></div>'
     + '</div></div>'
+    + '<div class="design-block"><h3>Районы доставки</h3>'
+    + '<p>У каждого района своя цена. Галочка «бесплатно» действует только при сумме заказа от «Бесплатная доставка от».</p>'
+    + '<div id="districtList">' + (data.districts || []).map((d, i) => '<div class="district-row-edit" data-id="' + esc(d.id) + '">'
+      + '<input class="input d-name" value="' + esc(d.name || '') + '" placeholder="Район">'
+      + '<input class="input d-price" type="number" min="0" value="' + (Number(d.price) || 0) + '" placeholder="₽">'
+      + '<label class="check d-free-label"><input type="checkbox" class="d-free"' + ((s.freeDeliveryDistricts || []).includes(d.id) ? ' checked' : '') + '><span>бесплатно</span></label>'
+      + '<button class="btn danger sm d-del" type="button">×</button></div>').join('') + '</div>'
+    + '<button class="btn ghost sm" id="districtAdd" style="margin-top:8px">+ Район</button></div>'
     + '<div class="form-actions"><button class="btn" id="designSave">Сохранить оформление</button></div>'
     + '</div>';
 
+  $('#uiStyleGrid').addEventListener('click', async (e) => {
+    const card = e.target.closest('[data-ui]');
+    if (!card) return;
+    data.settings.ui = card.dataset.ui === 'wallet' ? 'wallet' : 'classic';
+    try { await saveData(); renderDesign(); toast(data.settings.ui === 'wallet' ? 'Включён стиль Wallet' : 'Включён классический стиль', 'ok'); }
+    catch (err) { toast('Не удалось сохранить стиль', 'err'); }
+  });
   $('#themeGrid').addEventListener('click', async (e) => {
     const card = e.target.closest('[data-theme]');
     if (!card) return;
@@ -1509,11 +1886,34 @@ function renderDesign() {
     try { await saveData(); renderDesign(); toast('Акцент сброшен к теме', 'ok'); }
     catch (e) { toast('Ошибка', 'err'); }
   });
+  $('#districtAdd').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'district-row-edit';
+    row.dataset.id = 'd' + Date.now().toString(36) + Math.floor(Math.random() * 100);
+    row.innerHTML = '<input class="input d-name" placeholder="Район">'
+      + '<input class="input d-price" type="number" min="0" placeholder="₽">'
+      + '<label class="check d-free-label"><input type="checkbox" class="d-free"><span>бесплатно</span></label>'
+      + '<button class="btn danger sm d-del" type="button">×</button>';
+    $('#districtList').appendChild(row);
+  });
+  $('#districtList').addEventListener('click', (e) => {
+    const btn = e.target.closest('.d-del');
+    if (btn) btn.closest('.district-row-edit').remove();
+  });
   $('#designSave').addEventListener('click', async () => {
     data.settings.shopName = $('#shopName').value.trim() || 'cloud.lab';
     data.settings.freeFrom = Math.max(0, parseInt($('#freeFrom').value, 10) || 0);
-    data.settings.deliveryPrice = Math.max(0, parseInt($('#deliveryPrice').value, 10) || 0);
     data.settings.topPad = Math.max(0, parseInt($('#topPad').value, 10) || 0);
+    const districtRows = $$('#districtList .district-row-edit');
+    const freeIds = [];
+    data.districts = districtRows.map((row, i) => {
+      const id = row.dataset.id || ('d' + Date.now().toString(36) + i);
+      const name = row.querySelector('.d-name').value.trim() || ('Район ' + (i + 1));
+      const price = Math.max(0, parseInt(row.querySelector('.d-price').value, 10) || 0);
+      if (row.querySelector('.d-free').checked) freeIds.push(id);
+      return { id, name, price };
+    });
+    data.settings.freeDeliveryDistricts = freeIds;
     data.settings.brandsLine = $('#brandsLine').value.trim();
     data.settings.supportLink = $('#supportLink').value.trim();
     data.settings.acceptOrders = $('#acceptOrders').checked;
@@ -1533,8 +1933,19 @@ const EXPORT_CHAT_KEY = 'cl_export_chat';
 let exportStop = false;
 let exportRunning = false;
 
-function tgToken() { try { return localStorage.getItem(EXPORT_TOKEN_KEY) || ''; } catch (e) { return ''; } }
-function tgChat() { try { return localStorage.getItem(EXPORT_CHAT_KEY) || ''; } catch (e) { return ''; } }
+function tgToken() {
+  try {
+    const local = localStorage.getItem(EXPORT_TOKEN_KEY) || '';
+    if (local) return local;
+  } catch (e) {}
+  if (data && data.settings && data.settings.botToken) return String(data.settings.botToken);
+  return '';
+}
+function tgChat() {
+  const ids = savedAdminIds();
+  if (ids.length) return ids[0];
+  try { return localStorage.getItem(EXPORT_CHAT_KEY) || ''; } catch (e) { return ''; }
+}
 function saveExportSettings() {
   const token = $('#exportToken');
   const chat = $('#exportChat');
@@ -1636,13 +2047,78 @@ function exportLog(text) {
   el.scrollTop = el.scrollHeight;
 }
 
+function exportOptions() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('cl_export_opts') || '{}') || {}; } catch (e) {}
+  return Object.assign({
+    photo: true, name: true, price: true, count: true, flavors: true,
+    hideEmpty: true, stock: true, extra: true, hidden: false,
+    category: false, desc: false
+  }, saved);
+}
+function saveExportOptions() {
+  const opts = {
+    photo: !$('#optPhoto') || $('#optPhoto').checked,
+    name: !$('#optName') || $('#optName').checked,
+    price: !$('#optPrice') || $('#optPrice').checked,
+    count: !$('#optCount') || $('#optCount').checked,
+    flavors: !$('#optFlavors') || $('#optFlavors').checked,
+    hideEmpty: !$('#optHideEmpty') || $('#optHideEmpty').checked,
+    stock: !$('#optStock') || $('#optStock').checked,
+    extra: !$('#optExtra') || $('#optExtra').checked,
+    hidden: !$('#optHidden') || $('#optHidden').checked,
+    category: !$('#optCategory') || $('#optCategory').checked,
+    desc: !$('#optDesc') || $('#optDesc').checked
+  };
+  try { localStorage.setItem('cl_export_opts', JSON.stringify(opts)); } catch (e) {}
+  return opts;
+}
+function oneMessage(text) {
+  const value = String(text || '');
+  if (value.length <= 4000) return value;
+  return value.slice(0, 3950) + '\n…';
+}
+function flavorLine(v, opts) {
+  let line = '• ' + v.name;
+  if (opts.stock) line += (typeof v.stock === 'number') ? ' — ' + v.stock + ' шт.' : ' — ∞';
+  if (opts.extra && Number(v.extraPrice) > 0) line += ' (+' + Number(v.extraPrice) + ' ₽)';
+  return line;
+}
+function productExportText(product, opts) {
+  const all = productFlavors(product);
+  const visible = opts.hideEmpty
+    ? all.filter(v => typeof v.stock !== 'number' || v.stock > 0)
+    : all;
+  const head = [];
+  if (opts.name) head.push('<b>' + esc(product.title || 'Без названия') + '</b>');
+  if (opts.category) head.push('📁 ' + esc(catLabel(product.cat)));
+  if (opts.price) head.push('💰 ' + money(product.price));
+  if (opts.count) head.push('🎨 Вкусов: ' + visible.length);
+  if (opts.desc && product.desc) head.push(esc(product.desc));
+
+  const flavorList = visible.length
+    ? visible.map(v => flavorLine(v, opts)).join('\n')
+    : 'Нет в наличии';
+  let flavors = '';
+  let single = head.join('\n');
+  if (opts.flavors) {
+    const lines = [];
+    if (opts.name) lines.push('<b>' + esc(product.title || 'Без названия') + '</b>');
+    if (opts.count) lines.push('🎨 Вкусов: ' + visible.length);
+    lines.push(flavorList);
+    flavors = lines.join('\n');
+    single = [single, flavorList].filter(Boolean).join('\n\n');
+  }
+  return { head: head.join('\n'), flavors, single, visible, total: all.length };
+}
+
 async function runExport() {
   if (exportRunning) return;
   saveExportSettings();
+  const opts = saveExportOptions();
   const chatId = tgChat();
   if (!tgToken() || !chatId) { toast('Сначала укажите токен бота и chat_id', 'err'); return; }
-  const includeHidden = $('#exportHidden') && $('#exportHidden').checked;
-  const list = data.products.filter(p => includeHidden || !p.hidden);
+  const list = data.products.filter(p => opts.hidden || !p.hidden);
   if (!list.length) { toast('Товаров для выгрузки нет', 'err'); return; }
 
   exportRunning = true;
@@ -1661,27 +2137,34 @@ async function runExport() {
   for (const product of list) {
     if (exportStop) { exportLog('Остановлено пользователем'); break; }
     try {
-      const flavors = productFlavors(product);
-      const title = esc(product.title || 'Без названия');
-      const base = '<b>' + title + '</b>\n💰 ' + money(product.price) + '\n🎨 Вкусов: ' + flavors.length;
-      const full = base + '\n\n' + (flavors.length ? flavors.map(flavorLine).join('\n') : 'Без вариантов');
-      if (product.img) {
+      const parts = productExportText(product, opts);
+      const combined = parts.single;
+      let sentAny = false;
+
+      if (opts.photo && product.img) {
         try {
-          await tgPhoto(chatId, product.img, base);
-          if (flavors.length) {
-            for (const part of chunks(flavors.map(flavorLine), 3500)) {
-              await tgText(chatId, '<b>' + title + '</b>\n🎨 Вкусы:\n' + part);
-            }
+          const caption = oneMessage(parts.head).slice(0, 1000) || (opts.name ? esc(product.title) : 'Товар');
+          await tgPhoto(chatId, product.img, caption);
+          sentAny = true;
+          if (parts.flavors) {
+            await tgText(chatId, oneMessage(parts.flavors));
+            sentAny = true;
           }
         } catch (photoError) {
           exportLog('Фото не ушло (' + (product.title || '') + '): ' + photoError.message + ' — отправляю текстом');
-          await tgText(chatId, full);
         }
-      } else {
-        await tgText(chatId, full);
       }
-      done++;
-      exportLog('✓ ' + (product.title || product.id));
+
+      if (!sentAny && combined.trim()) {
+        await tgText(chatId, oneMessage(combined));
+        sentAny = true;
+      }
+      if (!sentAny) {
+        exportLog('— ' + (product.title || product.id) + ': нечего отправлять (все поля выключены)');
+      } else {
+        done++;
+        exportLog('✓ ' + (product.title || product.id) + ' · вкусов: ' + parts.visible.length);
+      }
     } catch (error) {
       errors++;
       exportLog('✗ ' + (product.title || product.id) + ': ' + (error.message || 'ошибка'));
@@ -1703,40 +2186,74 @@ async function runExport() {
 function renderExport() {
   const token = tgToken();
   const chat = tgChat();
+  const opts = exportOptions();
   const count = data.products.filter(p => !p.hidden).length;
   const total = data.products.length;
+  const check = (id, label, value) => '<label class="check"><input type="checkbox" id="' + id + '"' + (value ? ' checked' : '') + '><span>' + label + '</span></label>';
+
   $('#content').innerHTML = '<div class="export-grid">'
     + '<div class="card pad"><h3 style="font-size:15px;margin-bottom:4px">Бот для выгрузки</h3>'
     + '<p class="note" style="margin-bottom:12px">Создайте бота в @BotFather, вставьте токен и chat_id. Токен хранится только в этом браузере.</p>'
     + '<div class="field"><label>Токен бота</label><input class="input" id="exportToken" type="password" value="' + esc(token) + '" placeholder="1234567890:AA…"></div>'
-    + '<div class="field"><label>chat_id получателя</label><input class="input" id="exportChat" value="' + esc(chat) + '" placeholder="7705124098"></div>'
-    + '<div class="check"><input type="checkbox" id="exportHidden"><span>Включая скрытые товары</span></div>'
+    + '<div class="field"><label>ID администраторов (через запятую)</label><input class="input" id="exportChat" value="' + esc(adminIds().join(', ')) + '" placeholder="7705124098, 123456789"></div>'
+    + '<div class="id-chips" id="adminIdChips">' + (adminIds().length ? adminIds().map(id => '<span class="id-chip">' + esc(id) + '<button type="button" data-delid="' + esc(id) + '">×</button></span>').join('') : '<span class="note">Пока ни одного ID — заказы некому отправлять</span>') + '</div>'
     + '<div class="toolbar" style="margin-top:12px"><button class="btn" id="exportSave">Сохранить</button>'
     + '<button class="btn ghost" id="exportCheck">Проверить бота</button>'
     + '<button class="btn ghost" id="exportTest">Тест</button></div>'
     + '<div class="note" id="exportBotStatus" style="margin-top:8px"></div>'
     + '<p class="note" style="margin-top:14px">Как узнать chat_id: напишите боту @userinfobot. Не забудьте нажать Start у своего бота, иначе он не сможет писать.</p>'
+    + '<div class="design-block" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">'
+    + '<h3 style="font-size:14px;margin-bottom:4px">Уведомления о заказах</h3>'
+    + '<p class="note" style="margin-bottom:8px">Заказ уходит каждому ID из списка. К сообщению прикреплены кнопки «Отдан» и «Отменить» — они открывают эту админку сразу на заказе.</p>'
+    + '<div class="toolbar" style="margin:0"><button class="btn" id="notifyEnable">Включить уведомления</button>'
+    + '<button class="btn ghost" id="notifyFlush">Отправить новые</button>'
+    + '<button class="btn ghost" id="notifyTest">Тестовый заказ</button>'
+    + '<button class="btn ghost" id="notifyDisable">Выключить</button></div>'
+    + '<div class="note" id="notifyStatus" style="margin-top:8px">' + ((botSettings && botSettings.bot_token) ? 'Включены · ID: ' + esc((adminIds().join(', ') || '—')) : 'Выключены') + '</div>'
+    + '<p class="note" style="margin-top:10px">Если заказы не приходят, выполните <b>supabase/telegram-notify.sql</b> в SQL Editor. Пока он не выполнен, кнопка «Отправить новые» отправляет заказы прямо из браузера — просто держите админку открытой.</p>'
     + '</div>'
-    + '<div class="card pad"><h3 style="font-size:15px;margin-bottom:4px">Выгрузка каталога</h3>'
-    + '<p class="note">Каждый товар — отдельным сообщением: фото, название, цена, количество вкусов и список вкусов.</p>'
-    + '<div class="stat-row" style="margin:12px 0 6px"><div class="card stat" style="box-shadow:none"><span>Видимых</span><b>' + count + '</b></div>'
+    + '</div>'
+    + '<div class="card pad"><h3 style="font-size:15px;margin-bottom:4px">Что показывать</h3>'
+    + '<p class="note" style="margin-bottom:8px">Вкусы всегда уходят одним отдельным сообщением на товар.</p>'
+    + '<div class="form-grid" style="gap:2px 12px">'
+    + check('optPhoto', 'Фото', opts.photo)
+    + check('optName', 'Название', opts.name)
+    + check('optPrice', 'Цена', opts.price)
+    + check('optCount', 'Количество вкусов', opts.count)
+    + check('optFlavors', 'Список вкусов', opts.flavors)
+    + check('optHideEmpty', 'Скрывать вкусы с нулём', opts.hideEmpty)
+    + check('optStock', 'Остатки', opts.stock)
+    + check('optExtra', 'Наценки', opts.extra)
+    + check('optCategory', 'Категория', opts.category)
+    + check('optDesc', 'Описание', opts.desc)
+    + check('optHidden', 'Включая скрытые товары', opts.hidden)
+    + '</div>'
+    + '<div class="toolbar" style="margin-top:12px"><button class="btn" id="exportStart">Выгрузить все товары</button>'
+    + '<button class="btn danger hidden" id="exportStop">Остановить</button></div>'
+    + '<div class="stat-row" style="margin:14px 0 6px"><div class="card stat" style="box-shadow:none"><span>Видимых</span><b>' + count + '</b></div>'
     + '<div class="card stat" style="box-shadow:none"><span>Всего</span><b>' + total + '</b></div></div>'
     + '<div class="progress"><i id="exportProgress"></i></div>'
     + '<div class="note" id="exportStatus">Готово к отправке</div>'
-    + '<div class="toolbar" style="margin-top:12px"><button class="btn" id="exportStart">Выгрузить все товары</button>'
-    + '<button class="btn danger hidden" id="exportStop">Остановить</button></div>'
     + '<div class="export-log" id="exportLog"></div></div>'
     + '</div>';
 
-  $('#exportSave').addEventListener('click', () => {
+  $('#exportSave').addEventListener('click', async () => {
     try {
       saveExportSettings();
+      saveExportOptions();
+      const ids = parseIds($('#exportChat').value);
+      localStorage.setItem(ADMIN_IDS_KEY, ids.join(','));
+      if (!Array.isArray(data.settings.adminChatIds)) data.settings.adminChatIds = [];
+      data.settings.adminChatIds = ids;
+      await saveData();
+      await syncBotSettings(ids);
       toast('Настройки сохранены', 'ok');
       renderExport();
     } catch (e) { toast('Не удалось сохранить', 'err'); }
   });
   $('#exportCheck').addEventListener('click', async () => {
     saveExportSettings();
+    localStorage.setItem(ADMIN_IDS_KEY, parseIds($('#exportChat').value).join(','));
     const status = $('#exportBotStatus');
     status.textContent = 'Проверяю…';
     try {
@@ -1746,18 +2263,123 @@ function renderExport() {
   });
   $('#exportTest').addEventListener('click', async () => {
     saveExportSettings();
+    localStorage.setItem(ADMIN_IDS_KEY, parseIds($('#exportChat').value).join(','));
     const status = $('#exportBotStatus');
     try {
-      if (!tgChat()) throw new Error('не указан chat_id');
-      await tgText(tgChat(), '✅ <b>cloud.lab</b>\nТестовое сообщение. Бот готов к выгрузке.');
-      status.textContent = 'Тестовое сообщение отправлено.';
-    } catch (e) { status.textContent = 'Ошибка: ' + (e.message || 'проверьте токен и chat_id'); }
+      const ids = adminIds();
+      if (!ids.length) throw new Error('не указан ID администратора');
+      for (const id of ids) await tgText(id, '✅ <b>cloud.lab</b>\nТестовое сообщение. Бот готов к выгрузке.');
+      status.textContent = 'Тестовое сообщение отправлено: ' + ids.length;
+    } catch (e) { status.textContent = 'Ошибка: ' + (e.message || 'проверьте токен и ID'); }
+  });
+  const chips = $('#adminIdChips');
+  if (chips) chips.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-delid]');
+    if (!b) return;
+    const ids = adminIds().filter(x => x !== b.dataset.delid);
+    localStorage.setItem(ADMIN_IDS_KEY, ids.join(','));
+    const input = $('#exportChat');
+    if (input) input.value = ids.join(', ');
+    renderExport();
+  });
+  $('#notifyEnable').addEventListener('click', async () => {
+    saveExportSettings();
+    localStorage.setItem(ADMIN_IDS_KEY, parseIds($('#exportChat').value).join(','));
+    const token = tgToken();
+    const ids = adminIds();
+    const status = $('#notifyStatus');
+    if (!token || !ids.length) { status.textContent = 'Сначала укажите токен и хотя бы один ID.'; toast('Заполните токен и ID', 'err'); return; }
+    try {
+      const saved = await syncBotSettings(ids);
+      status.textContent = saved
+        ? 'Включены · ID: ' + ids.join(', ')
+        : 'Токен сохранён в браузере, но таблица bot_settings недоступна. Выполните supabase/telegram-notify.sql.';
+      toast(saved ? 'Уведомления о заказах включены' : 'Включено локально — нужен SQL из инструкции', saved ? 'ok' : 'err');
+    } catch (e) { status.textContent = 'Ошибка: ' + (e.message || 'проверьте schema.sql'); toast('Не удалось включить', 'err'); }
+  });
+  $('#notifyFlush').addEventListener('click', () => flushOrderNotifications(false));
+  $('#notifyTest').addEventListener('click', async () => {
+    saveExportSettings();
+    localStorage.setItem(ADMIN_IDS_KEY, parseIds($('#exportChat').value).join(','));
+    const status = $('#notifyStatus');
+    const id = 'TEST-' + Date.now().toString(36).toUpperCase();
+    const payload = {
+      customer: { name: 'Тест', phone: '+7 900 000-00-00', telegram: '@test' },
+      method: 'pickup', address: 'Самовывоз', payment: 'Тест', total: 1,
+      items: [{ title: 'Тестовый товар', variant: 'Тест', price: 1, qty: 1 }],
+      comment: 'Проверка уведомлений'
+    };
+    try {
+      const r = await api('/rest/v1/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ id, created_at: new Date().toISOString(), status: 'new', customer_name: 'Тест', phone: '+7 900 000-00-00', telegram: '@test', total: 1, payload, notified: false })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      await refreshOrders();
+      const res = await flushOrderNotifications(true);
+      status.textContent = 'Тестовый заказ ' + id + ' создан. Отправлено: ' + res.sent;
+    } catch (e) { status.textContent = 'Ошибка: ' + (e.message || 'проверьте schema.sql'); }
+  });
+  $('#notifyDisable').addEventListener('click', async () => {
+    const status = $('#notifyStatus');
+    try {
+      const r = await api('/rest/v1/bot_settings?id=eq.main', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ bot_token: null, chat_id: null, admin_ids: [] })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      botSettings = null;
+      status.textContent = 'Выключены';
+      toast('Уведомления выключены', 'ok');
+    } catch (e) { status.textContent = 'Ошибка: ' + (e.message || 'таблица bot_settings не создана'); }
   });
   $('#exportStart').addEventListener('click', runExport);
   $('#exportStop').addEventListener('click', () => { exportStop = true; });
 }
 
-/* ───────────────────────────── data ───────────────────────────── */
+/* ───────────────────────────── audit ───────────────────────────── */
+function renderAudit() {
+  const products = data.products || [];
+  const categories = data.categories || [];
+  const districtsList = data.districts || [];
+  const noImg = products.filter(p => !p.img).length;
+  const noCat = products.filter(p => !categories.some(c => c.key === p.cat)).length;
+  const zeroPrice = products.filter(p => !(Number(p.price) > 0)).length;
+  const noGroups = products.filter(p => !(p.groups || []).length).length;
+  const zeroStock = products.reduce((n, p) => n + (p.groups || []).reduce((m, g) => m + (g.options || []).filter(o => o && o.stock === 0).length, 0), 0);
+  const emptyCats = categories.filter(c => !products.some(p => p.cat === c.key)).length;
+  const titleMap = {};
+  products.forEach(p => { const k = String(p.title || '').trim().toLowerCase(); if (k) titleMap[k] = (titleMap[k] || 0) + 1; });
+  const dupes = Object.values(titleMap).filter(n => n > 1).length;
+  const noPhone = orders.filter(o => { const c = (o.payload || {}).customer || {}; return !(c.phone || o.phone); }).length;
+  const deliveryPrices = districtsList.map(d => Number(d.price) || 0);
+  const minDelivery = deliveryPrices.length ? Math.min(...deliveryPrices) : 0;
+  const maxDelivery = deliveryPrices.length ? Math.max(...deliveryPrices) : 0;
+  const free = (data.settings.freeDeliveryDistricts || []).length;
+  const revenue = orders.filter(o => o.status === 'done').reduce((s, o) => s + (Number((o.payload || {}).total != null ? (o.payload || {}).total : o.total) || 0), 0);
+
+  const row = (label, value, bad) => '<div class="audit-row"><span>' + label + '</span><b class="' + (bad ? 'bad' : 'good') + '">' + value + '</b></div>';
+  const card = (title, rows) => '<div class="card pad"><h3 style="font-size:15px;margin-bottom:10px">' + title + '</h3>' + rows + '</div>';
+
+  $('#content').innerHTML = '<div class="stat-row">'
+    + '<div class="card stat"><span>Товары</span><b>' + products.length + '</b></div>'
+    + '<div class="card stat"><span>Категории</span><b>' + categories.length + '</b></div>'
+    + '<div class="card stat"><span>Заказы</span><b>' + orders.length + '</b></div>'
+    + '<div class="card stat"><span>Выручка (отдано)</span><b style="font-size:20px">' + money(revenue) + '</b></div>'
+    + '</div>'
+    + '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">'
+    + card('Каталог', row('Без фото', noImg, noImg > 0) + row('Без категории', noCat, noCat > 0) + row('С ценой 0 ₽', zeroPrice, zeroPrice > 0) + row('Без вкусов', noGroups, noGroups > 0) + row('Дубли названий', dupes, dupes > 0))
+    + card('Остатки', row('Вкусы с остатком 0', zeroStock, zeroStock > 0) + row('Категории без товаров', emptyCats, emptyCats > 0) + row('Видимых товаров', products.filter(p => !p.hidden).length, false) + row('Скрытых товаров', products.filter(p => p.hidden).length, false))
+    + card('Доставка', row('Районов', districtsList.length, false) + row('Цена от', money(minDelivery), false) + row('Цена до', money(maxDelivery), false) + row('Бесплатных районов', free, false))
+    + card('Заказы', row('Новых', orders.filter(o => o.status === 'new').length, false) + row('Отдано', orders.filter(o => o.status === 'done').length, false) + row('Отменено', orders.filter(o => o.status === 'canceled').length, false) + row('Без телефона', noPhone, noPhone > 0))
+    + '</div>'
+    + '<div class="toolbar" style="margin-top:14px"><button class="btn" id="auditReload">Обновить сверку</button>'
+    + '<span class="note">Проверка идёт по данным, загруженным в админку.</span></div>';
+  $('#auditReload').addEventListener('click', async () => { await loadData(); render(); toast('Сверка обновлена', 'ok'); });
+}
+
 function renderData() {
   $('#content').innerHTML = '<div class="stat-row">'
     + '<div class="card stat"><span>Товары</span><b>' + data.products.length + '</b></div>'
