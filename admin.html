@@ -881,32 +881,52 @@ async function syncBotSettings(ids) {
 function orderTelegramText(o) {
   const p = o.payload || {};
   const c = p.customer || {};
-  const lines = [];
-  lines.push('🛒 <b>Новый заказ</b> <code>' + esc(o.id) + '</code>');
-  lines.push('🕒 ' + dt(o.created_at));
-  lines.push('👤 ' + esc(c.name || o.customer_name || '—'));
-  lines.push('📞 ' + esc(c.phone || o.phone || '—'));
-  lines.push('✈️ ' + esc(c.telegram || o.telegram || '—'));
+  const rub = n => fmt(Math.round(Number(n) || 0)) + '₽';
+  const out = [];
+  out.push('🛒 · <code>' + esc(o.id) + '</code>');
+  out.push('');
+
+  const info = [];
+  if (c.name || o.customer_name) info.push('👤 ' + esc(c.name || o.customer_name));
+  info.push('📞 ' + esc(c.phone || o.phone || '—'));
+  const tg = c.telegram || o.telegram || '';
+  if (tg) info.push('✈️ ' + esc(tg));
+  if (p.comment) info.push('💬 ' + esc(p.comment));
   const manager = p.manager || o.manager;
-  if (manager) lines.push('🧑‍💼 Менеджер: @' + esc(String(manager).replace(/^@+/, '')));
-  if (p.method === 'pickup') lines.push('🏪 Самовывоз: ' + esc(p.address || '—'));
-  else lines.push('🚚 Доставка: ' + esc(p.address || '—') + (p.district ? ' · ' + esc(p.district) : ''));
-  if (p.receiptTime) lines.push('⏰ ' + esc(p.receiptTime));
-  if (p.payment) lines.push('💳 ' + esc(p.payment));
-  const items = p.items || [];
-  if (items.length) {
-    lines.push('');
-    lines.push('📦 <b>Состав</b>');
-    items.forEach(it => {
-      const qty = Number(it.qty) || 1;
-      lines.push('• ' + esc(it.title || 'Товар') + (it.variant ? ' / ' + esc(it.variant) : '') + ' × ' + qty + ' — ' + money((Number(it.price) || 0) * qty));
-    });
+  if (manager) info.push('🧑‍💼 @' + esc(String(manager).replace(/^@+/, '')));
+  if (p.method === 'pickup') {
+    info.push('📦 Самовывоз' + (p.address ? ' — ' + esc(p.address) : ''));
+  } else {
+    const addr = [p.district ? esc(p.district) : '', p.address ? esc(p.address) : ''].filter(Boolean).join(' — ');
+    info.push('🚚 Доставка' + (addr ? ' — ' + addr : ''));
   }
-  const total = p.total != null ? p.total : o.total;
-  lines.push('');
-  lines.push('💰 <b>Итого: ' + money(total) + '</b>');
-  if (p.comment) lines.push('💬 ' + esc(p.comment));
-  return lines.join('\n');
+  if (p.receiptTime) info.push('⏰ ' + esc(p.receiptTime));
+  out.push('📁 · Информация');
+  info.forEach((line, i) => out.push((i === info.length - 1 ? '└ ' : '├ ') + line));
+  out.push('');
+
+  const items = p.items || [];
+  out.push('🛒 · Содержимое заказа');
+  items.forEach((it, idx) => {
+    const qty = Math.max(1, Number(it.qty) || 1);
+    const price = Number(it.price) || 0;
+    const lastItem = idx === items.length - 1;
+    out.push('├ ' + esc(it.title || 'Товар') + ' - ' + rub(price * qty));
+    if (it.variant) out.push((lastItem ? '╵' : '│') + '  └ ' + esc(it.variant) + ' - ' + qty + 'шт.');
+  });
+  if (!items.length) out.push('└ —');
+  out.push('');
+
+  const subtotal = items.length
+    ? items.reduce((sum, it) => sum + (Number(it.price) || 0) * Math.max(1, Number(it.qty) || 1), 0)
+    : Number(p.total) || 0;
+  const delivery = Number(p.deliveryFee != null ? p.deliveryFee : p.delivery) || 0;
+  const total = p.total != null ? Number(p.total) : subtotal + delivery;
+  out.push('💰 · Чек');
+  out.push('├ Товары - ' + rub(subtotal));
+  if (delivery > 0) out.push('├ Доставка - ' + rub(delivery));
+  out.push('└ Итого - ' + rub(total));
+  return out.join('\n');
 }
 function orderKeyboard(o) {
   const base = adminBaseUrl() + '?o=' + encodeURIComponent(o.id);
@@ -2089,27 +2109,44 @@ function productExportText(product, opts) {
   const visible = opts.hideEmpty
     ? all.filter(v => typeof v.stock !== 'number' || v.stock > 0)
     : all;
+  const price = Number(product.price) || 0;
+  let totalQty = 0;
+  let totalSum = 0;
+  visible.forEach(v => {
+    const qty = (typeof v.stock === 'number') ? v.stock : 0;
+    totalQty += qty;
+    totalSum += (price + (Number(v.extraPrice) || 0)) * qty;
+  });
+
   const head = [];
   if (opts.name) head.push('<b>' + esc(product.title || 'Без названия') + '</b>');
   if (opts.category) head.push('📁 ' + esc(catLabel(product.cat)));
-  if (opts.price) head.push('💰 ' + money(product.price));
-  if (opts.count) head.push('🎨 Вкусов: ' + visible.length);
+  if (opts.price) head.push('💰 ' + money(price));
+  if (opts.count) head.push('🎨 Вариантов: ' + visible.length);
   if (opts.desc && product.desc) head.push(esc(product.desc));
 
-  const flavorList = visible.length
-    ? visible.map(v => flavorLine(v, opts)).join('\n')
-    : 'Нет в наличии';
-  let flavors = '';
-  let single = head.join('\n');
-  if (opts.flavors) {
-    const lines = [];
-    if (opts.name) lines.push('<b>' + esc(product.title || 'Без названия') + '</b>');
-    if (opts.count) lines.push('🎨 Вкусов: ' + visible.length);
-    lines.push(flavorList);
-    flavors = lines.join('\n');
-    single = [single, flavorList].filter(Boolean).join('\n\n');
+  const lines = visible.map(v => flavorLine(v, opts));
+  const tail = '📦 Всего: ' + totalQty + ' шт. — ' + money(totalSum);
+
+  let body = lines.join('\n');
+  let extra = '';
+  const build = () => [head.join('\n'), body, tail].filter(Boolean).join('\n');
+  let text = build();
+  if (text.length > 1000 && lines.length) {
+    const keep = [];
+    for (let i = 0; i < lines.length; i++) {
+      const next = keep.concat([lines[i]]).join('\n');
+      if ((head.join('\n') + '\n' + next + '\n' + tail).length > 960) {
+        extra = '… ещё ' + (lines.length - keep.length) + ' вариантов';
+        break;
+      }
+      keep.push(lines[i]);
+    }
+    body = keep.join('\n') + (extra ? '\n' + extra : '');
+    text = build();
   }
-  return { head: head.join('\n'), flavors, single, visible, total: all.length };
+  if (text.length > 1024) text = text.slice(0, 1020) + '…';
+  return { text, head: head.join('\n'), visible, total: all.length, totalQty, totalSum };
 }
 
 async function runExport() {
@@ -2138,33 +2175,23 @@ async function runExport() {
     if (exportStop) { exportLog('Остановлено пользователем'); break; }
     try {
       const parts = productExportText(product, opts);
-      const combined = parts.single;
-      let sentAny = false;
-
-      if (opts.photo && product.img) {
+      const caption = parts.text;
+      if (!caption.trim()) {
+        exportLog('— ' + (product.title || product.id) + ': нечего отправлять (все поля выключены)');
+        continue;
+      }
+      if (opts.photo && product.img && caption.length <= 1024) {
         try {
-          const caption = oneMessage(parts.head).slice(0, 1000) || (opts.name ? esc(product.title) : 'Товар');
           await tgPhoto(chatId, product.img, caption);
-          sentAny = true;
-          if (parts.flavors) {
-            await tgText(chatId, oneMessage(parts.flavors));
-            sentAny = true;
-          }
         } catch (photoError) {
           exportLog('Фото не ушло (' + (product.title || '') + '): ' + photoError.message + ' — отправляю текстом');
+          await tgText(chatId, caption);
         }
-      }
-
-      if (!sentAny && combined.trim()) {
-        await tgText(chatId, oneMessage(combined));
-        sentAny = true;
-      }
-      if (!sentAny) {
-        exportLog('— ' + (product.title || product.id) + ': нечего отправлять (все поля выключены)');
       } else {
-        done++;
-        exportLog('✓ ' + (product.title || product.id) + ' · вкусов: ' + parts.visible.length);
+        await tgText(chatId, caption);
       }
+      done++;
+      exportLog('✓ ' + (product.title || product.id) + ' · вариантов: ' + parts.visible.length + ' · всего: ' + parts.totalQty + ' шт.');
     } catch (error) {
       errors++;
       exportLog('✗ ' + (product.title || product.id) + ': ' + (error.message || 'ошибка'));
@@ -2214,14 +2241,14 @@ function renderExport() {
     + '</div>'
     + '</div>'
     + '<div class="card pad"><h3 style="font-size:15px;margin-bottom:4px">Что показывать</h3>'
-    + '<p class="note" style="margin-bottom:8px">Вкусы всегда уходят одним отдельным сообщением на товар.</p>'
+    + '<p class="note" style="margin-bottom:8px">Один товар — одно сообщение: фото, название, цена, варианты и общая сумма за всё количество.</p>'
     + '<div class="form-grid" style="gap:2px 12px">'
     + check('optPhoto', 'Фото', opts.photo)
     + check('optName', 'Название', opts.name)
     + check('optPrice', 'Цена', opts.price)
-    + check('optCount', 'Количество вкусов', opts.count)
-    + check('optFlavors', 'Список вкусов', opts.flavors)
-    + check('optHideEmpty', 'Скрывать вкусы с нулём', opts.hideEmpty)
+    + check('optCount', 'Количество вариантов', opts.count)
+    + check('optFlavors', 'Список вариантов', opts.flavors)
+    + check('optHideEmpty', 'Скрывать варианты с нулём', opts.hideEmpty)
     + check('optStock', 'Остатки', opts.stock)
     + check('optExtra', 'Наценки', opts.extra)
     + check('optCategory', 'Категория', opts.category)
