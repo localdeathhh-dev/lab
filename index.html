@@ -12,17 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-/* мгновенное применение темы — до первой отрисовки, чтобы не было «мигания» */
-(function () {
-  try {
-    var m = localStorage.getItem('cl_theme');
-    if (m !== 'light' && m !== 'dark' && m !== 'auto') m = 'auto';
-    var d = m === 'dark' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-    var mt = document.querySelector('meta[name="theme-color"]');
-    if (mt) mt.setAttribute('content', d ? '#000000' : '#ffffff');
-  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
-})();
+/* фиксированная светлая тема — переключатель убран */
+document.documentElement.setAttribute('data-theme', 'light');
 </script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -3763,6 +3754,154 @@ html[data-skin]:not([data-skin="classic"]) .status-chip { border-radius: 999px; 
 .skin-prev-expensive i { left: 8px; top: 8px; width: 34px; height: 6px; border-radius: 3px; background: #fff; }
 .skin-prev-expensive b { left: 8px; top: 24px; width: 82%; height: 24px; border-radius: 6px; background: rgba(255,255,255,.88); }
 .skin-prev-expensive u { left: 8px; bottom: 9px; width: 44%; height: 15px; border-radius: 999px; background: linear-gradient(135deg,#6e74e3,#7e85fe); }
+
+/* ══════════════════════════════════════════════════════════════
+   СТИЛЬ 2 · WALLET (Telegram Wallet / iOS)
+   Включается в админке: Оформление → Стиль интерфейса → Wallet
+   ══════════════════════════════════════════════════════════════ */
+html[data-ui="wallet"] {
+  --bg:#000000; --bg-soft:#0b0b0c;
+  --surface:#1c1c1e; --surface-2:#2c2c2e; --surface-3:#3a3a3c; --surface-4:#48484a;
+  --text:#ffffff; --text-2:#a1a1a6; --text-3:#6e6e73; --text-on:#ffffff;
+  --hairline:rgba(255,255,255,.09); --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.07); --fill-2:rgba(255,255,255,.12); --fill-3:rgba(255,255,255,.18);
+  --accent:#2f7cf6; --accent-2:#4b93ff; --on-accent:#ffffff;
+  --accent-soft:rgba(47,124,246,.18);
+  --shadow-1:none; --shadow-2:none;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+}
+html[data-ui="wallet"] body,
+html[data-ui="wallet"] .app { background:#000; color:var(--text); }
+html[data-ui="wallet"] .bg-glow { display:none; }
+html[data-ui="wallet"] .screens { max-width:560px; }
+
+/* шапка */
+html[data-ui="wallet"] .home-header {
+  background:#000 !important; background-image:none !important;
+  padding:14px 18px 4px; border-radius:0;
+}
+html[data-ui="wallet"] .home-header::after,
+html[data-ui="wallet"] .home-header::before { display:none !important; }
+html[data-ui="wallet"] .brand-bar { justify-content:space-between; }
+html[data-ui="wallet"] .brand-logo { width:30px; height:30px; filter:none; }
+html[data-ui="wallet"] .brand-wordmark b { color:#fff; font-size:19px; font-weight:700; letter-spacing:-.03em; }
+html[data-ui="wallet"] .brand-wordmark b i { color:#8e8e93; font-style:normal; }
+html[data-ui="wallet"] .shop-status {
+  background:var(--surface); color:var(--text-2); border:0; padding:6px 10px; border-radius:99px; font-size:11px;
+}
+html[data-ui="wallet"] .shop-status.on { color:#4cd964; }
+html[data-ui="wallet"] .hello-row { margin-top:16px; }
+html[data-ui="wallet"] .hello-txt h1 { color:#fff; font-size:28px; font-weight:800; letter-spacing:-.04em; }
+html[data-ui="wallet"] .hello-txt span { color:#8e8e93; font-size:12.5px; }
+
+/* скрываем промо-блоки, оставляем список */
+html[data-ui="wallet"] .banner-wrap,
+html[data-ui="wallet"] #gwBannerWrap,
+html[data-ui="wallet"] .brands-run,
+html[data-ui="wallet"] .promo-line { display:none !important; }
+
+/* карточка-баланс */
+.wallet-hero { display:none; }
+html[data-ui="wallet"] .wallet-hero { display:block; padding:10px 18px 6px; }
+.wh-hello { color:#8e8e93; font-size:12px; font-weight:600; margin-bottom:8px; }
+.wh-hello span { color:#fff; }
+.wh-card {
+  background:#1c1c1e; border-radius:20px; padding:18px 18px 16px;
+  background-image:radial-gradient(120% 120% at 100% 0%, rgba(47,124,246,.35), transparent 55%);
+}
+.wh-label { font-size:12px; color:#a1a1a6; font-weight:600; }
+.wh-balance { font-size:34px; font-weight:800; letter-spacing:-.045em; margin-top:2px; }
+.wh-balance i { font-style:normal; font-size:13px; font-weight:600; color:#8e8e93; margin-left:4px; }
+.wh-sub { font-size:11.5px; color:#6e6e73; margin-top:4px; }
+.wh-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.wh-act { background:#1c1c1e; border-radius:16px; padding:12px 14px; text-align:left; color:#fff; }
+.wh-act b { display:block; font-size:16px; letter-spacing:-.02em; }
+.wh-act span { display:block; font-size:11.5px; color:#8e8e93; margin-top:2px; }
+.wh-act:active { background:#2c2c2e; }
+
+/* категории — компактные плитки */
+html[data-ui="wallet"] .quick-cats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px 18px 4px;
+}
+html[data-ui="wallet"] .qcat {
+  background:#1c1c1e; border-radius:14px; padding:10px 8px; border:0; box-shadow:none;
+  display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+}
+html[data-ui="wallet"] .qcat .ic { width:26px; height:26px; color:#fff; }
+html[data-ui="wallet"] .qcat-cnt { display:none; }
+html[data-ui="wallet"] .qcat-name { color:#fff; font-size:11px; font-weight:600; line-height:1.2; }
+
+/* товары — строки списка */
+html[data-ui="wallet"] .section { padding-left:0; padding-right:0; }
+html[data-ui="wallet"] .section-head { padding:0 18px; }
+html[data-ui="wallet"] .section-head h2 { color:#8e8e93; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+html[data-ui="wallet"] .section-head .sh-ic { color:#8e8e93; }
+html[data-ui="wallet"] .section-link { color:var(--accent); font-size:12.5px; }
+html[data-ui="wallet"] #homeGrid.hscroll { display:block; overflow:visible; padding:0 18px; }
+html[data-ui="wallet"] .grid { display:block; padding:0 18px; }
+html[data-ui="wallet"] .pcard {
+  display:flex; flex-direction:row; align-items:center; gap:12px;
+  background:transparent; border:0; border-bottom:1px solid var(--hairline);
+  border-radius:0; box-shadow:none; padding:10px 0; overflow:visible;
+}
+html[data-ui="wallet"] .pcard:last-child { border-bottom:0; }
+html[data-ui="wallet"] .pcard:active { transform:none; background:rgba(255,255,255,.04); }
+html[data-ui="wallet"] .pcard-ph {
+  width:56px; height:56px; aspect-ratio:auto; border-radius:14px; flex:none;
+  background:#2c2c2e; overflow:hidden;
+}
+html[data-ui="wallet"] .pcard-ph::after { display:none; }
+html[data-ui="wallet"] .pcard-fallback { font-size:9px; color:#8e8e93; }
+html[data-ui="wallet"] .pcard-top { display:none; }
+html[data-ui="wallet"] .pcard-info { position:static; padding:0; flex:1; min-width:0; background:none; }
+html[data-ui="wallet"] .pcard-title { color:#fff; font-size:14.5px; font-weight:600; letter-spacing:-.01em; }
+html[data-ui="wallet"] .pcard-bottom { margin-top:3px; display:flex; align-items:center; gap:8px; }
+html[data-ui="wallet"] .pcard-price { color:#8e8e93; font-size:13px; font-weight:600; }
+html[data-ui="wallet"] .pcard-meta-w { color:#6e6e73; font-size:11.5px; margin-top:1px; }
+html[data-ui="wallet"] .pcard-info .pcard-title { color:#fff; white-space:normal; }
+html[data-ui="wallet"] .pcard-add {
+  margin-left:auto; width:30px; height:30px; border-radius:50%;
+  background:rgba(47,124,246,.18) !important; color:#4b93ff !important;
+  border:0 !important; box-shadow:none !important;
+}
+html[data-ui="wallet"] .pcard-out {
+  position:static; background:var(--surface); color:#8e8e93; font-size:10px; border:0; padding:2px 7px; border-radius:99px;
+}
+
+/* верхние панели и поиск */
+html[data-ui="wallet"] .topbar { background:#000; border:0; }
+html[data-ui="wallet"] .topbar-title { color:#fff; font-size:24px; font-weight:800; letter-spacing:-.04em; }
+html[data-ui="wallet"] .search-box,
+html[data-ui="wallet"] .filter-toggle,
+html[data-ui="wallet"] .segment-scroll,
+html[data-ui="wallet"] .shop-filters { background:var(--surface); border:0; }
+html[data-ui="wallet"] .search-box input { color:#fff; }
+html[data-ui="wallet"] .fchip { background:var(--surface); border:0; color:#a1a1a6; }
+html[data-ui="wallet"] .fchip.active { background:var(--accent); color:#fff; }
+
+/* нижняя навигация — плавающая капсула */
+html[data-ui="wallet"] .navbar {
+  background:rgba(28,28,30,.92); border:1px solid var(--hairline); border-radius:26px; height:60px;
+  -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
+}
+html[data-ui="wallet"] .nav-thumb { background:rgba(255,255,255,.14) !important; border-radius:20px; box-shadow:none !important; }
+html[data-ui="wallet"] .nav-btn { color:#8e8e93; }
+html[data-ui="wallet"] .nav-btn.active { color:#fff; }
+html[data-ui="wallet"] .nav-btn svg { stroke:currentColor; }
+
+/* корзина / профиль */
+html[data-ui="wallet"] .cart-item,
+html[data-ui="wallet"] .glass,
+html[data-ui="wallet"] .chk-card,
+html[data-ui="wallet"] .prof-card,
+html[data-ui="wallet"] .stat-card { background:var(--surface); border-color:var(--hairline); box-shadow:none; }
+html[data-ui="wallet"] .chk-input,
+html[data-ui="wallet"] .chk-submit { background:var(--surface-2); border:0; color:#fff; }
+html[data-ui="wallet"] .checkout-btn { background:var(--accent); }
+html[data-ui="wallet"] .sheet { background:#111; }
+html[data-ui="wallet"] .sheet-block { background:var(--surface); border:0; }
+html[data-ui="wallet"] .sheet-title-block h3 { color:#fff; }
+
 </style>
 </head>
 <body>
@@ -3817,6 +3956,8 @@ html[data-skin]:not([data-skin="classic"]) .status-chip { border-radius: 999px; 
           </div>
         </div>
       </div>
+
+      <section class="wallet-hero" id="walletHero" hidden></section>
 
       <div class="promo-line" id="promoLine" style="display:none;"></div>
 
@@ -3915,25 +4056,6 @@ html[data-skin]:not([data-skin="classic"]) .status-chip { border-radius: 999px; 
         <h2 id="profileName">Гость</h2>
         <p id="profileTgId">cloud.lab member</p>
         <div class="cloud-pill"><i id="syncDot"></i><span id="syncLabel">Supabase активно</span></div>
-      </div>
-
-      <div class="section" style="padding-top:14px;">
-        <div class="theme-row">
-          <div class="theme-head">
-            <div class="ic">
-              <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-            </div>
-            <div class="tx">
-              <b>Оформление</b>
-              <span>Светлая, тёмная или как в Telegram</span>
-            </div>
-          </div>
-          <div class="theme-seg" id="themeSeg">
-            <button type="button" data-theme-set="light">Светлая</button>
-            <button type="button" data-theme-set="dark">Тёмная</button>
-            <button type="button" data-theme-set="auto">Авто</button>
-          </div>
-        </div>
       </div>
 
       <div class="section" style="padding-top:14px;">
@@ -4749,6 +4871,7 @@ const DEFAULT_SETTINGS = {
   shopName: 'cloud.lab',
   deliveryPrice: 200,
   freeFrom: 2000,
+  freeDeliveryDistricts: ['vyya', 'krasny', 'center'],
   supportLink: 'https://t.me/',
   adminChatIds: [],
   topPad: 8,
@@ -4776,6 +4899,14 @@ const DEFAULT_DISTRICTS = [
 ];
 const FREE_DELIVERY_DISTRICTS = ['vyya', 'krasny', 'center'];
 const FREE_DELIVERY_FROM = 2000;
+function freeDeliveryDistricts() {
+  return Array.isArray(settings.freeDeliveryDistricts)
+    ? settings.freeDeliveryDistricts
+    : FREE_DELIVERY_DISTRICTS;
+}
+function freeDeliveryFrom() {
+  return Math.max(0, Number(settings.freeFrom) || FREE_DELIVERY_FROM);
+}
 const DEFAULT_SERVICES = [
   {
     id: 'svc1', ic: '🔧', label: 'Ремонт устройств', color: '#8e8e93', active: true,
@@ -5525,9 +5656,38 @@ const SKINS = ['classic','expensive','midnight','ocean','sunset','mint','sakura'
 function currentSkin() {
   return SKINS.indexOf(settings.skin) >= 0 ? settings.skin : 'classic';
 }
+function currentUi() {
+  return settings.ui === 'wallet' ? 'wallet' : 'classic';
+}
+function applyUi() {
+  const ui = currentUi();
+  document.documentElement.setAttribute('data-ui', ui);
+  renderWalletHero();
+}
+function renderWalletHero() {
+  const box = document.getElementById('walletHero');
+  if (!box) return;
+  if (currentUi() !== 'wallet') { box.innerHTML = ''; box.hidden = true; return; }
+  box.hidden = false;
+  const u = getTgUser();
+  const name = (u && (u.name || u.first_name)) ? String(u.name || u.first_name) : 'гость';
+  const { subtotal, count } = cartTotals();
+  box.innerHTML = '<div class="wh-hello">cloud.lab · <span>' + esc(name) + '</span></div>'
+    + '<div class="wh-card">'
+    + '<div class="wh-label">Бонусный баланс</div>'
+    + '<div class="wh-balance">' + Number(getPoints() || 0).toLocaleString('ru-RU') + ' <i>бонусов</i></div>'
+    + '<div class="wh-sub">1 бонус = 1 ₽ при оплате заказа</div>'
+    + '</div>'
+    + '<div class="wh-actions">'
+    + '<button class="wh-act" type="button" data-wh="catalog"><b>' + products.filter(p => !p.hidden).length + '</b><span>товаров</span></button>'
+    + '<button class="wh-act" type="button" data-wh="cart"><b>' + (count ? fmt(subtotal) + ' ₽' : '0 ₽') + '</b><span>в корзине · ' + count + '</span></button>'
+    + '</div>';
+  box.querySelectorAll('[data-wh]').forEach(b => b.addEventListener('click', () => goto(b.dataset.wh)));
+}
 function applySkin() {
   const skin = currentSkin();
   document.documentElement.setAttribute('data-skin', skin);
+  try { applyUi(); } catch (e) {}
   try {
     const mt = document.querySelector('meta[name="theme-color"]');
     if (mt) {
@@ -5697,23 +5857,37 @@ function productCard(p, delay, noPop) {
     '<span class="pcard-cat">' + esc(labelFor(p.cat)) + '</span>'
     + (r.n ? '<span class="pcard-rate">' + starsHTML(r.avg) + '</span>' : '')
     + (tags.length ? '<span class="pcard-tags">' + tags.map(t => '<b>' + esc(t) + '</b>').join('') + '</span>' : '');
-  card.innerHTML =
-    '<div class="pcard-ph">'
-    + (hasImg
-      ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
-      : (/CHEWE/i.test(p.title) ? '<div class="pcard-fallback photo-placeholder">' + ic('box') + '<small>Фото пока нет</small></div>' : '<div class="pcard-fallback">cloud.lab</div>'))
-    + '<div class="pcard-top">' + topLeft + '</div>'
-    + (out ? '<span class="pcard-out">нет в наличии</span>' : '')
-    + '<div class="pcard-info">'
-    + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
-    + '<div class="pcard-bottom">'
-    + '<span class="pcard-price">' + fmt(p.price) + '</span>'
-    + '<div class="pcard-add' + (inCart ? ' in-cart' : '') + '" data-add="' + esc(String(p.id)) + '">'
+  const photoHTML = hasImg
+    ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+    : (/CHEWE/i.test(p.title) ? '<div class="pcard-fallback photo-placeholder">' + ic('box') + '<small>Фото пока нет</small></div>' : '<div class="pcard-fallback">cloud.lab</div>');
+  const addHTML = '<div class="pcard-add' + (inCart ? ' in-cart' : '') + '" data-add="' + esc(String(p.id)) + '">'
     + '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
     + (inCart ? '<span>' + cartQtyForProduct(p.id) + '</span>' : '')
-    + '</div>'
-    + '</div>'
     + '</div>';
+  if (currentUi() === 'wallet') {
+    card.innerHTML = '<div class="pcard-ph">' + photoHTML + '</div>'
+      + '<div class="pcard-info">'
+      + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
+      + '<div class="pcard-meta-w">' + esc(labelFor(p.cat))
+        + (r.n ? ' · ★ ' + r.avg.toFixed(1) : '')
+        + (out ? ' · нет в наличии' : '') + '</div>'
+      + '<div class="pcard-bottom"><span class="pcard-price">' + fmt(p.price) + '</span>' + addHTML + '</div>'
+      + '</div>';
+  } else {
+    card.innerHTML =
+      '<div class="pcard-ph">'
+      + photoHTML
+      + '<div class="pcard-top">' + topLeft + '</div>'
+      + (out ? '<span class="pcard-out">нет в наличии</span>' : '')
+      + '<div class="pcard-info">'
+      + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
+      + '<div class="pcard-bottom">'
+      + '<span class="pcard-price">' + fmt(p.price) + '</span>'
+      + addHTML
+      + '</div>'
+      + '</div>'
+      + '</div>';
+  }
   card.addEventListener('animationend', () => { try { card.style.willChange = 'auto'; } catch (e) {} }, { once: true });
   return card;
 }
@@ -6017,6 +6191,7 @@ function updateCartUI() {
   }
   const st = document.getElementById('statItems');
   if (st) st.textContent = count;
+  try { if (currentUi() === 'wallet') renderWalletHero(); } catch (e) {}
   saveCart();
 }
 function renderCart() {
@@ -6028,13 +6203,22 @@ function renderCart() {
     return;
   }
   const { subtotal } = cartTotals();
-  const freeFrom = +settings.freeFrom || FREE_DELIVERY_FROM;
+  const freeFrom = freeDeliveryFrom();
   const left = Math.max(0, freeFrom - subtotal);
+  const freeNames = freeDeliveryDistricts()
+    .map(id => districts.find(d => d.id === id))
+    .filter(Boolean)
+    .map(d => d.name)
+    .join(', ');
+  const freeWhere = freeNames ? ('в ' + freeNames) : '';
 
+  const leftLabel = freeNames
+    ? 'До бесплатной доставки ' + freeWhere + ' осталось'
+    : 'До бесплатной доставки осталось';
   let html = '<div class="free-ship-bar"><p>'
     + (left > 0
-      ? 'До бесплатной доставки осталось <b>' + fmt(left) + '</b>'
-      : 'Доставка по городу — <b>бесплатно</b>')
+      ? leftLabel + ' <b>' + fmt(left) + '</b>'
+      : (freeNames ? 'Бесплатная доставка ' + freeWhere : 'Доставка рассчитывается по району'))
     + '</p><div class="free-ship-track"><i style="width:' + Math.min(100, Math.round(subtotal / freeFrom * 100)) + '%"></i></div></div>';
 
   const groups = new Map();
@@ -6535,7 +6719,7 @@ let mapPick = { lat: null, lon: null, addr: '' };
 
 function districtPrice(d) {
   if (!d) return 0;
-  if (FREE_DELIVERY_DISTRICTS.includes(d.id) && cartTotals().subtotal >= FREE_DELIVERY_FROM) return 0;
+  if (freeDeliveryDistricts().includes(d.id) && cartTotals().subtotal >= freeDeliveryFrom()) return 0;
   return Number(d.price) || 0;
 }
 function formatPhone(v) {
@@ -6649,7 +6833,7 @@ function updateCheckoutTotals() {
   renderPaymentTotal(afterPoints + fee, fee);
   let sum = count + ' шт · товары ' + fmt(subtotal);
   if (chkMethod === 'pickup') sum += ' · самовывоз';
-  else if (chkDistrict) sum += ' · доставка (' + chkDistrict.name + ') ' + (delivery === 0 && chkDistrict.price > 0 ? 'бесплатно от ' + FREE_DELIVERY_FROM + ' ₽' : fmt(delivery));
+  else if (chkDistrict) sum += ' · доставка (' + chkDistrict.name + ') ' + (delivery === 0 && chkDistrict.price > 0 ? 'бесплатно от ' + freeDeliveryFrom() + ' ₽' : fmt(delivery));
   else sum += ' · доставка: выберите район';
   if (promoD > 0) sum += ' · промокод ' + chkPromo.code + ' −' + fmt(promoD);
   if (discount > 0) sum += (afterPoints <= 0 ? ' · полностью бонусами' : ' · бонусы −' + fmt(discount));
@@ -6849,7 +7033,10 @@ function submitOrder() {
   const order = {
     id: 'CL-' + Date.now().toString(36).toUpperCase(),
     createdAt: new Date().toISOString(),
-    items: Object.values(state.cart).map(i => ({ productId: i.id, title: i.title, variant: i.variantLabel || '', price: i.price, qty: i.qty })),
+    items: Object.values(state.cart).map(i => ({
+      productId: i.id, title: i.title, variant: i.variantLabel || '', price: i.price, qty: i.qty,
+      variants: (i.sel || []).map(pair => ({ gi: pair[0], oi: pair[1], qty: pair[2] }))
+    })),
     manager,
     subtotal, delivery, total: base + delivery - pointsDiscount + transferFee,
     pointsUsed, pointsDiscount, transferFee,
@@ -9423,10 +9610,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ──────────────────────────────── INIT ──────────────────────────────── */
 /* Тема применяется первой — до любой отрисовки */
-applyTheme(getStoredTheme(), false);
+applyTheme('light', false);
 hydrateDucks();
-wireThemeControls();
-watchSystemTheme();
 document.title = settings.shopName || CONFIG.SHOP_NAME;
 ensureCatColors();
 harmonizeCatColors();
