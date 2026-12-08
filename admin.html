@@ -370,6 +370,7 @@ textarea.input{min-height:80px;resize:vertical}
 const SUPABASE_URL = 'https://ipbscbtxdlgvkylhxwho.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8V7IGskMTui-Wtr3SfpKiw_gxKylahu';
 const SESSION_KEY = 'cl_admin_session_v2';
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -1663,7 +1664,7 @@ function openProduct(id) {
   $('#pImgFile').addEventListener('change', (e) => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
-    compressImage(f, (uri) => {
+    pickImageFile(f, (uri) => {
       $('#pImg').value = uri;
       const prev = $('#pImgPrev');
       prev.src = uri;
@@ -1716,23 +1717,33 @@ function openProduct(id) {
   });
 }
 
-function compressImage(file, cb) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 900;
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      cb(canvas.toDataURL('image/jpeg', 0.82));
-    };
-    img.src = reader.result;
+function pickImageFile(file, cb) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('Это не изображение', 'err'); return; }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    toast('Файл ' + (file.size / 1048576).toFixed(1) + ' МБ — максимум 4 МБ', 'err');
+    return;
+  }
+  const fallback = () => {
+    const reader = new FileReader();
+    reader.onload = () => cb(reader.result);
+    reader.onerror = () => toast('Не удалось прочитать файл', 'err');
+    reader.readAsDataURL(file);
   };
-  reader.readAsDataURL(file);
+  if (!session) { fallback(); return; }
+  const ext = (String(file.name || '').split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+  const path = 'products/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  api('/storage/v1/object/media/' + path, {
+    method: 'POST',
+    headers: { 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'false' },
+    body: file
+  }).then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    cb(SUPABASE_URL + '/storage/v1/object/public/media/' + path);
+  }).catch(() => {
+    toast('Storage недоступен — фото сохранено в базу', 'warn');
+    fallback();
+  });
 }
 
 /* ───────────────────────────── categories ───────────────────────────── */

@@ -5572,11 +5572,9 @@ function syncCloud(immediate) {
         products = doc.products;
         LS.set('cl_products', products);
       }
-      doc.products = (products.length || !cloudHasProducts) ? products : doc.products;
-      doc.categories = categories;
-      doc.banners = banners;
-      doc.settings = settings;
-      doc.districts = districts;
+      /* каталог, темы и настройки принадлежат админке:
+         гость их только читает, иначе старая копия затирает правки администратора */
+      if (!cloudHasProducts && products.length) doc.products = products;
       doc.misc = miscRevenue;
       doc.pointAdj = pointAdjustments;
       doc.giveaways = giveaways;
@@ -9609,6 +9607,7 @@ document.addEventListener('click', (e) => {
     const f = picker.files && picker.files[0];
     if (!f || !_imgTarget) return;
     if (!/^image\//.test(f.type)) { toast('Это не фото', 'warn'); return; }
+    if (f.size > 4 * 1024 * 1024) { toast('Фото больше 4 МБ', 'warn'); return; }
     const target=_imgTarget;
     const isReview = target && target.id === 'revImg';
     _compressImage(f, data => {
