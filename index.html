@@ -7,19 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>cloud.lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-/* мгновенное применение темы — до первой отрисовки, чтобы не было «мигания» */
-(function () {
-  try {
-    var m = localStorage.getItem('cl_theme');
-    if (m !== 'light' && m !== 'dark' && m !== 'auto') m = 'auto';
-    var d = m === 'dark' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-    var mt = document.querySelector('meta[name="theme-color"]');
-    if (mt) mt.setAttribute('content', d ? '#000000' : '#ffffff');
-  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
-})();
+/* фиксированная светлая тема — переключатель убран */
+document.documentElement.setAttribute('data-theme', 'light');
 </script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -3369,6 +3363,736 @@ input[type="color"]::-moz-color-swatch { border: none; border-radius: 8px; }
 a { color: var(--blue); }
 
 .age-mascot .duck-face { font-size:72px; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SKIN · EXPENSIVE
+   Светлый фон, белые карточки, сиренево-синий акцент и тёмно-синий
+   «герой» на главной. Включается в админке: Оформление → Общий вид.
+   ═══════════════════════════════════════════════════════════════════════ */
+html[data-skin="expensive"] {
+  --bg: #f3f5fb;
+  --bg-soft: #edf0fa;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #e9edf9;
+  --surface-4: #dde3f5;
+  --text: #0b1230;
+  --text-2: #5c6484;
+  --text-3: #7b83a3;
+  --text-on: #ffffff;
+  --hairline: rgba(15, 27, 66, 0.08);
+  --hairline-2: rgba(15, 27, 66, 0.16);
+  --fill: rgba(15, 27, 66, 0.05);
+  --fill-2: rgba(15, 27, 66, 0.09);
+  --fill-3: rgba(15, 27, 66, 0.14);
+  --accent: #5b63d3;
+  --accent-2: #7e85fe;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(110, 116, 227, 0.10);
+  --cyan: #5b63d3;
+  --gold: #5b63d3;
+  --gold-light: #7e85fe;
+  --violet: #7e85fe;
+  --grad: linear-gradient(135deg, #6e74e3 0%, #7e85fe 100%);
+  --grad-soft: rgba(110, 116, 227, 0.10);
+  --glass-bg: #ffffff;
+  --glass-brd: var(--hairline);
+  --shadow-1: 0 1px 2px rgba(10, 20, 60, 0.04);
+  --shadow-2: 0 18px 40px -24px rgba(20, 35, 90, 0.32);
+  --shadow-3: 0 28px 70px -30px rgba(20, 35, 90, 0.38);
+  --blur-bg: rgba(248, 249, 253, 0.86);
+  --blur-nav: rgba(255, 255, 255, 0.82);
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-head: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-num: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-head);
+  --hero-grad:
+    radial-gradient(95% 130% at 88% -20%, rgba(126, 133, 254, 0.72) 0%, transparent 58%),
+    radial-gradient(80% 100% at 0% 115%, rgba(68, 138, 217, 0.55) 0%, transparent 62%),
+    linear-gradient(158deg, #040d21 0%, #0a2450 46%, #1b5199 100%);
+}
+
+/* ── Midnight: чёрный + золото ── */
+html[data-skin="midnight"] {
+  color-scheme: dark;
+  --bg:#070709; --bg-soft:#0b0b0e; --surface:#121216; --surface-2:#17171c; --surface-3:#23232b; --surface-4:#2d2d37;
+  --text:#f4efe3; --text-2:#b9b2a3; --text-3:#8c8577; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08); --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06); --fill-2:rgba(255,255,255,.10); --fill-3:rgba(255,255,255,.15);
+  --accent:#d4af37; --accent-2:#f0cf6a; --on-accent:#15120a; --accent-soft:rgba(212,175,55,.14);
+  --cyan:#d4af37; --gold:#d4af37; --gold-light:#f0cf6a; --violet:#f0cf6a;
+  --grad:linear-gradient(135deg,#b8912b,#f0cf6a); --grad-soft:rgba(212,175,55,.14);
+  --blue:#6fb6ff; --green:#7bd88f; --red:#ff7d75; --amber:#f0b429;
+  --glass-bg:#121216; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.8); --shadow-3:0 28px 70px -30px rgba(0,0,0,.9);
+  --blur-bg:rgba(7,7,9,.9); --blur-nav:rgba(12,12,16,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -15%, rgba(212,175,55,.34), transparent 60%), linear-gradient(160deg,#050505,#17120a 55%,#3a2b0d);
+}
+
+/* ── Ocean: тёмно-синий + бирюза ── */
+html[data-skin="ocean"] {
+  color-scheme: dark;
+  --bg:#04121d; --bg-soft:#061a28; --surface:#0a2233; --surface-2:#0d2a3e; --surface-3:#123a52; --surface-4:#184862;
+  --text:#e9f7ff; --text-2:#9fc3d6; --text-3:#7696a8; --text-on:#fff;
+  --hairline:rgba(160,220,255,.10); --hairline-2:rgba(160,220,255,.18);
+  --fill:rgba(160,220,255,.07); --fill-2:rgba(160,220,255,.12); --fill-3:rgba(160,220,255,.18);
+  --accent:#38d6c4; --accent-2:#7af0e2; --on-accent:#03201d; --accent-soft:rgba(56,214,196,.14);
+  --cyan:#38d6c4; --gold:#38d6c4; --gold-light:#7af0e2; --violet:#7af0e2;
+  --grad:linear-gradient(135deg,#1aa89a,#7af0e2); --grad-soft:rgba(56,214,196,.14);
+  --blue:#6fb6ff; --green:#7bd88f; --red:#ff7d75; --amber:#f0b429;
+  --glass-bg:#0a2233; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.75); --shadow-3:0 28px 70px -30px rgba(0,0,0,.85);
+  --blur-bg:rgba(4,18,29,.9); --blur-nav:rgba(10,34,51,.84);
+  --hero-grad: radial-gradient(90% 120% at 88% -10%, rgba(56,214,196,.35), transparent 60%), linear-gradient(160deg,#021019,#06314a 55%,#0a5c6e);
+}
+
+/* ── Sunset: слива + коралл ── */
+html[data-skin="sunset"] {
+  color-scheme: dark;
+  --bg:#160912; --bg-soft:#1e0c18; --surface:#26101f; --surface-2:#2f1427; --surface-3:#411b34; --surface-4:#522342;
+  --text:#fff1ea; --text-2:#d3a9b9; --text-3:#a87f91; --text-on:#fff;
+  --hairline:rgba(255,200,220,.10); --hairline-2:rgba(255,200,220,.18);
+  --fill:rgba(255,200,220,.07); --fill-2:rgba(255,200,220,.12); --fill-3:rgba(255,200,220,.18);
+  --accent:#ff8a5c; --accent-2:#ff4d8d; --on-accent:#2a0d18; --accent-soft:rgba(255,138,92,.14);
+  --cyan:#ff8a5c; --gold:#ffb86b; --gold-light:#ffd1a1; --violet:#ff4d8d;
+  --grad:linear-gradient(135deg,#ff6b6b,#ff4d8d); --grad-soft:rgba(255,138,92,.14);
+  --blue:#8ab4ff; --green:#7bd88f; --red:#ff6b6b; --amber:#ffb86b;
+  --glass-bg:#26101f; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.75); --shadow-3:0 28px 70px -30px rgba(0,0,0,.85);
+  --blur-bg:rgba(22,9,18,.9); --blur-nav:rgba(38,16,31,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(255,77,141,.38), transparent 60%), linear-gradient(160deg,#160812,#3a1028 55%,#7a1f3d);
+}
+
+/* ── Mint: тёмная зелень + мята ── */
+html[data-skin="mint"] {
+  color-scheme: dark;
+  --bg:#06140f; --bg-soft:#0a1d16; --surface:#0e2a20; --surface-2:#123528; --surface-3:#184634; --surface-4:#1f5842;
+  --text:#eafff6; --text-2:#a9d6c4; --text-3:#7eaa97; --text-on:#fff;
+  --hairline:rgba(180,255,220,.10); --hairline-2:rgba(180,255,220,.18);
+  --fill:rgba(180,255,220,.07); --fill-2:rgba(180,255,220,.12); --fill-3:rgba(180,255,220,.18);
+  --accent:#6ee7b7; --accent-2:#a7f3d0; --on-accent:#052e21; --accent-soft:rgba(110,231,183,.14);
+  --cyan:#6ee7b7; --gold:#6ee7b7; --gold-light:#a7f3d0; --violet:#a7f3d0;
+  --grad:linear-gradient(135deg,#34d399,#a7f3d0); --grad-soft:rgba(110,231,183,.14);
+  --blue:#7dd3fc; --green:#6ee7b7; --red:#ff7d75; --amber:#fbbf24;
+  --glass-bg:#0e2a20; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.75); --shadow-3:0 28px 70px -30px rgba(0,0,0,.85);
+  --blur-bg:rgba(6,20,15,.9); --blur-nav:rgba(14,42,32,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(110,231,183,.32), transparent 60%), linear-gradient(160deg,#03100b,#073527 55%,#0d5c43);
+}
+
+/* ── Sakura: крем + роза ── */
+html[data-skin="sakura"] {
+  color-scheme: light;
+  --bg:#fff7fa; --bg-soft:#fdeef4; --surface:#ffffff; --surface-2:#fffafc; --surface-3:#f8dfe8; --surface-4:#f2cedb;
+  --text:#3a2230; --text-2:#8a5f70; --text-3:#a97f8f;
+  --hairline:rgba(90,30,55,.09); --hairline-2:rgba(90,30,55,.16);
+  --fill:rgba(90,30,55,.05); --fill-2:rgba(90,30,55,.09); --fill-3:rgba(90,30,55,.14);
+  --accent:#e05a86; --accent-2:#ff9bb5; --on-accent:#fff; --accent-soft:rgba(224,90,134,.12);
+  --cyan:#e05a86; --gold:#e05a86; --gold-light:#ff9bb5; --violet:#ff9bb5;
+  --grad:linear-gradient(135deg,#e05a86,#ff9bb5); --grad-soft:rgba(224,90,134,.12);
+  --glass-bg:#fff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(90,30,55,.05); --shadow-2:0 18px 40px -24px rgba(140,40,80,.25); --shadow-3:0 28px 70px -30px rgba(140,40,80,.3);
+  --blur-bg:rgba(255,247,250,.88); --blur-nav:rgba(255,255,255,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(255,155,181,.55), transparent 60%), linear-gradient(160deg,#7a1f45,#c23f6b 55%,#e05a86);
+}
+
+/* ── Sand: тёплый беж + терракота ── */
+html[data-skin="sand"] {
+  color-scheme: light;
+  --bg:#faf6ef; --bg-soft:#f4ede1; --surface:#ffffff; --surface-2:#fffdf9; --surface-3:#f0e5d5; --surface-4:#e6d6c0;
+  --text:#3a2f24; --text-2:#7d6a57; --text-3:#9c8872;
+  --hairline:rgba(70,45,20,.09); --hairline-2:rgba(70,45,20,.17);
+  --fill:rgba(70,45,20,.05); --fill-2:rgba(70,45,20,.09); --fill-3:rgba(70,45,20,.14);
+  --accent:#b5653a; --accent-2:#d99b6c; --on-accent:#fff; --accent-soft:rgba(181,101,58,.12);
+  --cyan:#b5653a; --gold:#b5653a; --gold-light:#d99b6c; --violet:#d99b6c;
+  --grad:linear-gradient(135deg,#a9562d,#d99b6c); --grad-soft:rgba(181,101,58,.12);
+  --glass-bg:#fff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(70,45,20,.05); --shadow-2:0 18px 40px -24px rgba(90,60,30,.25); --shadow-3:0 28px 70px -30px rgba(90,60,30,.3);
+  --blur-bg:rgba(250,246,239,.88); --blur-nav:rgba(255,255,255,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(217,155,108,.55), transparent 60%), linear-gradient(160deg,#3a2416,#6b4226 55%,#a9562d);
+}
+
+/* ── Mono: чёрно-белый ── */
+html[data-skin="mono"] {
+  color-scheme: light;
+  --bg:#f5f5f5; --bg-soft:#ededed; --surface:#ffffff; --surface-2:#fbfbfb; --surface-3:#e6e6e6; --surface-4:#d8d8d8;
+  --text:#111111; --text-2:#5e5e5e; --text-3:#8a8a8a;
+  --hairline:rgba(0,0,0,.09); --hairline-2:rgba(0,0,0,.18);
+  --fill:rgba(0,0,0,.05); --fill-2:rgba(0,0,0,.09); --fill-3:rgba(0,0,0,.15);
+  --accent:#111111; --accent-2:#555555; --on-accent:#fff; --accent-soft:rgba(0,0,0,.08);
+  --cyan:#111111; --gold:#111111; --gold-light:#555555; --violet:#555555;
+  --grad:linear-gradient(135deg,#000,#444); --grad-soft:rgba(0,0,0,.08);
+  --glass-bg:#fff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.05); --shadow-2:0 18px 40px -24px rgba(0,0,0,.25); --shadow-3:0 28px 70px -30px rgba(0,0,0,.3);
+  --blur-bg:rgba(245,245,245,.88); --blur-nav:rgba(255,255,255,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(255,255,255,.18), transparent 60%), linear-gradient(160deg,#050505,#202020 55%,#3d3d3d);
+}
+
+/* ── Neon: чёрный + лайм ── */
+html[data-skin="neon"] {
+  color-scheme: dark;
+  --bg:#050805; --bg-soft:#080d08; --surface:#0c140c; --surface-2:#101c10; --surface-3:#172a17; --surface-4:#1f3a1f;
+  --text:#f2ffe6; --text-2:#b6d6a3; --text-3:#89a878; --text-on:#fff;
+  --hairline:rgba(180,255,100,.10); --hairline-2:rgba(180,255,100,.18);
+  --fill:rgba(180,255,100,.07); --fill-2:rgba(180,255,100,.12); --fill-3:rgba(180,255,100,.18);
+  --accent:#b6ff3b; --accent-2:#e2ff8a; --on-accent:#0b1403; --accent-soft:rgba(182,255,59,.14);
+  --cyan:#b6ff3b; --gold:#b6ff3b; --gold-light:#e2ff8a; --violet:#e2ff8a;
+  --grad:linear-gradient(135deg,#8ee000,#e2ff8a); --grad-soft:rgba(182,255,59,.14);
+  --blue:#7dd3fc; --green:#b6ff3b; --red:#ff6b6b; --amber:#fbbf24;
+  --glass-bg:#0c140c; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.8); --shadow-3:0 28px 70px -30px rgba(0,0,0,.9);
+  --blur-bg:rgba(5,8,5,.92); --blur-nav:rgba(12,20,12,.86);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(182,255,59,.28), transparent 60%), linear-gradient(160deg,#030503,#0c1a05 55%,#1f3a0a);
+}
+
+/* ── Royal: фиолетовый + золото ── */
+html[data-skin="royal"] {
+  color-scheme: dark;
+  --bg:#0d0618; --bg-soft:#140a24; --surface:#1c0f33; --surface-2:#241442; --surface-3:#321c57; --surface-4:#422571;
+  --text:#f3eaff; --text-2:#c4aee0; --text-3:#9a83b8; --text-on:#fff;
+  --hairline:rgba(220,190,255,.10); --hairline-2:rgba(220,190,255,.18);
+  --fill:rgba(220,190,255,.07); --fill-2:rgba(220,190,255,.12); --fill-3:rgba(220,190,255,.18);
+  --accent:#c9a227; --accent-2:#f0cf6a; --on-accent:#1a1205; --accent-soft:rgba(201,162,39,.14);
+  --cyan:#c9a227; --gold:#c9a227; --gold-light:#f0cf6a; --violet:#c4aee0;
+  --grad:linear-gradient(135deg,#9b7d16,#f0cf6a); --grad-soft:rgba(201,162,39,.14);
+  --blue:#8ab4ff; --green:#7bd88f; --red:#ff7d75; --amber:#f0cf6a;
+  --glass-bg:#1c0f33; --glass-brd:var(--hairline);
+  --shadow-1:none; --shadow-2:0 18px 40px -24px rgba(0,0,0,.8); --shadow-3:0 28px 70px -30px rgba(0,0,0,.9);
+  --blur-bg:rgba(13,6,24,.9); --blur-nav:rgba(28,15,51,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(201,162,39,.32), transparent 60%), linear-gradient(160deg,#080310,#2a124d 55%,#5a2a8c);
+}
+
+/* ── Paper: бумага + чернила ── */
+html[data-skin="paper"] {
+  color-scheme: light;
+  --bg:#fbfaf7; --bg-soft:#f3f1ea; --surface:#ffffff; --surface-2:#fffefb; --surface-3:#ece9e0; --surface-4:#dfdbd0;
+  --text:#1d1d1b; --text-2:#5f5d56; --text-3:#8b887f;
+  --hairline:rgba(30,30,25,.10); --hairline-2:rgba(30,30,25,.18);
+  --fill:rgba(30,30,25,.05); --fill-2:rgba(30,30,25,.09); --fill-3:rgba(30,30,25,.14);
+  --accent:#1d1d1b; --accent-2:#6b6b63; --on-accent:#fff; --accent-soft:rgba(30,30,25,.08);
+  --cyan:#1d1d1b; --gold:#1d1d1b; --gold-light:#6b6b63; --violet:#6b6b63;
+  --grad:linear-gradient(135deg,#111,#4a4a44); --grad-soft:rgba(30,30,25,.08);
+  --glass-bg:#fff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(30,30,25,.05); --shadow-2:0 18px 40px -24px rgba(30,30,25,.22); --shadow-3:0 28px 70px -30px rgba(30,30,25,.28);
+  --blur-bg:rgba(251,250,247,.9); --blur-nav:rgba(255,255,255,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(255,255,255,.16), transparent 60%), linear-gradient(160deg,#141412,#2f2f2a 55%,#55554d);
+}
+
+/* ── Ice: светлый лёд + синий ── */
+html[data-skin="ice"] {
+  color-scheme: light;
+  --bg:#f2f8ff; --bg-soft:#e8f2ff; --surface:#ffffff; --surface-2:#fbfdff; --surface-3:#dfeeff; --surface-4:#cfe3fb;
+  --text:#0d2233; --text-2:#4f6f8a; --text-3:#7894ab;
+  --hairline:rgba(10,40,70,.09); --hairline-2:rgba(10,40,70,.17);
+  --fill:rgba(10,40,70,.05); --fill-2:rgba(10,40,70,.09); --fill-3:rgba(10,40,70,.14);
+  --accent:#1f7ae0; --accent-2:#6fb6ff; --on-accent:#fff; --accent-soft:rgba(31,122,224,.12);
+  --cyan:#1f7ae0; --gold:#1f7ae0; --gold-light:#6fb6ff; --violet:#6fb6ff;
+  --grad:linear-gradient(135deg,#1467c4,#6fb6ff); --grad-soft:rgba(31,122,224,.12);
+  --glass-bg:#fff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(10,40,70,.05); --shadow-2:0 18px 40px -24px rgba(20,60,110,.25); --shadow-3:0 28px 70px -30px rgba(20,60,110,.3);
+  --blur-bg:rgba(242,248,255,.9); --blur-nav:rgba(255,255,255,.84);
+  --hero-grad: radial-gradient(90% 120% at 85% -10%, rgba(111,182,255,.55), transparent 60%), linear-gradient(160deg,#07223d,#0f4680 55%,#1f7ae0);
+}
+
+html[data-skin]:not([data-skin="classic"]) body { background: var(--bg); }
+html[data-skin]:not([data-skin="classic"]) .app { background: transparent; }
+html[data-skin]:not([data-skin="classic"]) .bg-glow {
+  background:
+    radial-gradient(90% 45% at 85% -5%, rgba(126, 133, 254, 0.18) 0%, transparent 60%),
+    radial-gradient(70% 40% at 5% 2%, rgba(68, 138, 217, 0.16) 0%, transparent 60%);
+}
+html[data-skin]:not([data-skin="classic"]) .home-header {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2px;
+  padding: calc(var(--st) + var(--tg-top) + var(--top-pad) + 14px) 18px 28px;
+  border-radius: 0 0 32px 32px;
+  color: #fff;
+  background: var(--hero-grad);
+  box-shadow: 0 34px 70px -44px rgba(3, 12, 32, 0.9);
+}
+html[data-skin]:not([data-skin="classic"]) .home-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 55% at 72% 18%, rgba(255, 255, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(40% 40% at 20% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
+}
+@media (min-width: 640px) {
+  html[data-skin]:not([data-skin="classic"]) .home-header { padding-left: 30px; padding-right: 30px; }
+}
+html[data-skin]:not([data-skin="classic"]) .home-header > * { position: relative; z-index: 1; }
+html[data-skin]:not([data-skin="classic"]) .brand-logo { filter: brightness(0) invert(1); }
+html[data-skin]:not([data-skin="classic"]) .brand-wordmark b { color: #fff; }
+html[data-skin]:not([data-skin="classic"]) .brand-wordmark b i { color: #aab4ff; }
+html[data-skin]:not([data-skin="classic"]) .shop-status {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #cfe0ff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html[data-skin]:not([data-skin="classic"]) .shop-status.on { color: #9ff0c4; }
+html[data-skin]:not([data-skin="classic"]) .shop-status.off { color: #ffb3ad; }
+html[data-skin]:not([data-skin="classic"]) .hello-txt h1 {
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  margin-bottom: 7px;
+}
+html[data-skin]:not([data-skin="classic"]) .hello-txt span { color: rgba(219, 231, 255, 0.76); font-size: 13.5px; }
+html[data-skin]:not([data-skin="classic"]) .topbar {
+  background: var(--blur-bg);
+  border-bottom-color: var(--hairline);
+}
+html[data-skin]:not([data-skin="classic"]) .topbar-title { font-weight: 800; letter-spacing: -0.035em; }
+html[data-skin]:not([data-skin="classic"]) .glass {
+  background: var(--surface);
+  border-color: var(--hairline);
+  box-shadow: var(--shadow-1);
+}
+html[data-skin]:not([data-skin="classic"]) .pcard {
+  border-radius: 22px;
+  border-color: var(--hairline);
+  box-shadow: 0 14px 34px -22px rgba(20, 35, 90, 0.38);
+}
+html[data-skin]:not([data-skin="classic"]) .pcard-add {
+  background: var(--grad);
+  color: #fff;
+  border-color: transparent;
+  border-radius: 999px;
+  min-width: 34px;
+  padding: 0 8px;
+  box-shadow: 0 10px 22px -10px rgba(60, 70, 190, 0.7);
+}
+html[data-skin]:not([data-skin="classic"]) .pcard-add.in-cart { background: var(--surface); color: var(--accent); }
+html[data-skin]:not([data-skin="classic"]) .section-head h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+html[data-skin]:not([data-skin="classic"]) .section-head .sh-ic { color: var(--accent); }
+html[data-skin]:not([data-skin="classic"]) .banner-frame {
+  border-radius: 26px;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 26px 50px -34px rgba(10, 25, 65, 0.6);
+}
+html[data-skin]:not([data-skin="classic"]) .banner-slide {
+  background: var(--hero-grad) !important;
+}
+html[data-skin]:not([data-skin="classic"]) .qcat {
+  border-radius: 18px;
+  background: var(--surface);
+  border-color: var(--hairline);
+  box-shadow: 0 10px 24px -20px rgba(20, 35, 90, 0.35);
+}
+html[data-skin]:not([data-skin="classic"]) .checkout-btn,
+html[data-skin]:not([data-skin="classic"]) .chk-submit,
+html[data-skin]:not([data-skin="classic"]) .sheet-buy {
+  background: var(--grad);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 14px 30px -14px rgba(80, 90, 220, 0.7);
+}
+html[data-skin]:not([data-skin="classic"]) .mini-btn.grad { background: var(--grad); }
+html[data-skin]:not([data-skin="classic"]) .navbar {
+  border-radius: 26px;
+  background: var(--blur-nav);
+  border-color: var(--hairline);
+}
+html[data-skin]:not([data-skin="classic"]) .nav-thumb { border-radius: 21px; background: var(--grad); }
+html[data-skin]:not([data-skin="classic"]) .nav-btn.active { color: #fff; }
+html[data-skin]:not([data-skin="classic"]) .fchip {
+  border-radius: 999px;
+  background: var(--surface);
+  border-color: var(--hairline);
+}
+html[data-skin]:not([data-skin="classic"]) .fchip.active {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+}
+html[data-skin]:not([data-skin="classic"]) .segment-scroll { border-radius: 999px; }
+html[data-skin]:not([data-skin="classic"]) .segment-thumb { border-radius: 999px; background: var(--grad); }
+html[data-skin]:not([data-skin="classic"]) .chk-input,
+html[data-skin]:not([data-skin="classic"]) .chk-field .chk-input {
+  border-radius: 14px;
+  background: var(--surface);
+}
+html[data-skin]:not([data-skin="classic"]) .status-chip { border-radius: 999px; }
+
+/* выбор общего вида в админке */
+.skin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.skin-card {
+  padding: 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--hairline);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .2s, transform .16s;
+}
+.skin-card:active { transform: scale(.98); }
+.skin-card.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.skin-card strong { display: block; font-size: 13px; margin-top: 8px; }
+.skin-card span { display: block; font-size: 10.5px; color: var(--text-3); margin-top: 2px; line-height: 1.3; }
+.skin-prev {
+  height: 92px;
+  border-radius: 11px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.skin-prev i, .skin-prev b, .skin-prev u { position: absolute; display: block; }
+.skin-prev-classic { background: #fff; }
+.skin-prev-classic i { left: 8px; top: 8px; width: 38px; height: 6px; border-radius: 3px; background: #151517; }
+.skin-prev-classic b { left: 8px; top: 24px; width: 76%; height: 26px; border-radius: 7px; background: #ececef; }
+.skin-prev-classic u { left: 8px; bottom: 8px; width: 52%; height: 18px; border-radius: 6px; background: #151517; }
+.skin-prev-expensive { background: linear-gradient(150deg, #06152f 0%, #0a2a63 55%, #2f6fc4 100%); }
+.skin-prev-expensive i { left: 8px; top: 8px; width: 34px; height: 6px; border-radius: 3px; background: #fff; }
+.skin-prev-expensive b { left: 8px; top: 24px; width: 82%; height: 24px; border-radius: 6px; background: rgba(255,255,255,.88); }
+.skin-prev-expensive u { left: 8px; bottom: 9px; width: 44%; height: 15px; border-radius: 999px; background: linear-gradient(135deg,#6e74e3,#7e85fe); }
+
+/* ══════════════════════════════════════════════════════════════
+   СТИЛЬ 2 · WALLET (Telegram Wallet / iOS)
+   Включается в админке: Оформление → Стиль интерфейса → Wallet
+   ══════════════════════════════════════════════════════════════ */
+html[data-ui="wallet"] {
+  --bg:#000000; --bg-soft:#0b0b0c;
+  --surface:#1c1c1e; --surface-2:#2c2c2e; --surface-3:#3a3a3c; --surface-4:#48484a;
+  --text:#ffffff; --text-2:#a1a1a6; --text-3:#6e6e73; --text-on:#ffffff;
+  --hairline:rgba(255,255,255,.09); --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.07); --fill-2:rgba(255,255,255,.12); --fill-3:rgba(255,255,255,.18);
+  --accent:#2f7cf6; --accent-2:#4b93ff; --on-accent:#ffffff;
+  --accent-soft:rgba(47,124,246,.18);
+  --shadow-1:none; --shadow-2:none;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+}
+html[data-ui="wallet"] body,
+html[data-ui="wallet"] .app { background:#000; color:var(--text); }
+html[data-ui="wallet"] .bg-glow { display:none; }
+html[data-ui="wallet"] .screens { max-width:560px; }
+
+/* шапка */
+html[data-ui="wallet"] .home-header {
+  background:#000 !important; background-image:none !important;
+  padding:14px 18px 4px; border-radius:0;
+}
+html[data-ui="wallet"] .home-header::after,
+html[data-ui="wallet"] .home-header::before { display:none !important; }
+html[data-ui="wallet"] .brand-bar { justify-content:space-between; }
+html[data-ui="wallet"] .brand-logo { width:30px; height:30px; filter:none; }
+html[data-ui="wallet"] .brand-wordmark b { color:#fff; font-size:19px; font-weight:700; letter-spacing:-.03em; }
+html[data-ui="wallet"] .brand-wordmark b i { color:#8e8e93; font-style:normal; }
+html[data-ui="wallet"] .shop-status {
+  background:var(--surface); color:var(--text-2); border:0; padding:6px 10px; border-radius:99px; font-size:11px;
+}
+html[data-ui="wallet"] .shop-status.on { color:#4cd964; }
+html[data-ui="wallet"] .hello-row { margin-top:16px; }
+html[data-ui="wallet"] .hello-txt h1 { color:#fff; font-size:28px; font-weight:800; letter-spacing:-.04em; }
+html[data-ui="wallet"] .hello-txt span { color:#8e8e93; font-size:12.5px; }
+
+/* скрываем промо-блоки, оставляем список */
+html[data-ui="wallet"] .banner-wrap,
+html[data-ui="wallet"] #gwBannerWrap,
+html[data-ui="wallet"] .brands-run,
+html[data-ui="wallet"] .promo-line { display:none !important; }
+
+/* карточка-баланс */
+.wallet-hero { display:none; }
+html[data-ui="wallet"] .wallet-hero { display:block; padding:10px 18px 6px; }
+.wh-hello { color:#8e8e93; font-size:12px; font-weight:600; margin-bottom:8px; }
+.wh-hello span { color:#fff; }
+.wh-card {
+  background:#1c1c1e; border-radius:20px; padding:18px 18px 16px;
+  background-image:radial-gradient(120% 120% at 100% 0%, rgba(47,124,246,.35), transparent 55%);
+}
+.wh-label { font-size:12px; color:#a1a1a6; font-weight:600; }
+.wh-balance { font-size:34px; font-weight:800; letter-spacing:-.045em; margin-top:2px; }
+.wh-balance i { font-style:normal; font-size:13px; font-weight:600; color:#8e8e93; margin-left:4px; }
+.wh-sub { font-size:11.5px; color:#6e6e73; margin-top:4px; }
+.wh-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.wh-act { background:#1c1c1e; border-radius:16px; padding:12px 14px; text-align:left; color:#fff; }
+.wh-act b { display:block; font-size:16px; letter-spacing:-.02em; }
+.wh-act span { display:block; font-size:11.5px; color:#8e8e93; margin-top:2px; }
+.wh-act:active { background:#2c2c2e; }
+.wh-pills { display:flex; gap:8px; margin-top:10px; }
+.wh-pill {
+  flex:1; padding:10px 12px; border-radius:999px; background:#1c1c1e; color:#e5e5ea;
+  font-size:12.5px; font-weight:600; border:1px solid rgba(255,255,255,.06);
+}
+.wh-pill:active { background:#2c2c2e; }
+
+/* категории — компактные плитки */
+html[data-ui="wallet"] .quick-cats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:10px 18px 4px;
+}
+html[data-ui="wallet"] .qcat {
+  background:#1c1c1e; border-radius:14px; padding:10px 8px; border:0; box-shadow:none;
+  display:flex; flex-direction:column; gap:6px; align-items:flex-start;
+}
+html[data-ui="wallet"] .qcat .ic { width:26px; height:26px; color:#fff; }
+html[data-ui="wallet"] .qcat-cnt { display:none; }
+html[data-ui="wallet"] .qcat-name { color:#fff; font-size:11px; font-weight:600; line-height:1.2; }
+
+/* товары — строки списка */
+html[data-ui="wallet"] .section { padding-left:0; padding-right:0; }
+html[data-ui="wallet"] .section-head { padding:0 18px; }
+html[data-ui="wallet"] .section-head h2 { color:#8e8e93; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+html[data-ui="wallet"] .section-head .sh-ic { color:#8e8e93; }
+html[data-ui="wallet"] .section-link { color:var(--accent); font-size:12.5px; }
+html[data-ui="wallet"] #homeGrid.hscroll { display:block; overflow:visible; padding:0 18px; }
+html[data-ui="wallet"] .grid { display:block; padding:0 18px; }
+html[data-ui="wallet"] .pcard {
+  display:flex; flex-direction:row; align-items:center; gap:12px;
+  background:transparent; border:0; border-bottom:1px solid var(--hairline);
+  border-radius:0; box-shadow:none; padding:10px 0; overflow:visible;
+}
+html[data-ui="wallet"] .pcard:last-child { border-bottom:0; }
+html[data-ui="wallet"] .pcard:active { transform:none; background:rgba(255,255,255,.04); }
+html[data-ui="wallet"] .pcard-ph {
+  width:56px; height:56px; aspect-ratio:auto; border-radius:14px; flex:none;
+  background:#2c2c2e; overflow:hidden;
+}
+html[data-ui="wallet"] .pcard-ph::after { display:none; }
+html[data-ui="wallet"] .pcard-fallback { font-size:9px; color:#8e8e93; }
+html[data-ui="wallet"] .pcard-top { display:none; }
+html[data-ui="wallet"] .pcard-info { position:static; padding:0; flex:1; min-width:0; background:none; }
+html[data-ui="wallet"] .pcard-title { color:#fff; font-size:14.5px; font-weight:600; letter-spacing:-.01em; }
+html[data-ui="wallet"] .pcard-bottom { margin-top:3px; display:flex; align-items:center; gap:8px; }
+html[data-ui="wallet"] .pcard-price { color:#8e8e93; font-size:13px; font-weight:600; }
+html[data-ui="wallet"] .pcard-meta-w { color:#6e6e73; font-size:11.5px; margin-top:1px; }
+html[data-ui="wallet"] .pcard-info .pcard-title { color:#fff; white-space:normal; }
+html[data-ui="wallet"] .pcard-add {
+  margin-left:auto; width:30px; height:30px; border-radius:50%;
+  background:rgba(47,124,246,.18) !important; color:#4b93ff !important;
+  border:0 !important; box-shadow:none !important;
+}
+html[data-ui="wallet"] .pcard-out {
+  position:static; background:var(--surface); color:#8e8e93; font-size:10px; border:0; padding:2px 7px; border-radius:99px;
+}
+
+/* верхние панели и поиск */
+html[data-ui="wallet"] .topbar { background:#000; border:0; }
+html[data-ui="wallet"] .topbar-title { color:#fff; font-size:24px; font-weight:800; letter-spacing:-.04em; }
+html[data-ui="wallet"] .search-box,
+html[data-ui="wallet"] .filter-toggle,
+html[data-ui="wallet"] .segment-scroll,
+html[data-ui="wallet"] .shop-filters { background:var(--surface); border:0; }
+html[data-ui="wallet"] .search-box input { color:#fff; }
+html[data-ui="wallet"] .fchip { background:var(--surface); border:0; color:#a1a1a6; }
+html[data-ui="wallet"] .fchip.active { background:var(--accent); color:#fff; }
+
+/* нижняя навигация — плавающая капсула */
+html[data-ui="wallet"] .navbar {
+  background:rgba(28,28,30,.92); border:1px solid var(--hairline); border-radius:26px; height:60px;
+  -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
+}
+html[data-ui="wallet"] .nav-thumb { background:rgba(255,255,255,.14) !important; border-radius:20px; box-shadow:none !important; }
+html[data-ui="wallet"] .nav-btn { color:#8e8e93; }
+html[data-ui="wallet"] .nav-btn.active { color:#fff; }
+html[data-ui="wallet"] .nav-btn svg { stroke:currentColor; }
+
+/* корзина / профиль */
+html[data-ui="wallet"] .cart-item,
+html[data-ui="wallet"] .glass,
+html[data-ui="wallet"] .chk-card,
+html[data-ui="wallet"] .prof-card,
+html[data-ui="wallet"] .stat-card { background:var(--surface); border-color:var(--hairline); box-shadow:none; }
+html[data-ui="wallet"] .chk-input,
+html[data-ui="wallet"] .chk-submit { background:var(--surface-2); border:0; color:#fff; }
+html[data-ui="wallet"] .checkout-btn { background:var(--accent); }
+html[data-ui="wallet"] .sheet { background:#111; }
+html[data-ui="wallet"] .sheet-block { background:var(--surface); border:0; }
+html[data-ui="wallet"] .sheet-title-block h3 { color:#fff; }
+
+
+/* ══ дополнительные темы ══ */
+/* ── Forest: Хвоя + лайм ── */
+html[data-skin="forest"] {
+  color-scheme: dark;
+  --bg:#06120d; --bg-soft:#143024; --surface:#0e241a; --surface-2:#143024; --surface-3:#143024; --surface-4:#a7f3a022;
+  --text:#eafff2; --text-2:#a9c9b7; --text-3:#a9c9b7; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08);
+  --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06);
+  --fill-2:rgba(255,255,255,.10);
+  --fill-3:rgba(255,255,255,.15);
+  --accent:#7ee787; --accent-2:#a7f3a0; --on-accent:#ffffff;
+  --accent-soft:#7ee7871f;
+  --cyan:#7ee787; --gold:#a7f3a0; --gold-light:#a7f3a0; --violet:#a7f3a0;
+  --grad:linear-gradient(135deg,#7ee787,#a7f3a0);
+  --grad-soft:#7ee7871f;
+  --glass-bg:#0e241a; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#06120dd9; --blur-nav:#0e241ad9;
+  --hero-grad:linear-gradient(135deg,#04100a,#1d6b3f);
+}
+
+/* ── Grape: Виноград + фуксия ── */
+html[data-skin="grape"] {
+  color-scheme: dark;
+  --bg:#120720; --bg-soft:#2a1247; --surface:#1e0d33; --surface-2:#2a1247; --surface-3:#2a1247; --surface-4:#f08bff22;
+  --text:#f6ecff; --text-2:#c3a9e0; --text-3:#c3a9e0; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08);
+  --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06);
+  --fill-2:rgba(255,255,255,.10);
+  --fill-3:rgba(255,255,255,.15);
+  --accent:#d16bff; --accent-2:#f08bff; --on-accent:#ffffff;
+  --accent-soft:#d16bff1f;
+  --cyan:#d16bff; --gold:#f08bff; --gold-light:#f08bff; --violet:#f08bff;
+  --grad:linear-gradient(135deg,#d16bff,#f08bff);
+  --grad-soft:#d16bff1f;
+  --glass-bg:#1e0d33; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#120720d9; --blur-nav:#1e0d33d9;
+  --hero-grad:linear-gradient(135deg,#0c0418,#5b1f8a);
+}
+
+/* ── Copper: Медь + оранж ── */
+html[data-skin="copper"] {
+  color-scheme: dark;
+  --bg:#120b08; --bg-soft:#2f1c16; --surface:#221410; --surface-2:#2f1c16; --surface-3:#2f1c16; --surface-4:#ffab7322;
+  --text:#fff1e9; --text-2:#d3b3a4; --text-3:#d3b3a4; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08);
+  --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06);
+  --fill-2:rgba(255,255,255,.10);
+  --fill-3:rgba(255,255,255,.15);
+  --accent:#ff8a4c; --accent-2:#ffab73; --on-accent:#ffffff;
+  --accent-soft:#ff8a4c1f;
+  --cyan:#ff8a4c; --gold:#ffab73; --gold-light:#ffab73; --violet:#ffab73;
+  --grad:linear-gradient(135deg,#ff8a4c,#ffab73);
+  --grad-soft:#ff8a4c1f;
+  --glass-bg:#221410; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#120b08d9; --blur-nav:#221410d9;
+  --hero-grad:linear-gradient(135deg,#0f0705,#7a3418);
+}
+
+/* ── Sky: Лазурь + синий ── */
+html[data-skin="sky"] {
+  color-scheme: light;
+  --bg:#f4f9ff; --bg-soft:#eaf3ff; --surface:#ffffff; --surface-2:#eaf3ff; --surface-3:#eaf3ff; --surface-4:#56a3ff22;
+  --text:#0b2137; --text-2:#57718c; --text-3:#57718c; --text-on:#fff;
+  --hairline:rgba(15,27,66,.08);
+  --hairline-2:rgba(15,27,66,.16);
+  --fill:rgba(15,27,66,.05);
+  --fill-2:rgba(15,27,66,.09);
+  --fill-3:rgba(15,27,66,.14);
+  --accent:#2f80ed; --accent-2:#56a3ff; --on-accent:#ffffff;
+  --accent-soft:#2f80ed1f;
+  --cyan:#2f80ed; --gold:#56a3ff; --gold-light:#56a3ff; --violet:#56a3ff;
+  --grad:linear-gradient(135deg,#2f80ed,#56a3ff);
+  --grad-soft:#2f80ed1f;
+  --glass-bg:#ffffff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#f4f9ffd9; --blur-nav:#ffffffd9;
+  --hero-grad:linear-gradient(135deg,#07223d,#2f80ed);
+}
+
+/* ── Cocoa: Какао + карамель ── */
+html[data-skin="cocoa"] {
+  color-scheme: light;
+  --bg:#faf5ee; --bg-soft:#f0e6d8; --surface:#ffffff; --surface-2:#f0e6d8; --surface-3:#f0e6d8; --surface-4:#d99a4e22;
+  --text:#2f2418; --text-2:#7b6752; --text-3:#7b6752; --text-on:#fff;
+  --hairline:rgba(15,27,66,.08);
+  --hairline-2:rgba(15,27,66,.16);
+  --fill:rgba(15,27,66,.05);
+  --fill-2:rgba(15,27,66,.09);
+  --fill-3:rgba(15,27,66,.14);
+  --accent:#b4752c; --accent-2:#d99a4e; --on-accent:#ffffff;
+  --accent-soft:#b4752c1f;
+  --cyan:#b4752c; --gold:#d99a4e; --gold-light:#d99a4e; --violet:#d99a4e;
+  --grad:linear-gradient(135deg,#b4752c,#d99a4e);
+  --grad-soft:#b4752c1f;
+  --glass-bg:#ffffff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#faf5eed9; --blur-nav:#ffffffd9;
+  --hero-grad:linear-gradient(135deg,#2a1a0e,#8a5a24);
+}
+
+/* ── Berry: Ягода + малина ── */
+html[data-skin="berry"] {
+  color-scheme: light;
+  --bg:#fdf3f7; --bg-soft:#f7e3ec; --surface:#ffffff; --surface-2:#f7e3ec; --surface-3:#f7e3ec; --surface-4:#f0659522;
+  --text:#3a1624; --text-2:#8a5c70; --text-3:#8a5c70; --text-on:#fff;
+  --hairline:rgba(15,27,66,.08);
+  --hairline-2:rgba(15,27,66,.16);
+  --fill:rgba(15,27,66,.05);
+  --fill-2:rgba(15,27,66,.09);
+  --fill-3:rgba(15,27,66,.14);
+  --accent:#d6336c; --accent-2:#f06595; --on-accent:#ffffff;
+  --accent-soft:#d6336c1f;
+  --cyan:#d6336c; --gold:#f06595; --gold-light:#f06595; --violet:#f06595;
+  --grad:linear-gradient(135deg,#d6336c,#f06595);
+  --grad-soft:#d6336c1f;
+  --glass-bg:#ffffff; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#fdf3f7d9; --blur-nav:#ffffffd9;
+  --hero-grad:linear-gradient(135deg,#3d0c1f,#b3224f);
+}
+
+/* ── Graphite: Графит + сталь ── */
+html[data-skin="graphite"] {
+  color-scheme: dark;
+  --bg:#0b0d11; --bg-soft:#1e242e; --surface:#151920; --surface-2:#1e242e; --surface-3:#1e242e; --surface-4:#b7c7de22;
+  --text:#eef2f8; --text-2:#9aa6b8; --text-3:#9aa6b8; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08);
+  --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06);
+  --fill-2:rgba(255,255,255,.10);
+  --fill-3:rgba(255,255,255,.15);
+  --accent:#8fa3bf; --accent-2:#b7c7de; --on-accent:#ffffff;
+  --accent-soft:#8fa3bf1f;
+  --cyan:#8fa3bf; --gold:#b7c7de; --gold-light:#b7c7de; --violet:#b7c7de;
+  --grad:linear-gradient(135deg,#8fa3bf,#b7c7de);
+  --grad-soft:#8fa3bf1f;
+  --glass-bg:#151920; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#0b0d11d9; --blur-nav:#151920d9;
+  --hero-grad:linear-gradient(135deg,#07090c,#3a4657);
+}
+
+/* ── Aurora: Сияние + бирюза ── */
+html[data-skin="aurora"] {
+  color-scheme: dark;
+  --bg:#050b16; --bg-soft:#122036; --surface:#0c1526; --surface-2:#122036; --surface-3:#122036; --surface-4:#7c8cff22;
+  --text:#e9f6ff; --text-2:#9fb7d4; --text-3:#9fb7d4; --text-on:#fff;
+  --hairline:rgba(255,255,255,.08);
+  --hairline-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.06);
+  --fill-2:rgba(255,255,255,.10);
+  --fill-3:rgba(255,255,255,.15);
+  --accent:#35e0c8; --accent-2:#7c8cff; --on-accent:#ffffff;
+  --accent-soft:#35e0c81f;
+  --cyan:#35e0c8; --gold:#7c8cff; --gold-light:#7c8cff; --violet:#7c8cff;
+  --grad:linear-gradient(135deg,#35e0c8,#7c8cff);
+  --grad-soft:#35e0c81f;
+  --glass-bg:#0c1526; --glass-brd:var(--hairline);
+  --shadow-1:0 1px 2px rgba(0,0,0,.10);
+  --shadow-2:0 18px 40px -24px rgba(0,0,0,.45);
+  --shadow-3:0 28px 70px -30px rgba(0,0,0,.5);
+  --blur-bg:#050b16d9; --blur-nav:#0c1526d9;
+  --hero-grad:linear-gradient(135deg,#03060f,#124a5c 55%,#3b2a7a);
+}
 </style>
 </head>
 <body>
@@ -3423,6 +4147,8 @@ a { color: var(--blue); }
           </div>
         </div>
       </div>
+
+      <section class="wallet-hero" id="walletHero" hidden></section>
 
       <div class="promo-line" id="promoLine" style="display:none;"></div>
 
@@ -3520,26 +4246,7 @@ a { color: var(--blue); }
         <div class="avatar-big" id="profileAvatar"><div class="avatar-big-inner"><span class="duck-face" data-duck="duck-wave"></span></div></div>
         <h2 id="profileName">Гость</h2>
         <p id="profileTgId">cloud.lab member</p>
-        <div class="cloud-pill"><i id="syncDot"></i><span id="syncLabel">Облако JSONBin активно</span></div>
-      </div>
-
-      <div class="section" style="padding-top:14px;">
-        <div class="theme-row">
-          <div class="theme-head">
-            <div class="ic">
-              <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-            </div>
-            <div class="tx">
-              <b>Оформление</b>
-              <span>Светлая, тёмная или как в Telegram</span>
-            </div>
-          </div>
-          <div class="theme-seg" id="themeSeg">
-            <button type="button" data-theme-set="light">Светлая</button>
-            <button type="button" data-theme-set="dark">Тёмная</button>
-            <button type="button" data-theme-set="auto">Авто</button>
-          </div>
-        </div>
+        <div class="cloud-pill"><i id="syncDot"></i><span id="syncLabel">Supabase активно</span></div>
       </div>
 
       <div class="section" style="padding-top:14px;">
@@ -3573,17 +4280,7 @@ a { color: var(--blue); }
       <p class="age-foot">18+ · Магазин cloud.lab предназначен исключительно для совершеннолетних лиц. Используя мини-приложение, вы подтверждаете достижение 18-летнего возраста.</p>
     </section>
 
-    <!-- ============ ADMIN PANEL ============ -->
-    <section class="screen" id="screen-admin">
-      <div class="topbar">
-        <div class="topbar-title" style="font-size:20px;">cloud<i style="color:var(--cyan);">.lab</i> <span class="topbar-sub">Админ-панель</span></div>
-        <div class="gbtn glass" id="adminExitBtn">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </div>
-      </div>
-      <div class="admin-tabs" id="adminTabs"></div>
-      <div class="admin-body" id="adminBody"></div>
-    </section>
+    <!-- Админ-панель вынесена в отдельный файл admin.html -->
 
     <!-- ============ REFERRAL ============ -->
     <section class="screen" id="screen-referral">
@@ -3791,8 +4488,7 @@ a { color: var(--blue); }
   </div>
   <div class="chk-field" id="receiptTimeField">
     <div class="chk-label">Время получения</div>
-    <div class="receipt-modes"><button type="button" class="on" data-receipt-mode="asap">Как можно скорее</button><button type="button" data-receipt-mode="scheduled">Ко времени</button></div>
-    <div class="receipt-clock" id="receiptClock" hidden>
+    <div class="receipt-clock" id="receiptClock">
       <div class="receipt-days"><button type="button" data-receipt-day="0" class="on">Сегодня</button><button type="button" data-receipt-day="1">Завтра</button></div>
       <div class="clock-wheels"><div class="clock-wheel" id="receiptHourWheel" role="listbox" tabindex="0" aria-label="Часы"></div><span class="clock-colon">:</span><div class="clock-wheel" id="receiptMinuteWheel" role="listbox" tabindex="0" aria-label="Минуты"></div></div>
       <p class="receipt-selected" id="receiptSelected" aria-live="polite"></p>
@@ -3995,13 +4691,12 @@ function watchSystemTheme() {
 }
 /* ═══════════════════════════════════════════════════════════════════════
    cloud.lab — вейп-магазин
-   Telegram Mini App · всё состояние синхронизируется через JSONBin
+   Telegram Mini App · состояние и заказы синхронизируются через Supabase
    ═══════════════════════════════════════════════════════════════════════ */
 
 const CONFIG = {
-  JSONBIN_BIN_ID: '6aa6f949ffd5d160530255b8',
-  JSONBIN_KEY: '$2a$10$8TvNm1wETog3LgHDfTikb.ib2CaUg1KD.V6QYar8EqP0UgDaPv1HS',
-  BOT_TOKEN: '8739245832:AAGL4AVBv0gDzevxT2u_90NoDUkjRIAzaog',
+  SUPABASE_URL: 'https://ipbscbtxdlgvkylhxwho.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_8V7IGskMTui-Wtr3SfpKiw_gxKylahu',
   ADMIN_CHAT_ID: '7705124098',
   BOT_USERNAME: 'vape1nt_bot',
   PROMO_TEXT: '',
@@ -4196,12 +4891,7 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
 
-/* ─────────────────────────────── JSONBin ─────────────────────────────── */
-/* Бесплатный тариф JSONBin не позволяет хранить запись больше 100 КБ.
-   Если база разрослась — облако отклоняет запись. Поэтому перед отправкой
-   проверяем размер и, если он близок к лимиту, отправляем «сжатую» копию:
-   старые заказы обрезаются, а тяжёлые картинки в base64 не уходят в облако
-   (в локальном хранилище они остаются). */
+/* ─────────────────────────── CLOUD HELPERS ──────────────────────────── */
 const CLOUD_MAX_BYTES = 99000;
 function jsonBytes(str) {
   try { return new TextEncoder().encode(str).length; } catch (e) { return str.length; }
@@ -4269,40 +4959,81 @@ function tidyCloudDoc(data) {
 let lastCloudBytes = 0;
 
 const DB = {
-  get binId() { return String(CONFIG.JSONBIN_BIN_ID || localStorage.getItem('cl_bin_id') || '').trim(); },
-  get key() { return String(CONFIG.JSONBIN_KEY || localStorage.getItem('cl_bin_key') || '').trim(); },
-  get ready() { return !!(this.binId && this.key); },
-  read() {
-    return fetch('https://api.jsonbin.io/v3/b/' + this.binId + '/latest', { headers: { 'X-Master-Key': this.key } })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(j => unpackCloudImages((j && typeof j.record !== 'undefined') ? j.record : j));
+  get url() { return String(CONFIG.SUPABASE_URL || '').replace(/\/+$/, ''); },
+  get key() { return String(CONFIG.SUPABASE_KEY || ''); },
+  get ready() { return !!(this.url && this.key); },
+  headers(extra) {
+    const h = {
+      'apikey': this.key,
+      'Authorization': 'Bearer ' + this.key
+    };
+    return Object.assign(h, extra || {});
   },
-  write(data) {
-    const put = (payload) => fetch('https://api.jsonbin.io/v3/b/' + this.binId, {
-      method: 'PUT',
-      headers: { 'X-Master-Key': this.key, 'Content-Type': 'application/json' },
-      body: payload
-    }).then(r => {
-      if (!r.ok) return r.text().then(t => { const e = new Error('HTTP ' + r.status); e.body = t || ''; throw e; });
-      return r.json();
+  async read() {
+    const r = await fetch(this.url + '/rest/v1/app_state?id=eq.main&select=data', { headers: this.headers() });
+    if (!r.ok) throw new Error('Supabase HTTP ' + r.status);
+    const rows = await r.json();
+    if (!Array.isArray(rows) || !rows.length || !rows[0].data) return {};
+    return unpackCloudImages(rows[0].data);
+  },
+  async write(data) {
+    const row = { id: 'main', data: tidyCloudDoc(data), updated_at: new Date().toISOString() };
+    const r = await fetch(this.url + '/rest/v1/app_state?on_conflict=id', {
+      method: 'POST',
+      headers: this.headers({ 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+      body: JSON.stringify(row)
     });
-    data = tidyCloudDoc(data);
-    let body = JSON.stringify(packCloudImages(data));
-    /* заранее ужимаем, если близко к лимиту (фото стараемся не терять) */
-    if (jsonBytes(body) > CLOUD_MAX_BYTES) {
-      body = JSON.stringify(packCloudImages(compactForCloud(data)));
-      if (jsonBytes(body) > CLOUD_MAX_BYTES) body = JSON.stringify(packCloudImages(compactForCloud(data, { stripImages: true })));
-    }
-    lastCloudBytes = jsonBytes(body);
-    return put(body).catch(err => {
-      /* облако отвергло запись по размеру — пробуем сжатую версию */
-      if (err && err.body && /100kb|too large|size/i.test(err.body)) {
-        const small = JSON.stringify(packCloudImages(compactForCloud(data, { stripImages: true })));
-        lastCloudBytes = jsonBytes(small);
-        return put(small);
-      }
+    if (!r.ok) {
+      let body = '';
+      try { body = await r.text(); } catch (e) {}
+      const err = new Error('Supabase HTTP ' + r.status);
+      err.body = body;
       throw err;
+    }
+    lastCloudBytes = jsonBytes(JSON.stringify(row.data));
+    return {};
+  },
+  async insertOrder(order) {
+    if (!this.ready || !order) return { ok: false };
+    const row = {
+      id: order.id,
+      created_at: order.createdAt || new Date().toISOString(),
+      status: 'new',
+      manager: order.manager || null,
+      customer_name: (order.customer && order.customer.name) || null,
+      phone: (order.customer && order.customer.phone) || null,
+      telegram: (order.customer && order.customer.telegram) || null,
+      total: Number(order.total) || 0,
+      payload: order,
+      notified: false
+    };
+    const r = await fetch(this.url + '/rest/v1/orders', {
+      method: 'POST',
+      headers: this.headers({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+      body: JSON.stringify(row)
     });
+    if (!r.ok) throw new Error('Supabase order HTTP ' + r.status);
+    return { ok: true };
+  },
+  async notify(text, kind) {
+    if (!this.ready || !text) return { ok: false };
+    const r = await fetch(this.url + '/rest/v1/notifications', {
+      method: 'POST',
+      headers: this.headers({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
+      body: JSON.stringify({ kind: kind || 'admin', text: String(text) })
+    });
+    if (!r.ok) throw new Error('Supabase notification HTTP ' + r.status);
+    return { ok: true };
+  },
+  async orderStatuses() {
+    if (!this.ready) return [];
+    const r = await fetch(this.url + '/rest/v1/rpc/order_statuses', {
+      method: 'POST',
+      headers: this.headers({ 'Content-Type': 'application/json' }),
+      body: '{}'
+    });
+    if (!r.ok) throw new Error('Supabase RPC HTTP ' + r.status);
+    return await r.json();
   }
 };
 
@@ -4326,10 +5057,13 @@ const DEFAULT_SETTINGS = {
   shopName: 'cloud.lab',
   deliveryPrice: 200,
   freeFrom: 2000,
+  freeDeliveryDistricts: ['vyya', 'krasny', 'center'],
   supportLink: 'https://t.me/',
   adminChatIds: [],
   topPad: 8,
   acceptOrders: true,
+  skin: 'classic',
+  accentCustom: false,
   accent1: '#151517',
   accent2: '#3a3a3c',
   brandsLine: '',
@@ -4351,6 +5085,14 @@ const DEFAULT_DISTRICTS = [
 ];
 const FREE_DELIVERY_DISTRICTS = ['vyya', 'krasny', 'center'];
 const FREE_DELIVERY_FROM = 2000;
+function freeDeliveryDistricts() {
+  return Array.isArray(settings.freeDeliveryDistricts)
+    ? settings.freeDeliveryDistricts
+    : FREE_DELIVERY_DISTRICTS;
+}
+function freeDeliveryFrom() {
+  return Math.max(0, Number(settings.freeFrom) || FREE_DELIVERY_FROM);
+}
 const DEFAULT_SERVICES = [
   {
     id: 'svc1', ic: '🔧', label: 'Ремонт устройств', color: '#8e8e93', active: true,
@@ -4691,26 +5433,37 @@ function adminIdsAll() {
   return Array.from(new Set(list.filter(Boolean)));
 }
 function isMeAdmin() {
-  /* вошёл по PIN — тоже администратор */
-  try { if (localStorage.getItem('cl_admin_pin_ok') === '1') return true; } catch (e) {}
   const u = getTgUser(); if (!u) return false;
   return adminIdsAll().includes(String(u.id));
 }
 async function tgSendMessage(chatId, text) {
-  const token = botToken();
-  if (!token || !chatId) return { ok: false, reason: 'не задан токен или ID' };
+  if (!DB.ready || !text) return { ok: false, reason: 'нет соединения с базой' };
   try {
-    const r = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true })
-    });
-    if (!r.ok) {
-      let desc = ''; try { desc = (await r.json()).description || ''; } catch (e) {}
-      return { ok: false, reason: desc || ('HTTP ' + r.status) };
-    }
+    await DB.notify(text, 'admin');
     return { ok: true };
   } catch (e) { return { ok: false, reason: 'нет соединения' }; }
+}
+function pushOrderToSupabase(order) {
+  if (!DB.ready) return Promise.resolve({ ok: false, reason: 'Supabase не настроен' });
+  return DB.insertOrder(order).catch(e => ({ ok: false, reason: e && e.message ? e.message : 'ошибка' }));
+}
+async function syncOrderStatuses() {
+  if (!DB.ready) return;
+  try {
+    const rows = await DB.orderStatuses();
+    if (!Array.isArray(rows) || !rows.length) return;
+    const map = {};
+    rows.forEach(r => { if (r && r.id) map[r.id] = r.status; });
+    let changed = false;
+    localOrders.forEach(o => {
+      if (map[o.id] && map[o.id] !== o.status) { o.status = map[o.id]; changed = true; }
+    });
+    if (changed) {
+      LS.set('cl_orders', localOrders);
+      if (document.getElementById('screen-admin') && document.getElementById('screen-admin').classList.contains('active')) renderAdmin();
+      updateProfile();
+    }
+  } catch (e) {}
 }
 function openExternal(url) {
   try { if (TG && TG.openLink) { TG.openLink(url); return; } } catch (e) {}
@@ -4769,12 +5522,22 @@ function creditNewReferrals(list) {
   const el2 = document.getElementById('refEarned'); if (el2) el2.textContent = mine.length * CONFIG.REF_BONUS;
 }
 
-/* ─────────────────────────── CLOUD SYNC (JSONBin) ─────────────────────── */
+/* ─────────────────────────── CLOUD SYNC (Supabase) ───────────────────── */
 function mergeOrders(a, b, deleted) {
   const del = new Set(Array.isArray(deleted) ? deleted : []);
   const map = {};
-  (Array.isArray(a) ? a : []).forEach(o => { if (o && o.id && !del.has(o.id)) map[o.id] = o; });
-  (Array.isArray(b) ? b : []).forEach(o => { if (o && o.id && !del.has(o.id)) map[o.id] = o; });
+  const put = (o) => {
+    if (!o || !o.id || del.has(o.id)) return;
+    const prev = map[o.id];
+    /* уже обработанный заказ не должен снова стать «новым» из старой копии */
+    if (prev && prev.status && prev.status !== 'new' && (!o.status || o.status === 'new')) {
+      map[o.id] = Object.assign({}, o, { status: prev.status });
+    } else {
+      map[o.id] = o;
+    }
+  };
+  (Array.isArray(a) ? a : []).forEach(put);
+  (Array.isArray(b) ? b : []).forEach(put);
   return Object.values(map).sort((x, y) => new Date(y.createdAt || 0) - new Date(x.createdAt || 0)).slice(0, 400);
 }
 function mergeById(a, b) {
@@ -4799,11 +5562,17 @@ function syncCloud(immediate) {
     try {
       let doc = {};
       try { doc = await DB.read(); if (!doc || typeof doc !== 'object' || Array.isArray(doc)) doc = {}; } catch (e) { doc = {}; }
-      const tomb = LS.get('cl_ord_del', []);
-      doc.orders = mergeOrders(doc.orders, localOrders, tomb);
-      doc.deletedOrders = tomb.slice(-500);
+      /* заказы живут только в таблице orders; в app_state их не храним */
+      delete doc.orders;
+      delete doc.deletedOrders;
       delete doc.logs;
-      doc.products = products;
+      const cloudHasProducts = Array.isArray(doc.products) && doc.products.length > 0;
+      /* новый гость не должен затирать каталог пустым списком */
+      if (!products.length && cloudHasProducts) {
+        products = doc.products;
+        LS.set('cl_products', products);
+      }
+      doc.products = (products.length || !cloudHasProducts) ? products : doc.products;
       doc.categories = categories;
       doc.banners = banners;
       doc.settings = settings;
@@ -4830,7 +5599,7 @@ function syncCloud(immediate) {
       } catch (e) { cloudUsedBytes = 0; }
       setSyncState('ok');
     } catch (e) {
-      console.warn('JSONBin sync failed:', e);
+      console.warn('Supabase sync failed:', e);
       setSyncState('error');
     }
   };
@@ -4840,26 +5609,18 @@ function syncCloud(immediate) {
   _syncTimer = setTimeout(run, 400);
 }
 
-/* сколько занято в облаке JSONBin (лимит ~100 КБ) */
+/* статистика последней записи — для индикатора в профиле */
 let cloudUsedBytes = 0;
-const CLOUD_LIMIT_BYTES = 100000;
-function cloudFreeLabel() {
-  const free = Math.max(0, CLOUD_LIMIT_BYTES - (cloudUsedBytes || 0));
-  const kb = free >= 1024 ? Math.round(free / 1024) : Math.round(free / 10) / 100;
-  return (free >= 1024 ? kb + ' КБ' : kb + ' КБ');
-}
 function setSyncState(stateName) {
   const dot = document.getElementById('syncDot');
   const lbl = document.getElementById('syncLabel');
   if (!dot || !lbl) return;
   if (stateName === 'ok') {
     dot.style.background = 'var(--emerald)';
-    lbl.textContent = cloudUsedBytes
-      ? 'Облако JSONBin · свободно ' + cloudFreeLabel() + ' из 100 КБ'
-      : 'Облако JSONBin синхронизировано';
+    lbl.textContent = 'Supabase · синхронизировано';
   } else if (stateName === 'error') {
     dot.style.background = 'var(--pink)';
-    lbl.textContent = 'Синхронизация недоступна';
+    lbl.textContent = 'Supabase недоступен';
   } else {
     dot.style.background = 'var(--gold)';
     lbl.textContent = 'Синхронизация…';
@@ -4893,6 +5654,7 @@ function applyCloudDoc(doc, silent) {
   if (doc.settings && typeof doc.settings === 'object') {
     settings = Object.assign({}, DEFAULT_SETTINGS, doc.settings);
     LS.set('cl_settings', settings); changed = true;
+    try { applySkin(); } catch (e) {}
     try { applyAccent(); } catch (e) {}
     try { applyTopPad(); } catch (e) {}
     try { renderShopStatus(); renderBrandsLine(); } catch (e) {}
@@ -5060,7 +5822,7 @@ function applyAccent() {
   /* Базовая палитра — графит, задаётся самой темой (светлая/тёмная).
      Если админ выбрал свой цвет во вкладке «Оформление», применяем его. */
   const root = document.documentElement;
-  const custom = !!localStorage.getItem('cl_accent_custom');
+  const custom = !!(settings.accentCustom || localStorage.getItem('cl_accent_custom'));
   if (!custom) {
     root.style.removeProperty('--cyan');
     root.style.removeProperty('--gold');
@@ -5075,6 +5837,53 @@ function applyAccent() {
   root.style.setProperty('--gold-light', a2);
   root.style.setProperty('--violet', a2);
   root.style.setProperty('--grad', 'linear-gradient(135deg,' + a1 + ' 0%, ' + a2 + ' 100%)');
+}
+const SKINS = ['classic','expensive','midnight','ocean','sunset','mint','sakura','sand','mono','neon','royal','paper','ice','forest','grape','copper','sky','cocoa','berry','graphite','aurora'];
+function currentSkin() {
+  return SKINS.indexOf(settings.skin) >= 0 ? settings.skin : 'classic';
+}
+function currentUi() {
+  return 'classic';
+}
+function applyUi() {
+  document.documentElement.setAttribute('data-ui', 'classic');
+}
+function renderWalletHero() {
+  const box = document.getElementById('walletHero');
+  if (!box) return;
+  if (true) { box.innerHTML = ''; box.hidden = true; return; }
+  box.hidden = false;
+  const u = getTgUser();
+  const name = (u && (u.name || u.first_name)) ? String(u.name || u.first_name) : 'гость';
+  const { subtotal, count } = cartTotals();
+  box.innerHTML = '<div class="wh-hello">cloud.lab · <span>' + esc(name) + '</span></div>'
+    + '<div class="wh-card">'
+    + '<div class="wh-label">Бонусный баланс</div>'
+    + '<div class="wh-balance">' + Number(getPoints() || 0).toLocaleString('ru-RU') + ' <i>бонусов</i></div>'
+    + '<div class="wh-sub">1 бонус = 1 ₽ при оплате заказа</div>'
+    + '</div>'
+    + '<div class="wh-actions">'
+    + '<button class="wh-act" type="button" data-wh="catalog"><b>' + products.filter(p => !p.hidden).length + '</b><span>товаров</span></button>'
+    + '<button class="wh-act" type="button" data-wh="cart"><b>' + (count ? fmt(subtotal) + ' ₽' : '0 ₽') + '</b><span>в корзине · ' + count + '</span></button>'
+    + '</div>'
+    + '<div class="wh-pills">'
+    + '<button class="wh-pill" type="button" data-wh="catalog">Каталог</button>'
+    + '<button class="wh-pill" type="button" data-wh="cart">Корзина' + (count ? ' · ' + count : '') + '</button>'
+    + '<button class="wh-pill" type="button" data-wh="profile">Профиль</button>'
+    + '</div>';
+  box.querySelectorAll('[data-wh]').forEach(b => b.addEventListener('click', () => goto(b.dataset.wh)));
+}
+function applySkin() {
+  const skin = currentSkin();
+  document.documentElement.setAttribute('data-skin', skin);
+  try { applyUi(); } catch (e) {}
+  try {
+    const mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) {
+      const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      mt.setAttribute('content', bg || '#ffffff');
+    }
+  } catch (e) {}
 }
 function applyTopPad() {
   /* в полноэкранном режиме Telegram шапка скрыта — отступ сверху не нужен */
@@ -5164,6 +5973,45 @@ function productInStock(p) {
   return p.groups.some(g => (g.options || []).some(o => typeof o.stock !== 'number' || o.stock > 0));
 }
 function cartQtyForProduct(id) { let s = 0; Object.values(state.cart).forEach(i => { if (String(i.id) === String(id)) s += i.qty; }); return s; }
+function cartQtyForVariant(id, gi, oi) {
+  let s = 0;
+  Object.values(state.cart).forEach(i => {
+    if (String(i.id) !== String(id)) return;
+    (i.sel || []).forEach(p => { if (p[0] === gi && p[1] === oi) s += (+p[2] || 0); });
+  });
+  return s;
+}
+function variantStockOf(prod, gi, oi) {
+  try {
+    const o = prod && prod.groups && prod.groups[gi] && prod.groups[gi].options[oi];
+    return (o && typeof o.stock === 'number') ? Math.max(0, o.stock) : null;
+  } catch (e) { return null; }
+}
+/* старые корзины могли накопить дубли вариантов — сводим их в одну строку */
+function normalizeCartSelections() {
+  let changed = false;
+  Object.keys(state.cart).forEach(key => {
+    const it = state.cart[key];
+    if (!it || !Array.isArray(it.sel) || !it.sel.length) return;
+    const map = new Map();
+    it.sel.forEach(p => {
+      if (!Array.isArray(p)) return;
+      const k = p[0] + ':' + p[1];
+      map.set(k, (map.get(k) || 0) + (+p[2] || 0));
+    });
+    const merged = [...map.entries()].map(e => {
+      const parts = e[0].split(':');
+      return [Number(parts[0]), Number(parts[1]), e[1]];
+    });
+    const total = merged.reduce((s, p) => s + p[2], 0);
+    if (total !== it.qty || merged.length !== it.sel.length) {
+      it.sel = merged;
+      it.qty = total;
+      changed = true;
+    }
+  });
+  return changed;
+}
 function productReviews(p) { return reviews.filter(r => String(r.pid) === String(p.id)); }
 function productViews(p) { return +((pstats[String(p.id)] || {}).v) || 0; }
 function productBought(p) { return localOrders.filter(o => (o.items || []).some(i => i.title === p.title)).length; }
@@ -5198,23 +6046,37 @@ function productCard(p, delay, noPop) {
     '<span class="pcard-cat">' + esc(labelFor(p.cat)) + '</span>'
     + (r.n ? '<span class="pcard-rate">' + starsHTML(r.avg) + '</span>' : '')
     + (tags.length ? '<span class="pcard-tags">' + tags.map(t => '<b>' + esc(t) + '</b>').join('') + '</span>' : '');
-  card.innerHTML =
-    '<div class="pcard-ph">'
-    + (hasImg
-      ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
-      : (/CHEWE/i.test(p.title) ? '<div class="pcard-fallback photo-placeholder">' + ic('box') + '<small>Фото пока нет</small></div>' : '<div class="pcard-fallback">cloud.lab</div>'))
-    + '<div class="pcard-top">' + topLeft + '</div>'
-    + (out ? '<span class="pcard-out">нет в наличии</span>' : '')
-    + '<div class="pcard-info">'
-    + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
-    + '<div class="pcard-bottom">'
-    + '<span class="pcard-price">' + fmt(p.price) + '</span>'
-    + '<div class="pcard-add' + (inCart ? ' in-cart' : '') + '" data-add="' + esc(String(p.id)) + '">'
+  const photoHTML = hasImg
+    ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+    : (/CHEWE/i.test(p.title) ? '<div class="pcard-fallback photo-placeholder">' + ic('box') + '<small>Фото пока нет</small></div>' : '<div class="pcard-fallback">cloud.lab</div>');
+  const addHTML = '<div class="pcard-add' + (inCart ? ' in-cart' : '') + '" data-add="' + esc(String(p.id)) + '">'
     + '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
     + (inCart ? '<span>' + cartQtyForProduct(p.id) + '</span>' : '')
-    + '</div>'
-    + '</div>'
     + '</div>';
+  if (currentUi() === 'wallet') {
+    card.innerHTML = '<div class="pcard-ph">' + photoHTML + '</div>'
+      + '<div class="pcard-info">'
+      + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
+      + '<div class="pcard-meta-w">' + esc(labelFor(p.cat))
+        + (r.n ? ' · ★ ' + r.avg.toFixed(1) : '')
+        + (out ? ' · нет в наличии' : '') + '</div>'
+      + '<div class="pcard-bottom"><span class="pcard-price">' + fmt(p.price) + '</span>' + addHTML + '</div>'
+      + '</div>';
+  } else {
+    card.innerHTML =
+      '<div class="pcard-ph">'
+      + photoHTML
+      + '<div class="pcard-top">' + topLeft + '</div>'
+      + (out ? '<span class="pcard-out">нет в наличии</span>' : '')
+      + '<div class="pcard-info">'
+      + '<h4 class="pcard-title">' + esc(p.title) + '</h4>'
+      + '<div class="pcard-bottom">'
+      + '<span class="pcard-price">' + fmt(p.price) + '</span>'
+      + addHTML
+      + '</div>'
+      + '</div>'
+      + '</div>';
+  }
   card.addEventListener('animationend', () => { try { card.style.willChange = 'auto'; } catch (e) {} }, { once: true });
   return card;
 }
@@ -5518,6 +6380,7 @@ function updateCartUI() {
   }
   const st = document.getElementById('statItems');
   if (st) st.textContent = count;
+  try { if (currentUi() === 'wallet') renderWalletHero(); } catch (e) {}
   saveCart();
 }
 function renderCart() {
@@ -5529,13 +6392,22 @@ function renderCart() {
     return;
   }
   const { subtotal } = cartTotals();
-  const freeFrom = +settings.freeFrom || FREE_DELIVERY_FROM;
+  const freeFrom = freeDeliveryFrom();
   const left = Math.max(0, freeFrom - subtotal);
+  const freeNames = freeDeliveryDistricts()
+    .map(id => districts.find(d => d.id === id))
+    .filter(Boolean)
+    .map(d => d.name)
+    .join(', ');
+  const freeWhere = freeNames ? ('в ' + freeNames) : '';
 
+  const leftLabel = freeNames
+    ? 'До бесплатной доставки ' + freeWhere + ' осталось'
+    : 'До бесплатной доставки осталось';
   let html = '<div class="free-ship-bar"><p>'
     + (left > 0
-      ? 'До бесплатной доставки осталось <b>' + fmt(left) + '</b>'
-      : 'Доставка по городу — <b>бесплатно</b>')
+      ? leftLabel + ' <b>' + fmt(left) + '</b>'
+      : (freeNames ? 'Бесплатная доставка ' + freeWhere : 'Доставка рассчитывается по району'))
     + '</p><div class="free-ship-track"><i style="width:' + Math.min(100, Math.round(subtotal / freeFrom * 100)) + '%"></i></div></div>';
 
   const groups = new Map();
@@ -5577,19 +6449,27 @@ function renderCart() {
     const key = row.dataset.key;
     row.querySelector('.minus').addEventListener('click', () => {
       haptic('light');
-      state.cart[key].qty--;
+      const it = state.cart[key];
+      if (!it) return;
+      it.qty--;
+      const pair = (it.sel || [])[0];
+      if (pair) {
+        pair[2] = Math.max(0, (pair[2] || 0) - 1);
+        if (pair[2] <= 0) it.sel.shift();
+      }
       touchCart();
-      if (state.cart[key].qty <= 0) delete state.cart[key];
+      if (it.qty <= 0) delete state.cart[key];
       updateCartUI(); renderCart(); forceGridRerender();
     });
     row.querySelector('.plus').addEventListener('click', () => {
       haptic('light');
-      const it=state.cart[key], prod=products.find(p=>String(p.id)===String(it.id));
-      if (it.sel && it.sel.length && prod) {
-        const [gi,oi]=it.sel[0], opt=prod.groups?.[gi]?.options?.[oi];
-        if (opt && typeof opt.stock==='number' && it.qty>=opt.stock) {toast('В наличии: '+opt.stock,'warn');return;}
-      }
-      state.cart[key].qty++;
+      const it = state.cart[key], prod = products.find(p => String(p.id) === String(it.id));
+      let cap = (prod && typeof prod.stock === 'number') ? Math.max(0, prod.stock) : null;
+      const pair = (it.sel || [])[0];
+      if (pair && prod) cap = variantStockOf(prod, pair[0], pair[1]);
+      if (cap !== null && it.qty >= cap) { toast('В наличии: ' + cap, 'warn'); return; }
+      it.qty++;
+      if (pair) pair[2] = (pair[2] || 0) + 1;
       touchCart();
       updateCartUI(); renderCart(); forceGridRerender();
     });
@@ -5870,7 +6750,7 @@ document.getElementById('sheetBuy').addEventListener('click', () => {
   if (groups.length) {
     if (!hasSelection) { toast('Выберите хотя бы один вариант', 'warn'); return; }
     const withGroupNames = groups.length > 1;
-    let lines = 0;
+    let lines = 0, skipped = 0;
     Object.keys(multiSelections).forEach(giStr => {
       const gi = +giStr;
       const g = groups[gi]; if (!g) return;
@@ -5879,9 +6759,10 @@ document.getElementById('sheetBuy').addEventListener('click', () => {
         const oi = +oiStr;
         const opt = g.options[oi]; if (!opt) return;
         const st = (typeof opt.stock === 'number') ? opt.stock : null;
+        const already = cartQtyForVariant(activeProduct.id, gi, oi);
         let qty = sel[oi];
-        if (st !== null) qty = Math.min(qty, st);
-        if (qty <= 0) return;
+        if (st !== null) qty = Math.min(qty, st - already);
+        if (qty <= 0) { skipped++; return; }
         const name = (typeof opt === 'string') ? opt : opt.name;
         const label = withGroupNames ? (g.label + ': ' + name) : name;
         const cartKey = activeProduct.id + '|' + label;
@@ -5892,13 +6773,14 @@ document.getElementById('sheetBuy').addEventListener('click', () => {
           };
         }
         state.cart[cartKey].qty += qty;
-        state.cart[cartKey].sel.push([gi, oi, qty]);
+        const same = (state.cart[cartKey].sel || []).find(p => p[0] === gi && p[1] === oi);
+        if (same) same[2] += qty; else state.cart[cartKey].sel.push([gi, oi, qty]);
         lines++;
       });
     });
-    if (!lines) { toast('Выбранных вариантов нет в наличии', 'warn'); return; }
+    if (!lines) { toast(skipped ? 'Эти варианты уже в корзине — больше, чем есть на складе' : 'Выбранных вариантов нет в наличии', 'warn'); return; }
     haptic('medium');
-    toast(lines > 1 ? ('Добавлено позиций: ' + lines) : 'Добавлено в корзину', 'bag');
+    toast(skipped ? ('Добавлено: ' + lines + ' · часть уже была в корзине') : (lines > 1 ? ('Добавлено позиций: ' + lines) : 'Добавлено в корзину'), 'bag');
   } else {
     const cartKey = activeProduct.id + '|';
     if (!state.cart[cartKey]) {
@@ -5907,7 +6789,11 @@ document.getElementById('sheetBuy').addEventListener('click', () => {
         price: activeProduct.price, qty: 0, img: activeProduct.img, sel: []
       };
     }
-    state.cart[cartKey].qty += sheetQty;
+    const cap = (typeof activeProduct.stock === 'number') ? Math.max(0, activeProduct.stock) : null;
+    const cur = state.cart[cartKey].qty || 0;
+    const addQty = cap === null ? sheetQty : Math.min(sheetQty, Math.max(0, cap - cur));
+    if (addQty <= 0) { toast('В наличии: ' + cap, 'warn'); return; }
+    state.cart[cartKey].qty += addQty;
     haptic('medium');
     toast('Добавлено в корзину', 'bag');
   }
@@ -6022,7 +6908,7 @@ let mapPick = { lat: null, lon: null, addr: '' };
 
 function districtPrice(d) {
   if (!d) return 0;
-  if (FREE_DELIVERY_DISTRICTS.includes(d.id) && cartTotals().subtotal >= FREE_DELIVERY_FROM) return 0;
+  if (freeDeliveryDistricts().includes(d.id) && cartTotals().subtotal >= freeDeliveryFrom()) return 0;
   return Number(d.price) || 0;
 }
 function formatPhone(v) {
@@ -6136,7 +7022,7 @@ function updateCheckoutTotals() {
   renderPaymentTotal(afterPoints + fee, fee);
   let sum = count + ' шт · товары ' + fmt(subtotal);
   if (chkMethod === 'pickup') sum += ' · самовывоз';
-  else if (chkDistrict) sum += ' · доставка (' + chkDistrict.name + ') ' + (delivery === 0 && chkDistrict.price > 0 ? 'бесплатно от ' + FREE_DELIVERY_FROM + ' ₽' : fmt(delivery));
+  else if (chkDistrict) sum += ' · доставка (' + chkDistrict.name + ') ' + (delivery === 0 && chkDistrict.price > 0 ? 'бесплатно от ' + freeDeliveryFrom() + ' ₽' : fmt(delivery));
   else sum += ' · доставка: выберите район';
   if (promoD > 0) sum += ' · промокод ' + chkPromo.code + ' −' + fmt(promoD);
   if (discount > 0) sum += (afterPoints <= 0 ? ' · полностью бонусами' : ' · бонусы −' + fmt(discount));
@@ -6301,6 +7187,7 @@ function submitOrder() {
   const name = document.getElementById('chkName').value.trim();
   const phone = document.getElementById('chkPhone').value.trim();
   const tg = document.getElementById('chkTg').value.trim();
+  const manager = String(settings.manager || '').trim().replace(/^@+/, '');
   const addr = document.getElementById('chkAddr').value.trim();
   const comment = document.getElementById('chkComment').value.trim();
   if (name.length < 2) { toast('Укажите, как к вам обращаться', 'warn'); return; }
@@ -6334,7 +7221,11 @@ function submitOrder() {
   const order = {
     id: 'CL-' + Date.now().toString(36).toUpperCase(),
     createdAt: new Date().toISOString(),
-    items: Object.values(state.cart).map(i => ({ title: i.title, variant: i.variantLabel || '', price: i.price, qty: i.qty })),
+    items: Object.values(state.cart).map(i => ({
+      productId: i.id, title: i.title, variant: i.variantLabel || '', price: i.price, qty: i.qty,
+      variants: (i.sel || []).map(pair => ({ gi: pair[0], oi: pair[1], qty: pair[2] }))
+    })),
+    manager,
     subtotal, delivery, total: base + delivery - pointsDiscount + transferFee,
     pointsUsed, pointsDiscount, transferFee,
     ...(split ? {cashAmount:split.cash,transferBaseAmount:split.transfer,transferAmount:split.transfer+split.fee} : {}),
@@ -6396,13 +7287,11 @@ function submitOrder() {
   syncCloud(true);
   logAction('Новый заказ ' + order.id + ' · ' + fmt(order.total));
 
-  adminIdsAll().forEach(_aId => {
-    tgSendMessage(_aId, orderTextAdmin(order)).then(res => {
-      logAction(res.ok ? 'Уведомление админу (' + _aId + ') отправлено: ' + order.id
-        : 'Уведомление админу (' + _aId + ') не доставлено (' + (res.reason || '') + ')');
-    });
+  pushOrderToSupabase(order).then(res => {
+    logAction(res.ok ? 'Заказ отправлен в админ-бот: ' + order.id
+      : 'Заказ не отправлен в админ-бот (' + (res.reason || '') + '): ' + order.id);
   });
-  /* сообщение о заказе уходит только администраторам — клиенту не присылаем */
+  /* заказ приходит в отдельный админ-бот через таблицу orders */
 
   state.cart = {};
   _cartDirty = true;
@@ -6579,7 +7468,7 @@ function updateMixedPayment(base) {
 }
 ['mixedCash','mixedTransfer'].forEach(id=>document.getElementById(id).addEventListener('input',()=>updateCheckoutTotals()));
 
-let receiptMode='asap',receiptDay=0,receiptHour=12,receiptMinute=0;
+let receiptMode='scheduled',receiptDay=0,receiptHour=12,receiptMinute=0;
 let receiptWheelsReady=false,receiptWheelMute=false,receiptEpoch=0,receiptAlignTimer;
 const receiptZone='Asia/Yekaterinburg';
 function receiptNow() {
@@ -6588,7 +7477,6 @@ function receiptNow() {
 }
 const receiptPad=n=>String(n).padStart(2,'0');
 function receiptSelection() {
-  if(receiptMode==='asap')return {valid:true,mode:'asap',label:'Как можно скорее',at:null,timeZone:receiptZone};
   const now=receiptNow(),day=new Date(now);day.setUTCDate(day.getUTCDate()+receiptDay);day.setUTCHours(receiptHour,receiptMinute,0,0);
   const date=day.getUTCFullYear()+'-'+receiptPad(day.getUTCMonth()+1)+'-'+receiptPad(day.getUTCDate());
   const time=receiptPad(receiptHour)+':'+receiptPad(receiptMinute);
@@ -6620,11 +7508,11 @@ function alignReceiptWheels(){clearTimeout(receiptAlignTimer);receiptWheelMute=t
 function resetCheckoutExtras() {
   receiptEpoch++;clearTimeout(receiptAlignTimer);receiptWheelMute=false;
   document.getElementById('mixedCash').value='';document.getElementById('mixedTransfer').value='';document.getElementById('mixedPayment').hidden=true;
-  receiptMode='asap';const now=receiptNow(),target=new Date(now.getTime()+30*60000);target.setUTCMinutes(Math.ceil(target.getUTCMinutes()/5)*5);
+  receiptMode='scheduled';const now=receiptNow(),target=new Date(now.getTime()+30*60000);target.setUTCMinutes(Math.ceil(target.getUTCMinutes()/5)*5);
   receiptDay=target.getUTCDate()===now.getUTCDate()?0:1;receiptHour=target.getUTCHours();receiptMinute=target.getUTCMinutes();
   buildReceiptWheels();paintReceiptClock();
 }
-document.querySelectorAll('[data-receipt-mode]').forEach(b=>b.addEventListener('click',()=>{receiptMode=b.dataset.receiptMode;paintReceiptClock();if(receiptMode==='scheduled')requestAnimationFrame(alignReceiptWheels);updateCheckoutTotals();}));
+document.querySelectorAll('[data-receipt-mode]').forEach(b=>b.addEventListener('click',()=>{receiptMode='scheduled';paintReceiptClock();requestAnimationFrame(alignReceiptWheels);updateCheckoutTotals();}));
 document.querySelectorAll('[data-receipt-day]').forEach(b=>b.addEventListener('click',()=>{receiptDay=+b.dataset.receiptDay;paintReceiptClock();updateCheckoutTotals();}));
 /* ────────────────────────────── PROFILE ─────────────────────────────── */
 function updateAvatars() {
@@ -7149,18 +8037,20 @@ let gwWinnerId = null;
 function openAdmin() {
   try { if (TG) TG.expand(); } catch (e) {}
   const u = getTgUser();
-  if (u && !adminIdsAll().includes(String(u.id))) { hapticNotif('error'); toast('Доступ только для администраторов', 'block'); return; }
+  if (!u || !adminIdsAll().includes(String(u.id))) { hapticNotif('error'); toast('Доступ только для администраторов', 'block'); return; }
   document.getElementById('navbar').style.display = 'none';
   goto('admin');
   adminTab = 'orders';
   renderAdminTabs(); renderAdmin();
   logAction('Открытие админ-панели');
   pushLayer('admin', closeAdminUI);
+  syncOrderStatuses();
   if (DB.ready) {
     setSyncState('loading');
     DB.read().then(doc => {
       if (doc && typeof doc === 'object' && !Array.isArray(doc)) { applyCloudDoc(doc, true); renderAdmin(); }
       setSyncState('ok');
+      syncOrderStatuses();
     }).catch(() => setSyncState('error'));
   }
 }
@@ -7168,7 +8058,8 @@ function closeAdminUI() {
   document.getElementById('navbar').style.display = '';
   goto('home');
 }
-document.getElementById('adminExitBtn').addEventListener('click', popLayerUI);
+const _adminExitBtn = document.getElementById('adminExitBtn');
+if (_adminExitBtn) _adminExitBtn.addEventListener('click', popLayerUI);
 
 function renderAdminTabs() {
   const t = document.getElementById('adminTabs');
@@ -7215,7 +8106,8 @@ function adminOrdersHTML() {
     return '<div class="order-card glass" data-oid="' + esc(o.id) + '">'
       + '<div class="order-head"><b>' + esc(o.id) + '</b><div style="display:flex;align-items:center;gap:8px;"><span class="order-date">' + new Date(o.createdAt).toLocaleString('ru-RU') + '</span>' + statusChip(o.status) + '</div></div>'
       + '<div class="order-info">'
-      + '<i class="oic">' + ic('user') + '</i> <b>' + esc(o.customer ? o.customer.name : '—') + '</b> · <i class="oic">' + ic('phone') + '</i> ' + esc(o.customer ? o.customer.phone : '—') + ' · <i class="oic">' + ic('send') + '</i> ' + esc(o.customer ? o.customer.telegram : '—') + '<br>'
+      + '<i class="oic">' + ic('user') + '</i> <b>' + esc(o.customer ? o.customer.name : '—') + '</b> · <i class="oic">' + ic('phone') + '</i> ' + esc(o.customer ? o.customer.phone : '—') + ' · <i class="oic">' + ic('send') + '</i> ' + esc(o.customer ? o.customer.telegram : '—')
+      + (o.manager ? ' · менеджер: <b>@' + esc(o.manager) + '</b>' : '') + '<br>'
       + '<i class="oic">' + ic(o.method === 'pickup' ? 'store' : 'truck') + '</i>' + (o.method === 'pickup' ? ('Самовывоз' + (o.address && o.address !== 'Самовывоз' ? ': ' + esc(o.address) : '')) : 'Доставка: ' + (esc(o.address) || '— не указан —') + (o.district ? ' · район: <b>' + esc(o.district) + '</b>' : '')) + '<br>'
       + (o.receiptTime ? '<i class="oic">' + ic('clock') + '</i>Получение: ' + esc(o.receiptTime) + '<br>' : '')
       + '<i class="oic">' + ic('cash') + '</i>Оплата: ' + esc(o.payment || '—') + (o.transferFee ? ' · комиссия ' + fmt(o.transferFee) : '') + '<br>'
@@ -8076,7 +8968,17 @@ function adminDesignHTML() {
   const pal = ACCENT_PRESETS.map(p => '<div class="pal-chip' + ((p.c1 === a1 && p.c2 === a2) ? ' on' : '') + '" data-pal="' + p.c1 + '|' + p.c2 + '" title="' + esc(p.name) + '">'
     + '<span class="pal-dot" style="background:linear-gradient(135deg, ' + p.c1 + ', ' + p.c2 + ');"></span><b>' + esc(p.name) + '</b></div>').join('');
   return '<div class="admin-form glass">'
-    + '<h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:6px;">🎨 Акцентные цвета</h3>'
+    + '<h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:6px;">🖼 Общий вид</h3>'
+    + '<p class="note" style="margin-bottom:12px;">Выберите оформление всего мини-приложения. «Классика» — текущий вид, «Expensive» — светлый сине-сиреневый стиль с крупным заголовком.</p>'
+    + '<div class="skin-grid">'
+    + '<div class="skin-card' + (currentSkin() === 'classic' ? ' on' : '') + '" data-skin="classic">'
+    + '<div class="skin-prev skin-prev-classic"><i></i><b></b><u></u></div>'
+    + '<strong>Классика</strong><span>Как сейчас</span></div>'
+    + '<div class="skin-card' + (currentSkin() === 'expensive' ? ' on' : '') + '" data-skin="expensive">'
+    + '<div class="skin-prev skin-prev-expensive"><i></i><b></b><u></u></div>'
+    + '<strong>Expensive</strong><span>Синий герой, сиреневый акцент</span></div>'
+    + '</div>'
+    + '<h3 style="font-family:var(--font-serif);font-size:19px;margin:22px 0 6px;">🎨 Акцентные цвета</h3>'
     + '<p class="note" style="margin-bottom:12px;">Применяются ко всему магазину: кнопки, градиенты, бегунок меню.</p>'
     + '<div class="chk-label" style="margin-bottom:8px;">Готовые палитры — нажмите, применится сразу</div>'
     + '<div class="pal-grid">' + pal + '</div>'
@@ -8098,6 +9000,16 @@ function adminDesignHTML() {
 }
 function wireAdminDesign() {
   const body = document.getElementById('adminBody');
+  body.querySelectorAll('.skin-card').forEach(c => c.addEventListener('click', () => {
+    settings.skin = c.dataset.skin === 'expensive' ? 'expensive' : 'classic';
+    LS.set('cl_settings', settings);
+    applySkin();
+    syncCloud(true);
+    logAction('Оформление: ' + (settings.skin === 'expensive' ? 'Expensive' : 'Классика'));
+    renderAdmin();
+    toast('Оформление применено', 'sparkle');
+    haptic('light');
+  }));
   const p1 = body.querySelector('#ac1'), p2 = body.querySelector('#ac2'), prev = body.querySelector('#acPrev');
   const paint = () => { prev.style.background = 'linear-gradient(135deg, ' + p1.value + ' 0%, ' + p2.value + ' 100%)'; };
   p1.addEventListener('input', paint); p2.addEventListener('input', paint); paint();
@@ -8614,13 +9526,17 @@ document.getElementById('pinPad').querySelectorAll('.pin-key[data-k]').forEach(k
     }
   });
 });
-/* секретный вход: 7 тапов по аватару за 5 секунд */
+/* вход в админку: 7 тапов по аватару за 5 секунд (без PIN) */
 let logoTaps = [];
 function onLogoTap() {
   const now = Date.now();
   logoTaps = logoTaps.filter(t => now - t < 5000);
   logoTaps.push(now);
-  if (logoTaps.length >= 7) { logoTaps = []; openPin(); }
+  if (logoTaps.length >= 7) {
+    logoTaps = [];
+    try { window.location.href = new URL('admin.html', window.location.href).href; }
+    catch (e) { window.location.href = 'admin.html'; }
+  }
 }
 document.getElementById('profileAvatar').addEventListener('click', onLogoTap);
 
@@ -8722,6 +9638,11 @@ document.addEventListener('click', (e) => {
     const cartKey = p.id + '|';
     if (!state.cart[cartKey]) {
       state.cart[cartKey] = { id: p.id, title: p.title, variantLabel: '', price: p.price, qty: 0, img: p.img, sel: [] };
+    }
+    const cap = (typeof p.stock === 'number') ? Math.max(0, p.stock) : null;
+    if (cap !== null && state.cart[cartKey].qty >= cap) {
+      toast('В наличии: ' + cap, 'warn');
+      return;
     }
     state.cart[cartKey].qty += 1;
     haptic('medium');
@@ -8832,7 +9753,12 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
     gate.style.display='none';
     const adult=today()>=eligibleOn;
     blocked.style.display=adult?'none':'flex';
+    document.body.classList.toggle('age-ok', adult);
     try { if(adult)localStorage.setItem('cloudlab_age_ok','1');else localStorage.removeItem('cloudlab_age_ok'); } catch(e) {}
+    if (adult) {
+      try { refreshShopUI(); } catch(e) {}
+      try { goto('home'); } catch(e) {}
+    }
   }
   input.addEventListener('input',()=>{
     let v=input.value;
@@ -8847,28 +9773,32 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
     return;
   }
   // Previous yes/no acceptance is intentionally upgraded to one date entry.
-  form.addEventListener('submit',e=>{
-    e.preventDefault();error.textContent='';
+  function acceptAge(e) {
+    if (e) e.preventDefault();
+    error.textContent='';
     const match=input.value.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
     const value=match?match[3]+'-'+match[2]+'-'+match[1]:'';const birth=parse(value);
     if(!birth||value<'1900-01-01'||value>today()) {
       error.textContent='Укажите корректную дату рождения, не позднее сегодняшнего дня.';
-      input.focus();return;
+      try { input.focus(); } catch(err) {}
+      return;
     }
     // Feb 29 turns into March 1 in a non-leap 18th year (conservative boundary).
     const eighteenth=new Date(birth.getFullYear()+18,birth.getMonth(),birth.getDate());
     saved={version:2,eligibleOn:iso(eighteenth)};
     try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
     display(saved.eligibleOn);haptic('medium');
-  });
+  }
+  form.addEventListener('submit', acceptAge);
+  const ageBtn = document.getElementById('ageContinue');
+  if (ageBtn) ageBtn.addEventListener('click', acceptAge);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') acceptAge(e); });
 })();
 
 /* ──────────────────────────────── INIT ──────────────────────────────── */
 /* Тема применяется первой — до любой отрисовки */
-applyTheme(getStoredTheme(), false);
+applyTheme('light', false);
 hydrateDucks();
-wireThemeControls();
-watchSystemTheme();
 document.title = settings.shopName || CONFIG.SHOP_NAME;
 ensureCatColors();
 harmonizeCatColors();
@@ -8876,7 +9806,9 @@ harmonizeBannerColors();
 harmonizeServiceColors();
 migrateDistricts();
 applyAccent();
+applySkin();
 applyTopPad();
+if (normalizeCartSelections()) LS.set('cl_cart', state.cart);
 renderQuickCats();
 renderSegments();
 renderBanners();
@@ -8932,18 +9864,17 @@ if (document.fonts && document.fonts.ready) {
 }
 updateBackBtn();
 
-/* ──────────────────── ЗАГРУЗКА ДАННЫХ ИЗ JSONBin ─────────────────────── */
+/* ───────────────────── ЗАГРУЗКА ДАННЫХ ИЗ SUPABASE ──────────────────── */
 /* Палитра и имя магазина: значения из базы не перетирают премиальную тему,
    пока администратор не выбрал свои цвета (флаг cl_accent_custom). */
 function enforceBoutiqueBrand() {
-  if (!localStorage.getItem('cl_accent_custom')) {
+  if (!settings.accentCustom && !localStorage.getItem('cl_accent_custom')) {
     settings.accent1 = '#151517';
     settings.accent2 = '#3a3a3c';
   }
-  if (!localStorage.getItem('cl_name_custom')) {
-    settings.shopName = CONFIG.SHOP_NAME;
-  }
+  if (!settings.shopName) settings.shopName = CONFIG.SHOP_NAME;
   applyAccent();
+  applySkin();
   document.title = settings.shopName;
 }
 enforceBoutiqueBrand();
@@ -8965,6 +9896,11 @@ if (DB.ready) {
 /* живое название магазина + «липкая» строка категорий */
 try { ensureTopbarMarks(); splitWordmark(); scheduleWordmarkAnim(); } catch (e) {}
 setTimeout(() => { try { updateTopbarH(); } catch (e) {} }, 400);
+
+/* статусы заказов из админ-панели — обновляем у гостя каждую минуту */
+setInterval(() => {
+  if (DB.ready && !document.hidden) syncOrderStatuses();
+}, 60000);
 
 /* периодическая синхронизация — чтобы данные всех гостей были актуальны */
 setInterval(() => {
