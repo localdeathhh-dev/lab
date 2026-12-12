@@ -4135,9 +4135,7 @@ html[data-skin="aurora"] {
               <b>cloud<i>.lab</i></b>
             </div>
           </div>
-          <div class="brand-actions">
-            <div class="shop-status on" id="shopStatus"><span class="ss-dot"></span><span class="ss-txt">Открыто</span></div>
-          </div>
+
         </div>
 
         <div class="hello-row">
@@ -7259,19 +7257,7 @@ function submitOrder() {
     const pi2 = document.getElementById('chkPromo'); if (pi2) pi2.value = '';
   }
 
-  /* списание остатков по выбранным вариантам */
-  let stockChanged = false;
-  Object.values(state.cart).forEach(it => {
-    (it.sel || []).forEach(pair => {
-      const gi = pair[0], oi = pair[1], q = pair[2];
-      const prod = products.find(x => String(x.id) === String(it.id));
-      const opt = prod && prod.groups && prod.groups[gi] && prod.groups[gi].options[oi];
-      if (opt && typeof opt.stock === 'number' && opt.stock > 0) {
-        opt.stock = Math.max(0, opt.stock - q); stockChanged = true;
-      }
-    });
-  });
-  if (stockChanged) saveAllLocal();
+  /* остатки списывает админка при подтверждении заказа */
 
   if (pointsUsed) setPoints(getPoints() - pointsUsed);
 

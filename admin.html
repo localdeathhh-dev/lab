@@ -193,18 +193,21 @@ textarea.input{min-height:80px;resize:vertical}
 .vgroup{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--surface-2)}
 .vgroup-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .vgroup-head .input{flex:1}
-.vopt{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 84px 34px;gap:7px;align-items:center;margin-top:7px}
-.vopt .input{min-width:0;width:100%}
-@media(max-width:900px){
-  .vopt{grid-template-columns:28px minmax(0,1fr) 72px 32px;row-gap:6px}
-  .vopt .vg-name{grid-column:2/4;grid-row:1}
-  .vopt .rm{grid-column:4;grid-row:1}
-  .vopt .vg-stock{grid-column:2;grid-row:2}
-  .vopt .vg-extra{grid-column:3/4;grid-row:2}
+.vopt{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:10px;padding:10px 46px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.vopt input[type="color"]{grid-column:1;grid-row:1 / span 2;width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:none;padding:0}
+.vopt .vg-name{grid-column:2 / 4;grid-row:1}
+.vopt .rm{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:15px}
+.vopt .vnum{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vopt .vnum span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
+.vopt .inf{font-size:13px;font-weight:800;line-height:1;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px}
+.vopt .vnum.stock{grid-column:2;grid-row:2}
+.vopt .vnum.extra{grid-column:3;grid-row:2}
+.vopt .input{padding:8px 9px;font-size:12px;border-radius:9px;min-width:0;width:100%}
+@media(max-width:640px){
+  .vgroup-head{flex-wrap:wrap}
+  .vgroup-head .vg-label{flex:1 1 100%}
+  .vgroup-head .vg-type{flex:1;max-width:none !important}
 }
-.vopt input[type="color"]{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:none;padding:0}
-.vopt .input{padding:8px 9px;font-size:12px;border-radius:9px}
-.vopt .rm{width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:15px}
 .add-line{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--accent);margin-top:8px}
 
 /* ── DESIGN ── */
@@ -1371,54 +1374,73 @@ function findProductForItem(it, products) {
 async function adjustStockForOrder(o, direction) {
   const products = Array.isArray(data.products) ? data.products : [];
   const items = (o.payload && o.payload.items) || [];
-  let changed = false;
+  let changed = 0;
   items.forEach(it => {
     const p = findProductForItem(it, products);
     if (!p) return;
-    const qty = Math.max(1, Number(it.qty) || 1);
-    const variants = orderItemVariants(it);
+    let variants = orderItemVariants(it);
+    if (!variants.length && it.variant) {
+      const wanted = String(it.variant).trim().toLowerCase();
+      (p.groups || []).forEach((g, gi) => {
+        (g.options || []).forEach((opt, oi) => {
+          if (String((opt && opt.name) || '').trim().toLowerCase() === wanted) {
+            variants.push({ gi: gi, oi: oi, qty: it.qty });
+          }
+        });
+      });
+    }
     if (variants.length) {
       variants.forEach(v => {
         const g = (p.groups || [])[Number(v.gi)];
         const opt = g && (g.options || [])[Number(v.oi)];
         if (opt && typeof opt.stock === 'number') {
           opt.stock = Math.max(0, opt.stock + direction * Math.max(1, Number(v.qty) || 1));
-          changed = true;
+          changed++;
         }
       });
     } else if (!(p.groups || []).length && typeof p.stock === 'number') {
-      p.stock = Math.max(0, p.stock + direction * qty);
-      changed = true;
+      p.stock = Math.max(0, p.stock + direction * Math.max(1, Number(it.qty) || 1));
+      changed++;
     }
   });
   if (changed) {
-    try { await saveData(); } catch (e) { toast('Статус сохранён, остатки не обновились', 'err'); }
+    try { await saveData(); } catch (e) { toast('Остатки не сохранились', 'err'); }
   }
   return changed;
 }
 async function changeOrderStatus(o, status, fromDeep) {
   const prev = o.status || 'new';
   if (prev === status) return;
+  let moved = !!o.stock_moved;
+  let stockTouched = 0;
+  if (status === 'done' && !moved) {
+    stockTouched = await adjustStockForOrder(o, -1);
+    if (stockTouched) moved = true;
+  } else if (status === 'canceled' && moved) {
+    stockTouched = await adjustStockForOrder(o, +1);
+    if (stockTouched) moved = false;
+  } else if (status === 'new' && !moved) {
+    stockTouched = await adjustStockForOrder(o, -1);
+    if (stockTouched) moved = true;
+  }
+  const patch = { status: status };
+  if (moved !== !!o.stock_moved) patch.stock_moved = moved;
   const r = await api('/rest/v1/orders?id=eq.' + encodeURIComponent(o.id), {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ status })
+    body: JSON.stringify(patch)
   });
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  if (status === 'canceled' && prev !== 'canceled') {
-    const done = await adjustStockForOrder(o, +1);
-    if (done) toast('Остатки возвращены в каталог', 'ok');
-  }
-  if (prev === 'canceled' && status !== 'canceled') {
-    const done = await adjustStockForOrder(o, -1);
-    if (done) toast('Остатки снова списаны', 'ok');
-  }
   o.status = status;
+  o.stock_moved = moved;
   if (!fromDeep) {
     if (tab === 'orders') renderOrders();
     updateBadge();
   }
-  toast(status === 'done' ? 'Заказ отмечен как отдан' : status === 'canceled' ? 'Заказ отменён, остатки возвращены' : 'Заказ возвращён в новые', 'ok');
+  const msg = status === 'done' ? 'Заказ отдан, остатки списаны'
+    : status === 'canceled' ? 'Заказ отменён, остатки возвращены'
+    : 'Заказ возвращён в новые, остатки снова списаны';
+  toast(msg, 'ok');
 }
 async function onOrderAction(e) {
   const btn = e.target.closest('[data-act]');
@@ -1598,7 +1620,9 @@ function openProduct(id) {
     + '<div class="field full"><label>Теги (через запятую)</label><input class="input" id="pTags" value="' + esc((source.tags || []).join(', ')) + '"></div>'
     + '<div class="field full"><div class="check"><input type="checkbox" id="pHidden"' + (source.hidden ? ' checked' : '') + '><span>Скрыть из каталога</span></div>'
     + '<div class="check"><input type="checkbox" id="pPopular"' + (source.popular ? ' checked' : '') + '><span>Показать в популярных</span></div></div>'
-    + '<div class="field full"><label>Вкусы и варианты</label><div id="variantEditor"></div>'
+    + '<div class="field full"><label>Варианты товара</label>'
+    + '<p class="note" style="margin:-2px 0 8px">Название — например «Манго». Остаток оставьте пустым, если вариант бесконечный (∞). Наценка прибавляется к цене товара.</p>'
+    + '<div id="variantEditor"></div>'
     + '<button class="add-line" id="addGroup" type="button">+ Добавить группу</button></div>'
     + '</div>'
     + '<div class="form-actions"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="pSave">Сохранить</button></div>';
@@ -1611,11 +1635,12 @@ function openProduct(id) {
       + '<select class="input vg-type" data-gi="' + gi + '" style="max-width:130px"><option value="chip"' + (g.type === 'chip' ? ' selected' : '') + '>Чипы</option><option value="swatch"' + (g.type !== 'chip' ? ' selected' : '') + '>Цвета</option></select>'
       + '<button class="btn danger sm" data-delgroup="' + gi + '" type="button">×</button></div>'
       + (g.options || []).map((o, oi) => '<div class="vopt" data-gi="' + gi + '" data-oi="' + oi + '">'
-        + '<input type="color" class="vg-color" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.color || '#8e8e93') + '">'
+        + '<input type="color" class="vg-color" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.color || '#8e8e93') + '" title="Цвет">'
         + '<input class="input vg-name" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.name || '') + '" placeholder="Название варианта">'
-        + '<input class="input vg-stock" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (typeof o.stock === 'number' ? o.stock : '') + '" placeholder="∞" title="Остаток">'
-        + '<input class="input vg-extra" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (Number(o.extraPrice) || 0) + '" title="Наценка, ₽">'
-        + '<button class="rm" data-delopt="' + gi + ':' + oi + '" type="button">×</button></div>').join('')
+        + '<button class="rm" data-delopt="' + gi + ':' + oi + '" type="button" title="Удалить вариант">×</button>'
+        + '<label class="vnum stock"><span>Остаток <button type="button" class="inf" data-inf="' + gi + ':' + oi + '" title="Сделать бесконечным">∞</button></span><input class="input vg-stock" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (typeof o.stock === 'number' ? o.stock : '') + '" placeholder="∞"></label>'
+        + '<label class="vnum extra"><span>Наценка, ₽</span><input class="input vg-extra" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (Number(o.extraPrice) || 0) + '"></label>'
+        + '</div>').join('')
       + '<button class="add-line" data-addopt="' + gi + '" type="button">+ вариант</button></div>').join('');
   }
   paintVariants();
@@ -1641,6 +1666,15 @@ function openProduct(id) {
     }
   });
   card.addEventListener('click', (e) => {
+    const inf = e.target.closest('[data-inf]');
+    if (inf) {
+      const [gi, oi] = inf.dataset.inf.split(':').map(Number);
+      groups[gi].options[oi].stock = undefined;
+      const inp = card.querySelector('.vg-stock[data-gi="' + gi + '"][data-oi="' + oi + '"]');
+      if (inp) inp.value = '';
+      toast('Остаток без ограничения (∞)', 'ok');
+      return;
+    }
     const delG = e.target.closest('[data-delgroup]');
     if (delG) { groups.splice(+delG.dataset.delgroup, 1); paintVariants(); return; }
     const delO = e.target.closest('[data-delopt]');
