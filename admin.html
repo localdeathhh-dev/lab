@@ -193,20 +193,35 @@ textarea.input{min-height:80px;resize:vertical}
 .vgroup{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--surface-2)}
 .vgroup-head{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .vgroup-head .input{flex:1}
-.vopt{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:10px;padding:10px 46px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
-.vopt input[type="color"]{grid-column:1;grid-row:1 / span 2;width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:none;padding:0}
-.vopt .vg-name{grid-column:2 / 4;grid-row:1}
-.vopt .rm{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:15px}
+.vopt{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.vopt-top{display:flex;gap:8px;align-items:center}
+.vopt .vg-name{flex:1;min-width:0}
+.vopt-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-left:36px}
 .vopt .vnum{display:flex;flex-direction:column;gap:4px;min-width:0}
-.vopt .vnum span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
-.vopt .inf{font-size:13px;font-weight:800;line-height:1;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px}
-.vopt .vnum.stock{grid-column:2;grid-row:2}
-.vopt .vnum.extra{grid-column:3;grid-row:2}
-.vopt .input{padding:8px 9px;font-size:12px;border-radius:9px;min-width:0;width:100%}
+.vnum span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
+.inf{font-size:13px;font-weight:800;line-height:1;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 6px}
+.vmove{display:flex;gap:4px;align-items:center;flex:none}
+.vmove button,.vsw-tools button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font-size:13px;font-weight:700;display:grid;place-items:center}
+.vmove button.rm,.vsw-tools button.rm{background:var(--red-soft);color:var(--red);border:0}
+.vdot,.vsw-circle{display:block;width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--hairline-2);padding:0;background:none}
+.vdot input[type=color],.vsw-circle input[type=color]{width:100%;height:100%;border:0;padding:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.vdot input[type=color]::-webkit-color-swatch-wrapper,.vsw-circle input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.vdot input[type=color]::-webkit-color-swatch,.vsw-circle input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.vswatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.vsw{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.vsw-circle{width:46px;height:46px}
+.vsw .vg-name{width:100%;text-align:center;padding:7px 6px;font-size:12px}
+.vsw-nums{display:flex;gap:6px;width:100%}
+.vsw-nums .input{min-width:0;width:50%;padding:6px;font-size:11px;text-align:center}
+.vsw-tools{display:flex;gap:4px}
+.vsw-tools button{width:26px;height:26px;font-size:12px}
+.vsw-add{min-height:128px;border:1.5px dashed var(--line-2);border-radius:14px;font-size:28px;color:var(--text-3);background:var(--surface);display:grid;place-items:center}
+.vsw-add:hover{color:var(--accent);border-color:var(--accent)}
 @media(max-width:640px){
   .vgroup-head{flex-wrap:wrap}
   .vgroup-head .vg-label{flex:1 1 100%}
   .vgroup-head .vg-type{flex:1;max-width:none !important}
+  .vopt-nums{padding-left:0}
 }
 .add-line{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--accent);margin-top:8px}
 
@@ -264,6 +279,16 @@ textarea.input{min-height:80px;resize:vertical}
   main{margin:0;padding:18px 14px 60px}
   .top h1{font-size:22px}
 }
+
+/* ══ темы админ-панели ══ */
+html[data-atheme="graphite"]{--bg:#0b0d11;--surface:#151920;--surface-2:#1b2029;--surface-3:#232a36;--line:#262d39;--line-2:#36404f;--text:#eef2f8;--text-2:#a8b3c6;--text-3:#7c8698;--accent:#5b8def;--accent-2:#7ea6ff;--accent-soft:rgba(91,141,239,.16);--nav:#07090c;--nav-2:#10141b;--shadow:0 18px 44px -28px rgba(0,0,0,.75);color-scheme:dark}
+html[data-atheme="midnight"]{--bg:#08080b;--surface:#121216;--surface-2:#18181d;--surface-3:#22222a;--line:#27272f;--line-2:#3a3a45;--text:#f4efe3;--text-2:#b9b2a3;--text-3:#8c8577;--accent:#d4af37;--accent-2:#e8c85a;--accent-soft:rgba(212,175,55,.16);--nav:#050505;--nav-2:#1a1508;--shadow:0 18px 44px -28px rgba(0,0,0,.8);color-scheme:dark}
+html[data-atheme="ocean"]{--bg:#04121d;--surface:#0a2233;--surface-2:#0d2a3e;--surface-3:#12384f;--line:#14384c;--line-2:#1f4d66;--text:#e9f7ff;--text-2:#9dc2d6;--text-3:#6f97ab;--accent:#38d6c4;--accent-2:#6ee9da;--accent-soft:rgba(56,214,196,.16);--nav:#021019;--nav-2:#073042;--shadow:0 18px 44px -28px rgba(0,0,0,.75);color-scheme:dark}
+html[data-atheme="sakura"]{--bg:#fff7fa;--surface:#ffffff;--surface-2:#fdf1f5;--surface-3:#fbe4ec;--line:#f5d9e3;--line-2:#eec2d2;--text:#3a2230;--text-2:#8a5c70;--text-3:#b08a9c;--accent:#e05a86;--accent-2:#f07ea3;--accent-soft:rgba(224,90,134,.12);--nav:#3a1226;--nav-2:#5a1d3a;--shadow:0 18px 44px -28px rgba(120,40,70,.25)}
+html[data-atheme="mint"]{--bg:#f2fbf7;--surface:#ffffff;--surface-2:#eefaf4;--surface-3:#dff4ea;--line:#d4eee2;--line-2:#b9e2d0;--text:#0c2b20;--text-2:#4a7563;--text-3:#7da393;--accent:#1f9d6b;--accent-2:#3cc48d;--accent-soft:rgba(31,157,107,.12);--nav:#062017;--nav-2:#0d3a2a;--shadow:0 18px 44px -28px rgba(20,80,60,.25)}
+html[data-atheme="sunset"]{--bg:#160912;--surface:#22101c;--surface-2:#2a1422;--surface-3:#3a1c2f;--line:#3a1c2e;--line-2:#512a40;--text:#fff1ea;--text-2:#d9b8c4;--text-3:#a98594;--accent:#ff6b9d;--accent-2:#ff92b7;--accent-soft:rgba(255,107,157,.16);--nav:#12060e;--nav-2:#2c1020;--shadow:0 18px 44px -28px rgba(0,0,0,.7);color-scheme:dark}
+.theme-select{width:100%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dfe7ff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;outline:none}
+.theme-select option{color:#111}
 </style>
 </head>
 <body>
@@ -338,6 +363,7 @@ textarea.input{min-height:80px;resize:vertical}
     </nav>
     <div class="nav-foot">
       <div class="sync" id="sync"><i></i><span>Supabase</span></div>
+      <select class="theme-select" id="adminTheme" title="Тема админ-панели"></select>
       <button class="back-shop" id="backToShop" type="button">← Вернуться в магазин</button>
       <a class="side-link" href="index.html" target="_blank">↗ Открыть магазин</a>
       <button class="logout" id="logout">Выйти</button>
@@ -377,6 +403,7 @@ const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function bindContentClick(handler) { const el = $('#content'); if (el) el.onclick = handler; }
 
 let session = null;
 let data = {};
@@ -776,6 +803,33 @@ function maskEmail(email) {
   const name = value.slice(0, at);
   return name.slice(0, Math.min(2, name.length)) + '•••' + value.slice(at);
 }
+const ADMIN_THEMES = [
+  ['default', 'Светлая · классика'],
+  ['graphite', 'Графит'],
+  ['midnight', 'Midnight · золото'],
+  ['ocean', 'Ocean · бирюза'],
+  ['sunset', 'Sunset · слива'],
+  ['sakura', 'Sakura · роза'],
+  ['mint', 'Mint · мята']
+];
+(function initAdminTheme() {
+  const sel = $('#adminTheme');
+  if (!sel) return;
+  sel.innerHTML = ADMIN_THEMES.map(([id, name]) => '<option value="' + id + '">' + name + '</option>').join('');
+  let saved = 'default';
+  try { saved = localStorage.getItem('cl_admin_theme') || 'default'; } catch (e) {}
+  const apply = (id) => {
+    if (id === 'default') document.documentElement.removeAttribute('data-atheme');
+    else document.documentElement.setAttribute('data-atheme', id);
+    sel.value = id;
+  };
+  apply(saved);
+  sel.addEventListener('change', () => {
+    apply(sel.value);
+    try { localStorage.setItem('cl_admin_theme', sel.value); } catch (e) {}
+  });
+})();
+
 const savedAdminEmail = (() => { try { return localStorage.getItem('cl_admin_email') || ''; } catch (e) { return ''; } })();
 if (savedAdminEmail) {
   $('#loginEmail').value = savedAdminEmail;
@@ -1346,7 +1400,7 @@ function renderOrders() {
     $$('#orderChips .chip').forEach(c => c.classList.toggle('active', c === chip));
     renderOrdersList();
   });
-  $('#content').addEventListener('click', onOrderAction);
+  bindContentClick(onOrderAction);
   renderOrdersList();
 }
 
@@ -1494,7 +1548,7 @@ function renderMessages() {
     renderMessages();
     updateBadge();
   });
-  $('#content').addEventListener('click', async (e) => {
+  bindContentClick(async (e) => {
     const btn = e.target.closest('[data-read]');
     if (!btn) return;
     const n = notifications.find(x => String(x.id) === String(btn.dataset.read));
@@ -1560,7 +1614,10 @@ function productCard(p) {
     + '<small>Вкусов/вариантов: ' + variants + ' · остаток: ' + productStock(p)
       + (() => { const sv = productStockValue(p); return sv ? ' · на ' + money(sv.value) : ''; })()
       + '</small></div>'
-    + '<div class="prod-actions"><button class="btn ghost sm" data-edit="' + esc(p.id) + '">Изменить</button>'
+    + '<div class="prod-actions"><div style="display:flex;gap:4px">'
+    + '<button class="btn ghost sm" data-pup="' + esc(p.id) + '" title="Выше">↑</button>'
+    + '<button class="btn ghost sm" data-pdown="' + esc(p.id) + '" title="Ниже">↓</button></div>'
+    + '<button class="btn ghost sm" data-edit="' + esc(p.id) + '">Изменить</button>'
     + '<button class="btn danger sm" data-del="' + esc(p.id) + '">Удалить</button></div>'
     + '</article>';
 }
@@ -1583,9 +1640,27 @@ function renderProducts() {
   };
   $('#prodSearch').addEventListener('input', paint);
   $('#prodAdd').addEventListener('click', () => openProduct(null));
-  $('#content').addEventListener('click', (e) => {
+  bindContentClick(async (e) => {
     const edit = e.target.closest('[data-edit]');
     if (edit) { openProduct(edit.dataset.edit); return; }
+    const pup = e.target.closest('[data-pup]');
+    if (pup) {
+      const i = data.products.findIndex(x => String(x.id) === String(pup.dataset.pup));
+      if (i > 0) {
+        [data.products[i - 1], data.products[i]] = [data.products[i], data.products[i - 1]];
+        try { await saveData(); renderProducts(); } catch (err) { toast('Не сохранилось', 'err'); }
+      }
+      return;
+    }
+    const pdown = e.target.closest('[data-pdown]');
+    if (pdown) {
+      const i = data.products.findIndex(x => String(x.id) === String(pdown.dataset.pdown));
+      if (i >= 0 && i < data.products.length - 1) {
+        [data.products[i + 1], data.products[i]] = [data.products[i], data.products[i + 1]];
+        try { await saveData(); renderProducts(); } catch (err) { toast('Не сохранилось', 'err'); }
+      }
+      return;
+    }
     const del = e.target.closest('[data-del]');
     if (del) {
       const p = data.products.find(x => String(x.id) === String(del.dataset.del));
@@ -1607,6 +1682,7 @@ function openProduct(id) {
     : JSON.parse(JSON.stringify(data.products.find(p => String(p.id) === String(id)) || {}));
   if (!source) return;
   let groups = source.groups || [];
+  let rot = Number(source.rot) || 0;
   const modal = $('#modal'), card = $('#modalCard');
   modal.classList.add('show');
   card.innerHTML = '<div class="modal-head"><h2>' + (isNew ? 'Новый товар' : 'Редактирование') + '</h2><button class="modal-x" data-close>×</button></div>'
@@ -1615,8 +1691,11 @@ function openProduct(id) {
     + '<div class="field"><label>Цена, ₽</label><input class="input" id="pPrice" type="number" inputmode="numeric" value="' + (Number(source.price) || 0) + '"></div>'
     + '<div class="field"><label>Категория</label><select class="input" id="pCat">' + data.categories.map(c => '<option value="' + esc(c.key) + '"' + (c.key === source.cat ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('') + '</select></div>'
     + '<div class="field full"><label>Описание</label><textarea class="input" id="pDesc">' + esc(source.desc || '') + '</textarea></div>'
-    + '<div class="field full"><label>Фото: ссылка или файл</label><div class="img-row"><input class="input" id="pImg" value="' + esc(source.img || '') + '" placeholder="https://…"><label class="btn ghost sm" style="flex:none">Файл<input id="pImgFile" type="file" accept="image/*" hidden></label></div>'
-    + '<img class="img-prev" id="pImgPrev" src="' + esc(source.img || '') + '" alt="" style="' + (source.img ? '' : 'display:none') + '"></div>'
+    + '<div class="field full"><label>Фото: ссылка или файл</label><div class="img-row"><input class="input" id="pImg" value="' + esc(source.img || '') + '" placeholder="https://…"><label class="btn ghost sm" style="flex:none">Файл<input id="pImgFile" type="file" accept="image/*" hidden></label>'
+    + '<button class="btn ghost sm" id="pRotate" type="button" style="flex:none" title="Повернуть на 90°">↻ 90°</button></div>'
+    + '<img class="img-prev" id="pImgPrev" src="' + esc(source.img || '') + '" alt="" style="' + (source.img ? '' : 'display:none') + ';transform:rotate(' + rot + 'deg)"></div>'
+    + '<div class="field"><label>Тег на карточке</label><input class="input" id="pBadge" value="' + esc(source.tag || '') + '" placeholder="например: 50 мг"></div>'
+    + '<div class="field"><label>Показ тега</label><label class="check" style="padding:11px 0"><input type="checkbox" id="pBadgeOn"' + (source.tagOn !== false ? ' checked' : '') + '><span>Показывать тег</span></label></div>'
     + '<div class="field full"><label>Теги (через запятую)</label><input class="input" id="pTags" value="' + esc((source.tags || []).join(', ')) + '"></div>'
     + '<div class="field full"><div class="check"><input type="checkbox" id="pHidden"' + (source.hidden ? ' checked' : '') + '><span>Скрыть из каталога</span></div>'
     + '<div class="check"><input type="checkbox" id="pPopular"' + (source.popular ? ' checked' : '') + '><span>Показать в популярных</span></div></div>'
@@ -1630,18 +1709,50 @@ function openProduct(id) {
   function paintVariants() {
     const box = $('#variantEditor');
     if (!groups.length) { box.innerHTML = '<p class="note">Вариантов нет — товар продаётся без выбора.</p>'; return; }
-    box.innerHTML = groups.map((g, gi) => '<div class="vgroup" data-gi="' + gi + '">'
-      + '<div class="vgroup-head"><input class="input vg-label" data-gi="' + gi + '" value="' + esc(g.label || '') + '" placeholder="Группа: Вкус, Цвет…">'
-      + '<select class="input vg-type" data-gi="' + gi + '" style="max-width:130px"><option value="chip"' + (g.type === 'chip' ? ' selected' : '') + '>Чипы</option><option value="swatch"' + (g.type !== 'chip' ? ' selected' : '') + '>Цвета</option></select>'
-      + '<button class="btn danger sm" data-delgroup="' + gi + '" type="button">×</button></div>'
-      + (g.options || []).map((o, oi) => '<div class="vopt" data-gi="' + gi + '" data-oi="' + oi + '">'
-        + '<input type="color" class="vg-color" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.color || '#8e8e93') + '" title="Цвет">'
-        + '<input class="input vg-name" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.name || '') + '" placeholder="Название варианта">'
-        + '<button class="rm" data-delopt="' + gi + ':' + oi + '" type="button" title="Удалить вариант">×</button>'
-        + '<label class="vnum stock"><span>Остаток <button type="button" class="inf" data-inf="' + gi + ':' + oi + '" title="Сделать бесконечным">∞</button></span><input class="input vg-stock" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (typeof o.stock === 'number' ? o.stock : '') + '" placeholder="∞"></label>'
-        + '<label class="vnum extra"><span>Наценка, ₽</span><input class="input vg-extra" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (Number(o.extraPrice) || 0) + '"></label>'
-        + '</div>').join('')
-      + '<button class="add-line" data-addopt="' + gi + '" type="button">+ вариант</button></div>').join('');
+    const moveBtns = (gi, oi) => '<div class="vmove">'
+      + '<button type="button" data-mv="' + gi + ':' + oi + ':-1" title="Выше">↑</button>'
+      + '<button type="button" data-mv="' + gi + ':' + oi + ':1" title="Ниже">↓</button>'
+      + '<button type="button" class="rm" data-delopt="' + gi + ':' + oi + '" title="Удалить">×</button></div>';
+    const numFields = (gi, oi, o) => '<div class="vopt-nums">'
+      + '<label class="vnum stock"><span>Остаток <button type="button" class="inf" data-inf="' + gi + ':' + oi + '" title="Бесконечно">∞</button></span>'
+      + '<input class="input vg-stock" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (typeof o.stock === 'number' ? o.stock : '') + '" placeholder="∞"></label>'
+      + '<label class="vnum extra"><span>Наценка, ₽</span>'
+      + '<input class="input vg-extra" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (Number(o.extraPrice) || 0) + '"></label>'
+      + '</div>';
+    box.innerHTML = groups.map((g, gi) => {
+      const options = g.options || [];
+      const swatch = g.type === 'swatch';
+      const head = '<div class="vgroup-head">'
+        + '<input class="input vg-label" data-gi="' + gi + '" value="' + esc(g.label || '') + '" placeholder="Название группы: Крепость, Цвет…">'
+        + '<select class="input vg-type" data-gi="' + gi + '">'
+        + '<option value="chip"' + (!swatch ? ' selected' : '') + '>Чипы</option>'
+        + '<option value="swatch"' + (swatch ? ' selected' : '') + '>Цвета</option></select>'
+        + '<button class="btn danger sm" data-delgroup="' + gi + '" type="button" title="Удалить группу">×</button></div>';
+      const body = swatch
+        ? '<div class="vswatches">'
+          + options.map((o, oi) => '<div class="vsw" data-gi="' + gi + '" data-oi="' + oi + '">'
+            + '<label class="vsw-circle"><input type="color" class="vg-color" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.color || '#8e8e93') + '"></label>'
+            + '<input class="input vg-name" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.name || '') + '" placeholder="Название">'
+            + '<div class="vsw-nums">'
+            + '<input class="input vg-stock" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (typeof o.stock === 'number' ? o.stock : '') + '" placeholder="∞" title="Остаток, пусто = ∞">'
+            + '<input class="input vg-extra" data-gi="' + gi + '" data-oi="' + oi + '" type="number" min="0" value="' + (Number(o.extraPrice) || 0) + '" placeholder="+₽" title="Наценка, ₽">'
+            + '</div>'
+            + '<div class="vsw-tools">'
+            + '<button type="button" data-mv="' + gi + ':' + oi + ':-1" title="Выше">↑</button>'
+            + '<button type="button" data-mv="' + gi + ':' + oi + ':1" title="Ниже">↓</button>'
+            + '<button type="button" class="rm" data-delopt="' + gi + ':' + oi + '" title="Удалить">×</button>'
+            + '</div></div>').join('')
+          + '<button class="vsw-add" data-addopt="' + gi + '" type="button" title="Добавить вариант">＋</button>'
+          + '</div>'
+        : options.map((o, oi) => '<div class="vopt" data-gi="' + gi + '" data-oi="' + oi + '">'
+          + '<div class="vopt-top">'
+          + '<label class="vdot"><input type="color" class="vg-color" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.color || '#8e8e93') + '"></label>'
+          + '<input class="input vg-name" data-gi="' + gi + '" data-oi="' + oi + '" value="' + esc(o.name || '') + '" placeholder="Название варианта">'
+          + moveBtns(gi, oi) + '</div>'
+          + numFields(gi, oi, o) + '</div>').join('')
+          + '<button class="add-line" data-addopt="' + gi + '" type="button">+ вариант</button>';
+      return '<div class="vgroup" data-gi="' + gi + '">' + head + body + '</div>';
+    }).join('');
   }
   paintVariants();
 
@@ -1666,6 +1777,17 @@ function openProduct(id) {
     }
   });
   card.addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-mv]');
+    if (mv) {
+      const [gi, oi, dir] = mv.dataset.mv.split(':').map(Number);
+      const arr = groups[gi].options;
+      const j = oi + dir;
+      if (j >= 0 && j < arr.length) {
+        [arr[oi], arr[j]] = [arr[j], arr[oi]];
+        paintVariants();
+      }
+      return;
+    }
     const inf = e.target.closest('[data-inf]');
     if (inf) {
       const [gi, oi] = inf.dataset.inf.split(':').map(Number);
@@ -1705,6 +1827,11 @@ function openProduct(id) {
       prev.style.display = '';
     });
   });
+  $('#pRotate').addEventListener('click', () => {
+    rot = (rot + 90) % 360;
+    const prev = $('#pImgPrev');
+    prev.style.transform = 'rotate(' + rot + 'deg)';
+  });
   $('#pImg').addEventListener('input', () => {
     const prev = $('#pImgPrev');
     prev.src = $('#pImg').value;
@@ -1721,6 +1848,9 @@ function openProduct(id) {
       desc: $('#pDesc').value.trim(),
       img: $('#pImg').value.trim(),
       tags: $('#pTags').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3),
+      tag: ($('#pBadge') ? $('#pBadge').value.trim() : ''),
+      tagOn: $('#pBadgeOn') ? $('#pBadgeOn').checked : true,
+      rot: rot,
       hidden: $('#pHidden').checked,
       popular: $('#pPopular').checked,
       groups: groups.map(g => ({
@@ -1754,10 +1884,6 @@ function openProduct(id) {
 function pickImageFile(file, cb) {
   if (!file) return;
   if (!/^image\//.test(file.type || '')) { toast('Это не изображение', 'err'); return; }
-  if (file.size > MAX_UPLOAD_BYTES) {
-    toast('Файл ' + (file.size / 1048576).toFixed(1) + ' МБ — максимум 4 МБ', 'err');
-    return;
-  }
   const fallback = () => {
     const reader = new FileReader();
     reader.onload = () => cb(reader.result);
@@ -1807,7 +1933,7 @@ function renderCategories() {
     + '<span class="note">Иконка и цвет применяются в каталоге и на главной</span></div>'
     + '<div class="grid">' + (cards || '<div class="card pad">Категорий нет</div>') + '</div>';
   $('#catAdd').addEventListener('click', () => openCategory(null));
-  $('#content').addEventListener('click', async (e) => {
+  bindContentClick(async (e) => {
     const edit = e.target.closest('[data-catedit]');
     if (edit) { openCategory(edit.dataset.catedit); return; }
     const up = e.target.closest('[data-cup]');
@@ -1926,7 +2052,7 @@ function renderBanners() {
   $('#content').innerHTML = '<div class="toolbar"><button class="btn" id="bannerAdd">+ Добавить баннер</button></div>'
     + '<div class="grid">' + (cards || '<div class="card pad">Баннеров нет</div>') + '</div>';
   $('#bannerAdd').addEventListener('click', () => openBanner(-1));
-  $('#content').addEventListener('click', async (e) => {
+  bindContentClick(async (e) => {
     const edit = e.target.closest('[data-bedit]');
     if (edit) { openBanner(+edit.dataset.bedit); return; }
     const tog = e.target.closest('[data-btog]');

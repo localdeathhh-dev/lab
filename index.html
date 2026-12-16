@@ -6036,14 +6036,18 @@ function productCard(p, delay, noPop) {
   const inCart = cartQtyForProduct(p.id) > 0;
   const r = ratingOf(p);
   const out = !productInStock(p);
-  const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean).slice(0, 3) : [];
+  const tags = (Array.isArray(p.tags) ? p.tags.filter(Boolean) : []).slice();
+  if (p.tag && p.tagOn !== false) tags.unshift(p.tag);
+  tags.splice(3);
   /* верхняя колонка: категория → отзывы → свои теги */
   const topLeft =
     '<span class="pcard-cat">' + esc(labelFor(p.cat)) + '</span>'
     + (r.n ? '<span class="pcard-rate">' + starsHTML(r.avg) + '</span>' : '')
     + (tags.length ? '<span class="pcard-tags">' + tags.map(t => '<b>' + esc(t) + '</b>').join('') + '</span>' : '');
+  const rot = Number(p.rot) || 0;
+  const rotCss = rot ? ('transform:rotate(' + rot + 'deg)' + (rot % 180 ? ';scale:1.35' : '')) : '';
   const photoHTML = hasImg
-    ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+    ? '<img class="pcard-photo" src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"' + (rotCss ? ' style="' + rotCss + '"' : '') + ' onerror="this.style.display=\'none\'">'
     : (/CHEWE/i.test(p.title) ? '<div class="pcard-fallback photo-placeholder">' + ic('box') + '<small>Фото пока нет</small></div>' : '<div class="pcard-fallback">cloud.lab</div>');
   const addHTML = '<div class="pcard-add' + (inCart ? ' in-cart' : '') + '" data-add="' + esc(String(p.id)) + '">'
     + '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
@@ -6493,7 +6497,9 @@ function openSheet(p) {
   sheetQty = 1;
 
   const media = document.getElementById('sheetMedia');
-  media.innerHTML = (p.img ? '<img src="' + esc(p.img) + '" alt="" decoding="async" onerror="this.style.display=\'none\'">' : '')
+  const srot = Number(p.rot) || 0;
+  const srotCss = srot ? ('transform:rotate(' + srot + 'deg)' + (srot % 180 ? ';scale:1.35' : '')) : '';
+  media.innerHTML = (p.img ? '<img src="' + esc(p.img) + '" alt="" decoding="async"' + (srotCss ? ' style="' + srotCss + '"' : '') + ' onerror="this.style.display=\'none\'">' : '')
     + '<div class="sheet-close" id="sheetCloseBtn2"><svg viewBox="0 0 24 24" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></div>';
   document.getElementById('sheetTitle').textContent = p.title;
   document.getElementById('sheetDesc').textContent = p.desc || '';
