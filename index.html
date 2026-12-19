@@ -4500,13 +4500,7 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
         </div>
       </div>
 
-      <div class="menu-list">
-        <div class="menu-item glass" id="reviewsOpenBtn">
-          <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></div>
-          <p>Отзывы о товарах</p>
-          <svg class="chev" viewBox="0 0 24 24" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
-        </div>
-      </div>
+      
     </section>
 
     <!-- Админ-панель вынесена в отдельный файл admin.html -->
@@ -4519,16 +4513,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
         <div style="width:38px;"></div>
       </div>
       <div class="section" style="padding-top:8px;" id="myOrdersList"></div>
-    </section>
-
-    <!-- ============ REVIEWS ============ -->
-    <section class="screen" id="screen-reviews">
-      <div class="topbar">
-        <div class="gbtn glass" id="reviewsBack"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
-        <div class="topbar-title" style="font-size:21px;">Отзывы о товарах</div>
-        <div style="width:38px;"></div>
-      </div>
-      <div class="section" style="padding-top:8px;" id="reviewsBody"></div>
     </section>
 
     <!-- ============ GIVEAWAY ============ -->
@@ -8059,84 +8043,6 @@ function openReferral() {
   goto('referral'); renderReferral();
   pushLayer('referral', () => goto('profile'));
 }
-
-/* ─────────────────────────── REVIEWS SCREEN (профиль) ─────────────────── */
-function openReviews() {
-  haptic('light');
-  renderReviewsScreen();
-  goto('reviews');
-  pushLayer('reviews', () => goto('profile'));
-}
-function renderReviewsScreen() {
-  const wrap = document.getElementById('reviewsBody');
-  if (!wrap) return;
-  const list = reviews.slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
-  const isAdmin = (function () { try { return isMeAdmin(); } catch (e) { return false; } })();
-  const items = list.map(r => {
-    const p = products.find(x => String(x.id) === String(r.pid));
-    const title = p ? (p.title || 'Товар') : 'Товар удалён';
-    return '<div class="rev-item glass" style="padding:12px 14px;border-radius:14px;margin-bottom:10px;">'
-      + '<div class="rev-head">' + (typeof starsHTML === 'function' ? starsHTML(r.stars, true) : '')
-      + '<b>' + esc(r.author || 'Аноним') + '</b>'
-      + '<span class="rev-date">' + new Date(r.at || Date.now()).toLocaleDateString('ru-RU') + '</span></div>'
-      + '<div class="note" style="margin:4px 0 8px;">Товар: ' + esc(title) + '</div>'
-      + (r.img ? '<div class="rev-photo" style="margin:8px 0;"><img src="' + esc(r.img) + '" alt="Фото отзыва" loading="lazy" decoding="async"></div>' : '')
-      + (r.text ? '<p style="font-size:13px;color:var(--text-2);line-height:1.45;">' + esc(r.text) + '</p>' : '')
-      + (isAdmin ? '<div class="toolbar" style="margin:10px 0 0;"><button class="btn danger sm" data-revdel="' + esc(r.id) + '">Удалить</button></div>' : '')
-      + '</div>';
-  }).join('');
-  const pickers = products.filter(p => !p.hidden).map(p => '<option value="' + esc(String(p.id)) + '">' + esc(p.title || 'Товар') + '</option>').join('');
-  wrap.innerHTML = '<div class="glass" style="padding:14px;border-radius:16px;margin-bottom:14px;">'
-    + '<div class="variant-label" style="margin-bottom:8px;">Оставить отзыв</div>'
-    + '<select class="chk-input" id="rvProduct" style="margin-bottom:8px;">' + pickers + '</select>'
-    + '<textarea class="chk-input" id="rvText" rows="3" placeholder="Текст отзыва (необязательно)"></textarea>'
-    + '<div class="rev-stars-pick" id="rvStars" style="margin-top:10px;">' + [1,2,3,4,5].map(i => '<span class="star ' + (i<=5?'on':'') + '" data-s="' + i + '">★</span>').join('') + '</div>'
-    + '<input type="hidden" id="rvImg" value="">'
-    + '<div style="display:flex;gap:8px;align-items:center;margin:6px 0 10px;">'
-    + '<div class="mini-btn img-pick" data-for="rvImg" style="flex:none;padding:9px 12px;font-size:11px;">📷 Фото</div>'
-    + '<div id="rvImgPrev" style="display:none;position:relative;width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;"><img id="rvImgPrevImg" style="width:100%;height:100%;object-fit:cover;"><div id="rvImgDel" style="position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">✕</div></div>'
-    + '</div>'
-    + '<div class="chk-submit" id="rvSend" style="padding:12px;font-size:12px;">Опубликовать отзыв</div></div>'
-    + '<div class="variant-label" style="margin:4px 0 10px;">Отзывы (' + list.length + ')</div>'
-    + (items || '<p class="note">Отзывов пока нет — оставьте первый.</p>');
-
-  let pick = 5;
-  const stars = document.getElementById('rvStars');
-  if (stars) {
-    const paint = () => [...stars.querySelectorAll('.star')].forEach((st, i) => st.classList.toggle('on', (i + 1) <= pick));
-    [...stars.children].forEach(st => st.addEventListener('click', () => { haptic('light'); pick = +st.dataset.s; paint(); }));
-    paint();
-  }
-  const rImg = document.getElementById('rvImg');
-  const rPrev = document.getElementById('rvImgPrev');
-  const rPrevImg = document.getElementById('rvImgPrevImg');
-  const syncPrev = () => { const v = rImg.value; rPrev.style.display = v ? 'block' : 'none'; if (v) rPrevImg.src = v; };
-  if (rImg) rImg.addEventListener('input', syncPrev);
-  const delImg = document.getElementById('rvImgDel');
-  if (delImg) delImg.addEventListener('click', () => { rImg.value = ''; syncPrev(); });
-  const send = document.getElementById('rvSend');
-  if (send) send.addEventListener('click', () => {
-    const pid = document.getElementById('rvProduct').value;
-    const text = document.getElementById('rvText').value.trim().slice(0, 500);
-    const img = (rImg.value || '').slice(0, 400000);
-    if (!text && !img) { toast('Напишите отзыв или добавьте фото', 'warn'); return; }
-    const u = getTgUser();
-    const author = (u && (u.name || u.username)) ? (u.name || u.username) : '';
-    reviews.push({ id: 'rv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), pid, stars: pick, text, img, author, by: myReviewKey(), at: new Date().toISOString() });
-    LS.set('cl_reviews', reviews); syncCloud(true);
-    hapticNotif('success');
-    toast('Отзыв опубликован', 'star');
-    renderReviewsScreen();
-  });
-  wrap.querySelectorAll('[data-revdel]').forEach(b => b.addEventListener('click', () => {
-    if (!confirm('Удалить отзыв?')) return;
-    reviews = reviews.filter(r => r.id !== b.dataset.revdel);
-    LS.set('cl_reviews', reviews); syncCloud(true);
-    renderReviewsScreen();
-  }));
-}
-document.getElementById('reviewsOpenBtn').addEventListener('click', openReviews);
-document.getElementById('reviewsBack').addEventListener('click', () => popLayerUI());
 
 /* ───────────────────────────── MY ORDERS ────────────────────────────── */
 function statusChip(st) {

@@ -291,6 +291,37 @@ html[data-atheme="mint"]{--bg:#f2fbf7;--surface:#ffffff;--surface-2:#eefaf4;--su
 html[data-atheme="sunset"]{--bg:#160912;--surface:#22101c;--surface-2:#2a1422;--surface-3:#3a1c2f;--line:#3a1c2e;--line-2:#512a40;--text:#fff1ea;--text-2:#d9b8c4;--text-3:#a98594;--accent:#ff6b9d;--accent-2:#ff92b7;--accent-soft:rgba(255,107,157,.16);--nav:#12060e;--nav-2:#2c1020;--shadow:0 18px 44px -28px rgba(0,0,0,.7);color-scheme:dark}
 .theme-select{width:100%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dfe7ff;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;outline:none}
 .theme-select option{color:#111}
+
+/* ── визуальная полировка ── */
+.theme-select-top{display:none;width:auto;padding:8px 10px;font-size:12px;border-radius:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);font-weight:700}
+@media(max-width:900px){.theme-select-top{display:block}}
+.stat-row{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{padding:14px}
+.stat b{font-size:22px}
+@media(max-width:520px){
+  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{padding:11px 12px}
+  .stat b{font-size:19px}
+  .stat span{font-size:9.5px;letter-spacing:.05em}
+  .toolbar .input{max-width:none;flex:1 1 100%}
+  .toolbar .btn{flex:1}
+  .top h1{font-size:21px}
+  .top small{font-size:11px}
+  .top-actions{gap:6px}
+}
+.prod{position:relative}
+@media(max-width:640px){
+  .prod{flex-wrap:wrap;padding:12px}
+  .prod-img{width:64px;height:78px}
+  .prod-actions{flex-direction:row !important;width:100%;margin-top:2px}
+  .prod-actions .btn{flex:1}
+  .prod-actions > div{display:flex;gap:6px}
+  .cat-card{flex-wrap:wrap}
+  .cat-actions{width:100%;justify-content:flex-end}
+}
+.card{padding:0}
+.order{padding:14px}
+.prod-main small{line-height:1.45}
 </style>
 </head>
 <body>
@@ -379,6 +410,7 @@ html[data-atheme="sunset"]{--bg:#160912;--surface:#22101c;--surface-2:#2a1422;--
         <small id="pageSub">Все заказы магазина</small>
       </div>
       <div class="top-actions">
+        <select class="input sm theme-select-top" id="adminThemeM" title="Тема админки"></select>
         <button class="btn ghost sm top-back" id="backToShopTop" type="button">← В магазин</button>
         <button class="btn ghost sm" id="refreshBtn">Обновить</button>
         <span class="note" id="lastSync"></span>
@@ -825,11 +857,16 @@ const ADMIN_THEMES = [
     else document.documentElement.setAttribute('data-atheme', id);
     sel.value = id;
   };
-  apply(saved);
-  sel.addEventListener('change', () => {
-    apply(sel.value);
-    try { localStorage.setItem('cl_admin_theme', sel.value); } catch (e) {}
-  });
+  const selM = $('#adminThemeM');
+  if (selM) selM.innerHTML = ADMIN_THEMES.map(([id, name]) => '<option value="' + id + '">' + name + '</option>').join('');
+  const applyAll = (id) => { apply(id); if (selM) selM.value = id; };
+  applyAll(saved);
+  const onChange = (val) => {
+    applyAll(val);
+    try { localStorage.setItem('cl_admin_theme', val); } catch (e) {}
+  };
+  sel.addEventListener('change', () => onChange(sel.value));
+  if (selM) selM.addEventListener('change', () => onChange(selM.value));
 })();
 
 const savedAdminEmail = (() => { try { return localStorage.getItem('cl_admin_email') || ''; } catch (e) { return ''; } })();
