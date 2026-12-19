@@ -3598,8 +3598,8 @@ html[data-skin]:not([data-skin="classic"]) body { background: var(--bg); }
 html[data-skin]:not([data-skin="classic"]) .app { background: transparent; }
 html[data-skin]:not([data-skin="classic"]) .bg-glow {
   background:
-    radial-gradient(90% 45% at 85% -5%, rgba(126, 133, 254, 0.18) 0%, transparent 60%),
-    radial-gradient(70% 40% at 5% 2%, rgba(68, 138, 217, 0.16) 0%, transparent 60%);
+    radial-gradient(90% 45% at 85% -5%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 60%),
+    radial-gradient(70% 40% at 5% 2%, color-mix(in srgb, var(--accent-2) 18%, transparent) 0%, transparent 60%);
 }
 html[data-skin]:not([data-skin="classic"]) .home-header {
   position: relative;
@@ -3625,8 +3625,10 @@ html[data-skin]:not([data-skin="classic"]) .home-header::after {
 }
 html[data-skin]:not([data-skin="classic"]) .home-header > * { position: relative; z-index: 1; }
 html[data-skin]:not([data-skin="classic"]) .brand-logo { filter: brightness(0) invert(1); }
-html[data-skin]:not([data-skin="classic"]) .brand-wordmark b { color: #fff; }
-html[data-skin]:not([data-skin="classic"]) .brand-wordmark b i { color: #aab4ff; }
+html[data-skin]:not([data-skin="classic"]) .brand-wordmark b { color: var(--text); }
+html[data-skin]:not([data-skin="classic"]) .brand-wordmark b i { color: var(--accent); }
+html[data-skin]:not([data-skin="classic"]) .home-header .brand-wordmark b { color: #fff; }
+html[data-skin]:not([data-skin="classic"]) .home-header .brand-wordmark b i { color: var(--accent-2); }
 html[data-skin]:not([data-skin="classic"]) .shop-status {
   background: rgba(255, 255, 255, 0.10);
   border-color: rgba(255, 255, 255, 0.18);
@@ -4381,7 +4383,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
         <div class="hello-row">
           <div class="hello-txt">
             <h1 id="helloTitle">Добро пожаловать</h1>
-            <span>Избранная коллекция вкусов и устройств</span>
           </div>
         </div>
       </div>
@@ -4429,27 +4430,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
           <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           <input type="text" id="catSearch" placeholder="Поиск: устройство, вкус, линейка…">
           <span class="search-clear" id="catSearchClear">✕</span>
-        </div>
-        <div class="filter-toggle glass" id="filterToggle" title="Фильтры">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-        </div>
-      </div>
-
-      <div class="shop-filters" id="shopFilters">
-        <div class="fchip active" data-sf="stock">
-          <svg viewBox="0 0 24 24" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7"/></svg>В наличии
-        </div>
-        <div class="fchip" data-sf="rate">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7-5.1-2.8-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>4+ рейтинг
-        </div>
-        <div class="fchip" data-sf="pop">Популярное</div>
-        <div class="fchip" data-sf="cheap">Дешевле</div>
-        <div class="fchip" data-sf="exp">Дороже</div>
-        <div class="price-f">
-          <span>₽</span>
-          <input type="number" id="pfMin" inputmode="numeric" placeholder="от">
-          <i>—</i>
-          <input type="number" id="pfMax" inputmode="numeric" placeholder="до">
         </div>
       </div>
 
@@ -4584,7 +4564,7 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
     <div class="variant-label">Описание</div>
     <p class="desc" id="sheetDesc" style="margin:0;"></p>
   </div>
-  <div class="sheet-block glass" id="sheetVariantsBlock"><label class="variant-search-label" for="sheetVariantSearch">Поиск по вариантам</label><input class="chk-input variant-search" id="sheetVariantSearch" type="search" placeholder="Найти вкус или вариант" autocomplete="off"><div id="sheetVariants"></div><p class="variant-empty" id="variantEmpty" hidden>Подходящих вариантов нет. Попробуйте другой запрос.</p></div>
+  <div class="sheet-block glass" id="sheetVariantsBlock"><div id="sheetVariants"></div><p class="variant-empty" id="variantEmpty" hidden>Подходящих вариантов нет. Попробуйте другой запрос.</p></div>
   <div class="sheet-block glass" id="sheetReviews"></div>
   </div>
   <div class="sheet-bottom-row" id="sheetBottomRow">
@@ -4604,7 +4584,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
   <div class="sheet-handle"></div>
   <div class="sheet-body">
   <h3>Оформление заказа</h3>
-  <p class="desc" id="chkSummary" style="margin-bottom:16px;"></p>
 
   <div class="chk-field">
     <div class="chk-label">1 · Как к вам обращаться</div>
@@ -4654,7 +4633,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
       <div class="receipt-days"><button type="button" data-receipt-day="0" class="on">Сегодня</button><button type="button" data-receipt-day="1">Завтра</button></div>
       <div class="clock-wheels"><div class="clock-wheel" id="receiptHourWheel" role="listbox" tabindex="0" aria-label="Часы"></div><span class="clock-colon">:</span><div class="clock-wheel" id="receiptMinuteWheel" role="listbox" tabindex="0" aria-label="Минуты"></div></div>
       <p class="receipt-selected" id="receiptSelected" aria-live="polite"></p>
-      <small>Время Екатеринбурга. Это желаемое время — возможность получения подтвердим при обработке заказа.</small>
       <p class="mixed-status" id="receiptTimeError" role="alert"></p>
     </div>
   </div>
@@ -4672,16 +4650,8 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
   <div class="mixed-inputs"><label>Наличными, ₽<input class="chk-input" id="mixedCash" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label><label>Переводом, ₽<input class="chk-input" id="mixedTransfer" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label></div>
   <p class="mixed-status" id="mixedStatus" aria-live="polite"></p>
 </div>
-    <p class="note" id="payFeeNote" style="display:none;margin-top:8px;">Комиссия платёжного шлюза: 75 ₽ до 1 000 ₽, от 1 000 ₽ — 25% (макс. 2 500 ₽)</p>
+    <p class="note" id="payFeeNote" style="display:none;margin-top:8px;">Комиссия за перевод: 75 ₽</p>
     <p class="note" id="payStarsNote" style="display:none;margin-top:8px;">Курс: 2 Telegram Stars = 1 ₽ · пополнение через <b>Fragment</b></p>
-  </div>
-  <div class="chk-field">
-    <div class="chk-label"><i class="lic"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M4.5 6.5h15v4a2 2 0 0 0 0 4v3h-15v-3a2 2 0 0 0 0-4zM14.5 6.5v11"/></svg></i>Промокод</div>
-    <div style="display:flex;gap:8px;">
-      <input class="chk-input" id="chkPromo" placeholder="SALE10" maxlength="20" style="flex:1;text-transform:uppercase;">
-      <div class="mini-btn" id="promoApply" style="flex:none;padding:12px 18px;">Применить</div>
-    </div>
-    <p class="note" id="promoNote" style="display:none;margin-top:8px;"></p>
   </div>
   <div class="chk-field">
     <div class="chk-label">8 · Комментарий к заказу</div>
@@ -5315,11 +5285,9 @@ const ACCENT_PRESETS = [
 ];
 const PAY_LABELS = { crypto: 'Криптовалюта', transfer: 'Перевод', stars: 'Telegram Stars', cash: 'Наличные', mixed: 'Наличные + перевод' };
 const FEE_METHODS = ['transfer', 'crypto'];
-const TRANSFER_FEE_FLAT = 75, TRANSFER_FEE_PCT = 0.25, TRANSFER_FEE_MAX = 2500;
+const TRANSFER_FEE_FLAT = 75;
 function transferFeeFor(amount) {
-  if (amount <= 0) return 0;
-  if (amount < 1000) return TRANSFER_FEE_FLAT;
-  return Math.min(Math.round(amount * TRANSFER_FEE_PCT), TRANSFER_FEE_MAX);
+  return amount > 0 ? TRANSFER_FEE_FLAT : 0;
 }
 /* ═══════════════════════════════════════════════════════════════════════
    БАЗА ИКОНОК ДЛЯ КАТЕГОРИЙ
@@ -6801,7 +6769,6 @@ function openSheet(p) {
   pstats[sid] = { v: ((pstats[sid] || {}).v || 0) + 1 };
   LS.set('cl_pstats', pstats);
   activeProduct = p;
-  document.getElementById('sheetVariantSearch').value='';
   multiSelections = {};
   sheetQty = 1;
 
@@ -7022,15 +6989,8 @@ function renderVariantGroups() {
   }
 }
 
-function applyVariantSearch() {
-  const input=document.getElementById('sheetVariantSearch'),root=document.getElementById('sheetVariants');
-  if(!input||!root)return;
-  const q=input.value;let shown=0;
-  root.querySelectorAll('[data-search]').forEach(cell=>{cell.hidden=!searchWordsMatch(q,cell.dataset.search);if(!cell.hidden&&(cell.classList.contains('vopt')||cell.classList.contains('strength-chip')))shown++;});
-  root.querySelectorAll('.variant-block').forEach(block=>{block.hidden=!!q.trim()&&![...block.querySelectorAll('.vopt,.strength-chip')].some(el=>!el.hidden);});
-  document.getElementById('variantEmpty').hidden=shown>0||!q.trim();
-}
-document.getElementById('sheetVariantSearch').addEventListener('input',applyVariantSearch);
+function applyVariantSearch() {}
+
 
 function updateSheetPrice() {
   if (!activeProduct) return;
@@ -7294,6 +7254,7 @@ function promoEligibleSubtotal(p) {
   return sum;
 }
 function promoDiscountFor() {
+  return 0;
   if (!chkPromo) return 0;
   const eligible = promoEligibleSubtotal(chkPromo);
   if (chkPromo.type === 'pct') return Math.round(eligible * chkPromo.value / 100);
@@ -7310,52 +7271,18 @@ function findPromo(codeRaw) {
   if (LS.get('cl_promo_used', []).includes(p.id)) return { err: 'Вы уже использовали этот промокод' };
   return { promo: p };
 }
-function applyChkPromo() {
-  const inp = document.getElementById('chkPromo');
-  const note = document.getElementById('promoNote');
-  if (!chkPromo && inp && !inp.value.trim()) { note.style.display = 'none'; updateCheckoutTotals(); return; }
-  const r = findPromo(inp.value);
-  if (r.err) {
-    chkPromo = null;
-    if (note) { note.textContent = '⚠️ ' + r.err; note.style.color = '#e08fa0'; note.style.display = 'block'; }
-    toast(r.err, 'warn'); haptic('error');
-  } else {
-    const elig = promoEligibleSubtotal(r.promo);
-    if (elig <= 0) {
-      chkPromo = null;
-      if (note) {
-        note.textContent = 'Промокод ' + String(r.promo.code).toUpperCase() + ' не подходит к товарам в корзине' + promoScopeName(r.promo);
-        note.style.color = '#e08fa0'; note.style.display = 'block';
-      }
-      toast('Промокод не подходит к товарам в корзине', 'warn'); haptic('error');
-    } else {
-      chkPromo = { id: r.promo.id, code: String(r.promo.code).toUpperCase(), type: r.promo.type, value: +r.promo.value || 0, scope: r.promo.scope || 'all', cat: r.promo.cat || '', pid: r.promo.pid || '' };
-      if (note) {
-        note.textContent = chkPromo.code + ': −' + (chkPromo.type === 'pct' ? chkPromo.value + '%' : fmt(chkPromo.value)) + promoScopeName(chkPromo);
-        note.style.color = 'var(--green)'; note.style.display = 'block';
-      }
-      haptic('light');
-    }
-  }
-  updateCheckoutTotals();
-}
+function applyChkPromo() {}
 function updateCheckoutTotals() {
   const { subtotal, count } = cartTotals();
   const delivery = (chkMethod === 'delivery' && chkDistrict) ? districtPrice(chkDistrict) : 0;
-  const promoD = promoDiscountFor();
-  const base = subtotal - promoD;
+  const promoD = 0;
+  const base = subtotal;
   const discount = 0;
   const afterPoints = base + delivery - discount;
   const fee = checkoutFee(afterPoints);
   renderPaymentTotal(afterPoints + fee, fee);
-  let sum = count + ' шт · товары ' + fmt(subtotal);
-  if (chkMethod === 'pickup') sum += ' · самовывоз';
-  else if (chkDistrict) sum += ' · доставка (' + chkDistrict.name + ') ' + (delivery === 0 && chkDistrict.price > 0 ? 'бесплатно от ' + freeDeliveryFrom() + ' ₽' : fmt(delivery));
-  else sum += ' · доставка: выберите район';
-  if (promoD > 0) sum += ' · промокод ' + chkPromo.code + ' −' + fmt(promoD);
-  if (discount > 0) sum += (afterPoints <= 0 ? ' · полностью бонусами' : ' · бонусы −' + fmt(discount));
-  if (fee > 0) sum += ' · комиссия ' + fmt(fee);
-  document.getElementById('chkSummary').textContent = sum;
+  const sumEl = document.getElementById('chkSummary');
+  if (sumEl) sumEl.style.display = 'none';
   document.getElementById('payStarsNote').textContent = 'Курс: 2 ⭐ = 1 ₽ · к оплате ' + Math.ceil((afterPoints + fee) * 2) + ' ⭐';
 }
 function refreshPayChips() {
@@ -7380,8 +7307,6 @@ function openCheckout() {
   if (subtotal <= 0) return;
   haptic('medium');
   chkMethod = 'pickup'; chkDistrict = null; chkPay = null; chkPromo = null;
-  const pi = document.getElementById('chkPromo'); if (pi) pi.value = '';
-  const pn = document.getElementById('promoNote'); if (pn) pn.style.display = 'none';
   usePoints = false;
   mapPick = { lat: null, lon: null, addr: '' };
   chkSheet.querySelectorAll('.method-chip[data-m]').forEach(c => c.classList.toggle('active', c.dataset.m === 'pickup'));
@@ -7450,8 +7375,6 @@ chkSheet.querySelectorAll('.method-chip[data-pay]').forEach(chip => {
     }
   });
 });
-document.getElementById('promoApply').addEventListener('click', applyChkPromo);
-document.getElementById('chkPromo').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyChkPromo(); } });
 document.getElementById('submitOrderBtn').addEventListener('click', submitOrder);
 
 function rub(v) { return String(Math.round(Number(v) || 0)).replace(/\s|\u00a0/g, '') + '₽'; }
@@ -7522,6 +7445,14 @@ function submitOrder() {
   const comment = document.getElementById('chkComment').value.trim();
   if (name.length < 2) { toast('Укажите, как к вам обращаться', 'warn'); return; }
   if (phone.replace(/\D/g, '').length < 11) { toast('Введите номер полностью', 'warn'); return; }
+  if (!isMeAdmin()) {
+    let pd = phone.replace(/\D/g, '');
+    if (pd[0] === '8') pd = '7' + pd.slice(1);
+    if (pd.length === 11 && new Set(pd.split('')).size <= 2) {
+      toast('Укажите настоящий номер телефона', 'warn');
+      return;
+    }
+  }
   if (tg.length < 2) { toast('Укажите свой Telegram', 'warn'); return; }
   if (chkMethod === 'delivery' && !chkDistrict) { toast('Выберите район доставки', 'warn'); return; }
   if (!chkPay && !usePoints) { toast('Выберите способ оплаты', 'warn'); return; }
@@ -7546,7 +7477,6 @@ function submitOrder() {
   if (chkPay === 'mixed' && remainingAfter > 0) payLabel += ' · наличными ' + mixedMoney(split.cash) + ' · переводом ' + mixedMoney(split.transfer+split.fee) + ' (комиссия ' + fmt(split.fee) + ')';
   if (chkPay === 'crypto') payLabel += ' · ' + payQuote.text + ' (1 USDT = ' + usdtQuote.rub.toFixed(4) + ' ₽)';
   if (chkPay === 'stars' && remainingAfter > 0) payLabel += ' · ' + Math.ceil((remainingAfter + transferFee) * 2) + ' ⭐ (2 ⭐ = 1 ₽)';
-  if (promoD > 0 && chkPromo) payLabel += ' · промо ' + chkPromo.code;
 
   const order = {
     id: 'CL-' + Date.now().toString(36).toUpperCase(),
@@ -7581,14 +7511,8 @@ function submitOrder() {
   };
   localOrders.unshift(order); LS.set('cl_orders', localOrders);
 
-  if (chkPromo) {
-    const pp = promocodes.find(x => x.id === chkPromo.id);
-    if (pp) { pp.used = (+pp.used || 0) + 1; LS.set('cl_promos', promocodes); }
-    const pu = LS.get('cl_promo_used', []);
-    if (!pu.includes(chkPromo.id)) { pu.push(chkPromo.id); LS.set('cl_promo_used', pu); }
+  if (false) {
     chkPromo = null;
-    const pn2 = document.getElementById('promoNote'); if (pn2) pn2.style.display = 'none';
-    const pi2 = document.getElementById('chkPromo'); if (pi2) pi2.value = '';
   }
 
   /* остатки списывает админка при подтверждении заказа */
@@ -7737,7 +7661,7 @@ function renderPaymentTotal(totalRub,feeRub) {
   const splitValid=updateMixedPayment(totalRub-feeRub);
   if(chkPay==='mixed'&&splitValid&&totalRub>0){const s=mixedPaymentState(totalRub-feeRub);html+='<div class="pb-row"><span>Наличными</span><b>'+esc(mixedMoney(s.cash))+'</b></div><div class="pb-row"><span>Переводом с комиссией</span><b>'+esc(mixedMoney(s.transfer+s.fee))+'</b></div>';}
 
-  if(feeRub>0)html+='<div class="pb-row"><span>Комиссия включена</span><b>'+esc(fee?fee.text:fmt(feeRub))+'</b></div>';
+  if(feeRub>0)html+='<div class="pb-row"><span>Комиссия за перевод</span><b>'+esc(fee?fee.text:fmt(feeRub))+'</b></div>';
   if(chkPay==='stars')html+='<p class="pb-rate">2 ⭐ = 1 ₽ · эквивалент '+esc(fmt(totalRub))+'</p>';
   if(chkPay==='crypto') {
     if(q)html+='<p class="pb-rate">1 USDT = '+usdtQuote.rub.toLocaleString('ru-RU',{maximumFractionDigits:4})+' ₽ · '+esc(usdtQuote.source)+' · '+new Date(usdtQuote.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</p><p class="pb-rate">Эквивалент с комиссией: '+esc(fmt(totalRub))+'</p>';
@@ -7798,7 +7722,8 @@ function receiptSelection() {
   const now=receiptNow(),day=new Date(now);day.setUTCDate(day.getUTCDate()+receiptDay);day.setUTCHours(receiptHour,receiptMinute,0,0);
   const date=day.getUTCFullYear()+'-'+receiptPad(day.getUTCMonth()+1)+'-'+receiptPad(day.getUTCDate());
   const time=receiptPad(receiptHour)+':'+receiptPad(receiptMinute);
-  return {valid:day.getTime()>now.getTime(),mode:'scheduled',label:receiptPad(day.getUTCDate())+'.'+receiptPad(day.getUTCMonth()+1)+'.'+day.getUTCFullYear()+', '+time+' (Екатеринбург)',at:date+'T'+time+':00+05:00',timeZone:receiptZone};
+  const withinHours = receiptHour >= 10 && (receiptHour < 20 || (receiptHour === 20 && receiptMinute === 0));
+  return {valid:day.getTime()>now.getTime() && withinHours,mode:'scheduled',label:receiptPad(day.getUTCDate())+'.'+receiptPad(day.getUTCMonth()+1)+'.'+day.getUTCFullYear()+', '+time+' (Екатеринбург)',at:date+'T'+time+':00+05:00',timeZone:receiptZone};
 }
 function receiptTimeValid(){return receiptSelection().valid;}
 function paintReceiptClock() {
@@ -7809,24 +7734,35 @@ function paintReceiptClock() {
     const wheel=document.getElementById(id);wheel.querySelectorAll('[data-clock-value]').forEach(b=>{const on=+b.dataset.clockValue===value;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on));if(on)wheel.setAttribute('aria-activedescendant',b.id);});
   }
   const s=receiptSelection();document.getElementById('receiptSelected').textContent=s.label;
-  document.getElementById('receiptTimeError').textContent=s.valid?'':'Выберите будущее время получения.';
+  document.getElementById('receiptTimeError').textContent=s.valid?'':'Выберите время с 10:00 до 20:00 (и не раньше текущего).';
 }
 function buildReceiptWheels() {
   if(receiptWheelsReady)return;receiptWheelsReady=true;
-  [['receiptHourWheel',24,1],['receiptMinuteWheel',12,5]].forEach(([id,count,step])=>{
+  const specs=[['receiptHourWheel',Array.from({length:11},(_,i)=>10+i)],['receiptMinuteWheel',Array.from({length:12},(_,i)=>i*5)]];
+  specs.forEach(([id,values])=>{
     const wheel=document.getElementById(id);
-    wheel.innerHTML=Array.from({length:count},(_,i)=>'<button type="button" role="option" tabindex="-1" id="'+id+'-'+i+'" data-clock-value="'+i*step+'">'+receiptPad(i*step)+'</button>').join('');
-    const set=index=>{const value=Math.max(0,Math.min(count-1,index))*step;if(step===1)receiptHour=value;else receiptMinute=value;paintReceiptClock();updateCheckoutTotals();};
+    wheel.innerHTML=values.map((v,i)=>'<button type="button" role="option" tabindex="-1" id="'+id+'-'+i+'" data-clock-value="'+v+'">'+receiptPad(v)+'</button>').join('');
+    const set=index=>{
+      const i=Math.max(0,Math.min(values.length-1,index));const value=values[i];
+      if(id==='receiptHourWheel'){receiptHour=value;if(receiptHour===20)receiptMinute=0;}
+      else {receiptMinute=value;}
+      paintReceiptClock();updateCheckoutTotals();
+    };
     let timer;wheel.addEventListener('scroll',()=>{if(receiptWheelMute)return;clearTimeout(timer);const epoch=receiptEpoch;timer=setTimeout(()=>{if(epoch===receiptEpoch&&receiptMode==='scheduled')set(Math.round(wheel.scrollTop/44));},110);},{passive:true});
     wheel.querySelectorAll('[data-clock-value]').forEach((b,i)=>b.addEventListener('click',()=>{set(i);wheel.scrollTo({top:i*44,behavior:'smooth'});}));
-    wheel.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const i=Math.round(wheel.scrollTop/44)+(e.key==='ArrowDown'?1:-1);set(i);wheel.scrollTo({top:Math.max(0,Math.min(count-1,i))*44,behavior:'smooth'});});
+    wheel.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const i=Math.round(wheel.scrollTop/44)+(e.key==='ArrowDown'?1:-1);set(i);wheel.scrollTo({top:Math.max(0,Math.min(values.length-1,i))*44,behavior:'smooth'});});
+    wheel.scrollTop=0;
   });
 }
-function alignReceiptWheels(){clearTimeout(receiptAlignTimer);receiptWheelMute=true;document.getElementById('receiptHourWheel').scrollTop=receiptHour*44;document.getElementById('receiptMinuteWheel').scrollTop=receiptMinute/5*44;receiptAlignTimer=setTimeout(()=>{receiptWheelMute=false;},150);}
+function alignReceiptWheels(){clearTimeout(receiptAlignTimer);receiptWheelMute=true;document.getElementById('receiptHourWheel').scrollTop=(receiptHour-10)*44;document.getElementById('receiptMinuteWheel').scrollTop=receiptMinute/5*44;receiptAlignTimer=setTimeout(()=>{receiptWheelMute=false;},150);}
 function resetCheckoutExtras() {
   receiptEpoch++;clearTimeout(receiptAlignTimer);receiptWheelMute=false;
   document.getElementById('mixedCash').value='';document.getElementById('mixedTransfer').value='';document.getElementById('mixedPayment').hidden=true;
-  receiptMode='scheduled';const now=receiptNow(),target=new Date(now.getTime()+30*60000);target.setUTCMinutes(Math.ceil(target.getUTCMinutes()/5)*5);
+  receiptMode='scheduled';
+  const now=receiptNow(),target=new Date(now.getTime()+30*60000);target.setUTCMinutes(Math.ceil(target.getUTCMinutes()/5)*5);
+  const th=target.getUTCHours();
+  if(th<10 || (th===20 && target.getUTCMinutes()>0) || th>20){ if(th>=20){target.setUTCDate(target.getUTCDate()+1);} target.setUTCHours(10,0,0,0); }
+  if(target.getUTCHours()===20) target.setUTCMinutes(0);
   receiptDay=target.getUTCDate()===now.getUTCDate()?0:1;receiptHour=target.getUTCHours();receiptMinute=target.getUTCMinutes();
   buildReceiptWheels();paintReceiptClock();
 }
@@ -9965,44 +9901,6 @@ document.getElementById('homeAllCatalogLink').addEventListener('click', () => { 
 /* ── меню: все кнопки шапки собраны здесь (слева, как в Telegram) ── */
 
 
-
-function updateFilterBadge() {
-  const k = (shopStockOnly ? 1 : 0) + (shopSort !== 'def' ? 1 : 0) + (shopPriceMin != null ? 1 : 0) + (shopPriceMax != null ? 1 : 0) + (shopMinRating ? 1 : 0);
-  const t = document.getElementById('filterToggle');
-  if (t) t.classList.toggle('on', k > 0);
-}
-document.getElementById('filterToggle').addEventListener('click', () => {
-  haptic('light');
-  document.getElementById('shopFilters').classList.toggle('open');
-});
-document.querySelectorAll('#shopFilters .fchip').forEach(ch => {
-  ch.addEventListener('click', () => {
-    haptic('light');
-    const k = ch.dataset.sf;
-    if (k === 'stock') { shopStockOnly = !shopStockOnly; ch.classList.toggle('active', shopStockOnly); }
-    else if (k === 'rate') { shopMinRating = !shopMinRating; ch.classList.toggle('active', shopMinRating); }
-    else {
-      shopSort = k;
-      document.querySelectorAll('#shopFilters .fchip:not([data-sf="stock"]):not([data-sf="rate"])').forEach(x => x.classList.toggle('active', x === ch));
-    }
-    updateFilterBadge();
-    renderCatalogGrid(currentCat, searchVal);
-  });
-});
-let _priceTimer = null;
-['pfMin', 'pfMax'].forEach(id => {
-  document.getElementById(id).addEventListener('input', () => {
-    clearTimeout(_priceTimer);
-    _priceTimer = setTimeout(() => {
-      const mn = parseInt(document.getElementById('pfMin').value, 10);
-      const mx = parseInt(document.getElementById('pfMax').value, 10);
-      shopPriceMin = isNaN(mn) ? null : mn;
-      shopPriceMax = isNaN(mx) ? null : mx;
-      updateFilterBadge();
-      renderCatalogGrid(currentCat, searchVal);
-    }, 380);
-  });
-});
 
 /* ────────────────────── ABANDONED CART REMINDER ─────────────────────── */
 function checkAbandonedCart() {
