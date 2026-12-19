@@ -4400,7 +4400,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
 
       <div id="gwBannerWrap" style="padding:0 18px;"></div>
 
-      <div class="brands-run"><div class="brands-track" id="brandsTrack"></div></div>
 
       <div class="quick-cats" id="quickCats"></div>
 
@@ -9462,6 +9461,7 @@ function goto(screenName) {
     }));
   }
   if (screenName === 'profile') updateProfile();
+  if (screenName === 'home') { try { updateGreeting(); } catch (e) {} }
   updateCartUI();
   try { updateBackBtn(); } catch (e) {}
   try { updateTopbarH(); } catch (e) {}
@@ -9902,6 +9902,8 @@ document.getElementById('homeAllCatalogLink').addEventListener('click', () => { 
 
 
 
+function updateFilterBadge() {}
+
 /* ────────────────────── ABANDONED CART REMINDER ─────────────────────── */
 function checkAbandonedCart() {
   if (LS.get('cl_abandoned_shown', 0)) return;
@@ -9955,19 +9957,26 @@ requestAnimationFrame(() => { updateNavThumb(true); setSegment(currentCat, false
 renderBrandsLine();
 updateLoyalty();
 
-/* приветствие */
-(function () {
+/* приветствие: случайная фраза + имя */
+function updateGreeting() {
   const ht = document.getElementById('helloTitle');
   const dkEl = document.getElementById('helloDuck');
   if (dkEl) dkEl.innerHTML = duckFace('duck-happy');
   if (!ht) return;
   const u = getTgUser();
-  const who = (u && (u.name || u.username)) ? (u.name || u.username) : '';
-  const lines = who
-    ? ['Добро пожаловать, ' + who, 'С возвращением, ' + who, 'Что закажем, ' + who + '?', 'Рады видеть, ' + who, 'Приятного вечера, ' + who]
-    : ['Добро пожаловать', 'Рады видеть снова', 'Что закажем сегодня?', 'Добро пожаловать в cloud.lab', 'Приятного вечера'];
-  ht.textContent = lines[Math.floor(Math.random() * lines.length)];
-})();
+  const who = (u && (u.name || u.first_name || u.username)) ? String(u.name || u.first_name || u.username).trim() : '';
+  const phrases = ['Добро пожаловать', 'С возвращением', 'Рады видеть', 'Что закажем', 'Приятных покупок', 'Хорошего дня', 'Отличного настроения', 'Снова на связи', 'Заходите за вкусным'];
+  const noName = ['Добро пожаловать в cloud.lab', 'Рады видеть снова', 'Что закажем сегодня?', 'Приятного вечера', 'Лёгкого выбора', 'Хорошего настроения', 'Начнём?'];
+  let text;
+  if (who) {
+    text = phrases[Math.floor(Math.random() * phrases.length)] + ', ' + who + '!';
+  } else {
+    text = noName[Math.floor(Math.random() * noName.length)];
+  }
+  ht.textContent = text;
+  ht.dataset.last = text;
+}
+updateGreeting();
 
 /* промо-строка */
 (function () {
