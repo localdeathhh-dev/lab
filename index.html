@@ -4200,6 +4200,7 @@ html[data-ui="new"] .pcard{border-radius:20px}
 html[data-ui="new"] .checkout-btn,html[data-ui="new"] .chk-submit{background:var(--rbtn);color:var(--rbtntext);border-radius:14px}
 html[data-ui="new"] .empty-state,html[data-ui="new"] .empty{color:var(--rhint)}
 
+#sheetReviews{display:none !important}
 /* ── NEW: подробная карточка товара в стиле RaXi ── */
 html[data-ui="new"] .rx-tabbar{transition:transform .3s var(--rease),opacity .3s var(--rease)}
 html[data-ui="new"] body.sheet-open .rx-tabbar{opacity:0;pointer-events:none;transform:translate(-50%,140%)}
@@ -6922,8 +6923,7 @@ function openSheet(p) {
   updateSheetPrice();
   const isNewUi = currentUi() === 'new';
   const rvBox = document.getElementById('sheetReviews');
-  if (rvBox) rvBox.style.display = isNewUi ? 'none' : '';
-  if (!isNewUi) renderSheetReviews(p);
+  if (rvBox) rvBox.style.display = 'none';
   rxAdaptSheet();
   if (isNewUi) document.body.classList.add('sheet-open');
 
