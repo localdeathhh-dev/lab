@@ -84,6 +84,8 @@ a{color:var(--accent);text-decoration:none}
 .back-shop:hover{background:rgba(255,255,255,.13)}
 .top-back{display:none}
 @media(max-width:900px){.top-back{display:inline-flex}}
+.ui-prev.new{background:#f2f2f7;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ui-prev.new span{display:block;border-radius:9px;background:linear-gradient(160deg,#c9c9cf,#e6e6ea);aspect-ratio:4/5}
 .ui-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.ui-style-grid{grid-template-columns:1fr}}
 .ui-style{border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:left;background:var(--surface);transition:border-color .18s,transform .15s}
@@ -2101,6 +2103,15 @@ function renderDesign() {
   const s = data.settings;
   const ui = s.ui === 'wallet' ? 'wallet' : 'classic';
   $('#content').innerHTML = '<div class="card pad">'
+    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и плавающая таб-панель (по мотивам RaXi).</p>'
+    + '<div class="ui-style-grid" id="uiStyleGrid">'
+    + '<button class="ui-style' + (ui !== 'new' ? ' on' : '') + '" data-ui="classic" type="button">'
+    + '<div class="ui-prev classic"><i></i><div class="row"><span></span><span></span></div></div>'
+    + '<b>Классика</b><small>Текущий вид: баннеры, крупные фото, темы</small></button>'
+    + '<button class="ui-style' + (ui === 'new' ? ' on' : '') + '" data-ui="new" type="button">'
+    + '<div class="ui-prev new"><span></span><span></span><span></span><span></span></div>'
+    + '<b>New</b><small>Сетка 2×2, чипы, крупная цена, таб-бар</small></button>'
+    + '</div></div>'
     + '<div class="design-block"><h3>Тема магазина</h3><p>Выберите общий вид. Он применится у всех гостей после обновления страницы.</p>'
     + '<div class="theme-grid" id="themeGrid">' + THEMES.map(themeCard).join('') + '</div></div>'
     + '<div class="design-block"><h3>Акцент</h3><p>Свои цвета перекрывают акцент темы.</p>'
@@ -2129,6 +2140,13 @@ function renderDesign() {
     + '<div class="form-actions"><button class="btn" id="designSave">Сохранить оформление</button></div>'
     + '</div>';
 
+  $('#uiStyleGrid').addEventListener('click', async (e) => {
+    const card = e.target.closest('[data-ui]');
+    if (!card) return;
+    data.settings.ui = card.dataset.ui === 'new' ? 'new' : 'classic';
+    try { await saveData(); renderDesign(); toast(data.settings.ui === 'new' ? 'Включён стиль New' : 'Включён классический стиль', 'ok'); }
+    catch (err) { toast('Не удалось сохранить стиль', 'err'); }
+  });
   $('#themeGrid').addEventListener('click', async (e) => {
     const card = e.target.closest('[data-theme]');
     if (!card) return;

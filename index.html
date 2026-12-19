@@ -4093,6 +4093,112 @@ html[data-skin="aurora"] {
   --blur-bg:#050b16d9; --blur-nav:#0c1526d9;
   --hero-grad:linear-gradient(135deg,#03060f,#124a5c 55%,#3b2a7a);
 }
+
+/* ══════════════════════════════════════════════════════════════
+   СТИЛЬ 2 · NEW (1:1 по мотивам RaXi Store)
+   Включается в админке: Оформление → Стиль интерфейса → New
+   ══════════════════════════════════════════════════════════════ */
+html[data-ui="new"]{
+  --rbg:var(--tg-theme-secondary-bg-color,#f2f2f7);
+  --rsurface:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#ffffff));
+  --rtext:var(--tg-theme-text-color,#000000);
+  --rhint:var(--tg-theme-hint-color,#8a8a8e);
+  --rlink:var(--tg-theme-link-color,#007aff);
+  --rbtn:var(--tg-theme-button-color,#007aff);
+  --rbtntext:var(--tg-theme-button-text-color,#ffffff);
+  --raccent:#ff5b1f;
+  --rgood:#20a35a;
+  --rsep:color-mix(in srgb,var(--rtext) 9%,transparent);
+  --rfill:color-mix(in srgb,var(--rtext) 6%,transparent);
+  --rfill2:color-mix(in srgb,var(--rtext) 10%,transparent);
+  --rglass:color-mix(in srgb,var(--rsurface) 68%,transparent);
+  --rglassS:color-mix(in srgb,var(--rsurface) 80%,transparent);
+  --rglassEdge:#ffffff8c;
+  --rshadow:0 8px 30px #00000014,0 1px 3px #0000000f;
+  --rease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+html[data-ui="new"][data-rxscheme="dark"]{
+  --rbg:var(--tg-theme-secondary-bg-color,#000000);
+  --rsurface:var(--tg-theme-section-bg-color,var(--tg-theme-bg-color,#1c1c1e));
+  --rtext:var(--tg-theme-text-color,#ffffff);
+  --rhint:var(--tg-theme-hint-color,#8d8d93);
+  --rlink:var(--tg-theme-link-color,#0a84ff);
+  --rbtn:var(--tg-theme-button-color,#0a84ff);
+  --rbtntext:var(--tg-theme-button-text-color,#ffffff);
+  --raccent:#ff7a3d;
+  --rgood:#34c76f;
+  --rglassEdge:#ffffff1f;
+  --rshadow:0 8px 30px #00000073,0 1px 3px #0000004d;
+  color-scheme:dark;
+}
+html[data-ui="new"] body{background:var(--rbg);color:var(--rtext);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,Roboto,"Segoe UI",sans-serif}
+html[data-ui="new"]{--bg:var(--rbg);--surface:var(--rsurface);--surface-2:var(--rsurface);--text:var(--rtext);--text-2:var(--rhint);--text-3:var(--rhint);--accent:var(--rbtn);--on-accent:var(--rbtntext);--hairline:var(--rsep);--fill:var(--rfill)}
+html[data-ui="new"] .app{background:var(--rbg);max-width:480px;margin:0 auto;color:var(--rtext)}
+html[data-ui="new"] .bg-glow{display:none}
+html[data-ui="new"] .screens{max-width:480px;padding:0 0 calc(100px + env(safe-area-inset-bottom))}
+html[data-ui="new"] #navStage{display:none}
+html[data-ui="new"] .screen{min-height:100dvh}
+html[data-ui="new"] .rx-topbar{position:sticky;top:0;z-index:10;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 12px) 16px 10px;box-shadow:0 .5px 0 var(--rsep);background:var(--rglassS);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+html[data-ui="new"] .rx-brand{display:flex;align-items:center;gap:12px}
+html[data-ui="new"] .rx-brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--rbtn),var(--raccent));display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;flex:none;letter-spacing:-.03em}
+html[data-ui="new"] .rx-brand-text{flex:1;min-width:0}
+html[data-ui="new"] .rx-brand-name{font-size:20px;font-weight:700;letter-spacing:-.4px;line-height:1.15}
+html[data-ui="new"] .rx-brand-sub{display:flex;align-items:center;gap:6px;color:var(--rhint);font-size:13px}
+html[data-ui="new"] .rx-live-dot{width:7px;height:7px;border-radius:50%;background:var(--rgood);animation:rxpulse 2.4s ease-out infinite}
+@keyframes rxpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rgood) 50%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+html[data-ui="new"] .rx-icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--rtext);background:var(--rfill);position:relative;flex:none}
+html[data-ui="new"] .rx-icon-btn svg{width:19px;height:19px}
+html[data-ui="new"] .rx-icon-btn:active{transform:scale(.9)}
+html[data-ui="new"] .rx-search{margin-top:10px}
+html[data-ui="new"] .rx-search input{width:100%;height:38px;border:0;border-radius:12px;background:var(--rfill);color:var(--rtext);padding:0 12px;font-size:14px;outline:none}
+html[data-ui="new"] .rx-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px 2px;-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 16px calc(100% - 24px),#0000);mask-image:linear-gradient(90deg,#0000 0,#000 16px calc(100% - 24px),#0000)}
+html[data-ui="new"] .rx-chips::-webkit-scrollbar{display:none}
+html[data-ui="new"] .rx-chip{flex:none;height:34px;border-radius:17px;padding:0 14px;font-size:14px;font-weight:590;display:inline-flex;align-items:center;gap:6px;background:var(--rfill);color:var(--rtext);box-shadow:inset 0 .5px 0 var(--rglassEdge);white-space:nowrap}
+html[data-ui="new"] .rx-chip:active{transform:scale(.95)}
+html[data-ui="new"] .rx-chip.on{background:var(--rbtn);color:var(--rbtntext);box-shadow:0 4px 14px color-mix(in srgb,var(--rbtn) 30%,transparent)}
+html[data-ui="new"] .rx-chip-count{opacity:.55;font-size:12px;font-variant-numeric:tabular-nums}
+html[data-ui="new"] .rx-promo{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:24px 16px 0;padding:16px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--raccent) 14%,transparent),transparent 60%),var(--rsurface);box-shadow:0 0 0 .5px var(--rsep);text-align:left}
+html[data-ui="new"] .rx-promo:active{transform:scale(.98)}
+html[data-ui="new"] .rx-promo-icon{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--raccent) 14%,transparent);display:grid;place-items:center;font-size:21px;flex:none}
+html[data-ui="new"] .rx-promo-text{display:flex;flex-direction:column}
+html[data-ui="new"] .rx-promo-text b{font-size:16px;letter-spacing:-.2px}
+html[data-ui="new"] .rx-promo-text span{font-size:14px;color:var(--rhint)}
+html[data-ui="new"] .rx-toolbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+html[data-ui="new"] .rx-toolbar-count{color:var(--rhint);font-size:13px}
+html[data-ui="new"] .rx-sort select{border:0;background:transparent;color:var(--rlink);font-size:13px;font-weight:600;outline:none;text-align:right}
+html[data-ui="new"] .rx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding:4px 16px 0}
+html[data-ui="new"] .rx-card{display:block;min-width:0;padding:0;text-align:left;transition:transform .18s var(--rease);background:none;border:0}
+html[data-ui="new"] .rx-card:active{transform:scale(.97)}
+html[data-ui="new"] .rx-card-photo{aspect-ratio:4/5;border-radius:20px;background:var(--rfill);box-shadow:0 0 0 .5px var(--rsep);position:relative;overflow:hidden}
+html[data-ui="new"] .rx-card-photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+html[data-ui="new"] .rx-card-photo img.loaded{opacity:1}
+html[data-ui="new"] .rx-card-photo .rx-empty{height:100%;display:grid;place-items:center;font-size:38px;opacity:.4}
+html[data-ui="new"] .rx-badge-new{position:absolute;top:8px;left:8px;height:24px;border-radius:12px;padding:0 9px;display:inline-flex;align-items:center;gap:4px;background:var(--raccent);color:#fff;font-size:12px;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--raccent) 40%,transparent),inset 0 .5px 0 #ffffff80}
+html[data-ui="new"] .rx-stock-chip{position:absolute;top:8px;right:8px;height:22px;border-radius:11px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;background:#00000073;color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-ui="new"] .rx-stock-chip.out{background:#c9302c}
+html[data-ui="new"] .rx-card-body{padding:10px 4px 0}
+html[data-ui="new"] .rx-card-title{font-size:15px;font-weight:600;letter-spacing:-.2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="new"] .rx-card-meta{font-size:13px;color:var(--rhint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="new"] .rx-card-price{display:flex;align-items:baseline;gap:6px;margin-top:4px;font-size:20px;font-weight:750;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+html[data-ui="new"] .rx-empty-state{text-align:center;padding:48px 24px;grid-column:1/-1;color:var(--rhint)}
+html[data-ui="new"] .rx-empty-state b{display:block;font-size:19px;color:var(--rtext);margin-bottom:6px}
+.rx-tabbar{display:none}
+html[data-ui="new"] .rx-tabbar{display:flex;position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 32px),340px);height:62px;border-radius:31px;padding:5px;display:flex;z-index:30;background:var(--rglassS);box-shadow:inset 0 .5px 0 var(--rglassEdge),0 0 0 .5px var(--rsep),var(--rshadow);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+html[data-ui="new"] .rx-tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:26px;font-size:11px;font-weight:600;color:var(--rhint);padding:0}
+html[data-ui="new"] .rx-tabbar button svg{width:22px;height:22px}
+html[data-ui="new"] .rx-tabbar button.on{color:var(--rbtn);background:var(--rfill)}
+html[data-ui="new"] .rx-tab-badge{display:none;margin-left:4px;background:var(--raccent);color:#fff;border-radius:99px;padding:0 5px;font-size:10px}
+html[data-ui="new"] .rx-tab-badge.show{display:inline}
+/* остальные экраны в стиле new: корзина, профиль, лист товара */
+html[data-ui="new"] .topbar,html[data-ui="new"] .home-header{background:var(--rbg)}
+html[data-ui="new"] .topbar-title{color:var(--rtext)}
+html[data-ui="new"] .glass{background:var(--rsurface);box-shadow:0 0 0 .5px var(--rsep);border:0}
+html[data-ui="new"] .sheet{background:var(--rsurface);border-radius:28px 28px 0 0;box-shadow:0 -8px 40px #00000026}
+html[data-ui="new"] .sheet-media img{width:100%;height:100%;object-fit:cover}
+html[data-ui="new"] .pcard{border-radius:20px}
+html[data-ui="new"] .checkout-btn,html[data-ui="new"] .chk-submit{background:var(--rbtn);color:var(--rbtntext);border-radius:14px}
+html[data-ui="new"] .empty-state,html[data-ui="new"] .empty{color:var(--rhint)}
 </style>
 </head>
 <body>
@@ -4124,6 +4230,54 @@ html[data-skin="aurora"] {
   <div class="modal-ovl" id="clModal"><div class="modal-card glass" id="clModalCard"></div></div>
 
   <div class="screens">
+
+    <!-- ============ NEW UI (стиль RaXi) ============ -->
+    <section class="screen" id="screen-new">
+      <div class="rx-topbar glass-strong">
+        <div class="rx-brand">
+          <div class="rx-brand-mark">c</div>
+          <div class="rx-brand-text">
+            <div class="rx-brand-name">cloud.lab</div>
+            <div class="rx-brand-sub"><span class="rx-live-dot"></span><span id="rxStockLabel">Загружаем…</span></div>
+          </div>
+          <button class="rx-icon-btn glass-btn" id="rxSearchBtn" type="button" aria-label="Поиск">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+        </div>
+        <div class="rx-search" id="rxSearchRow" hidden>
+          <input id="rxSearchInput" type="search" placeholder="Поиск по каталогу…" autocomplete="off">
+        </div>
+        <div class="rx-chips" id="rxChips" role="tablist"></div>
+      </div>
+      <button class="rx-promo" id="rxPromo" type="button">
+        <span class="rx-promo-icon">🚚</span>
+        <span class="rx-promo-text"><b>Доставка по городу</b><span id="rxPromoSub">Быстро и аккуратно</span></span>
+      </button>
+      <div class="rx-toolbar">
+        <span class="rx-toolbar-count" id="rxCount"></span>
+        <label class="rx-sort"><select id="rxSort">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+          <option value="name">По названию</option>
+        </select></label>
+      </div>
+      <div class="rx-grid" id="rxGrid"></div>
+      <nav class="rx-tabbar glass-strong" id="rxTabbar" aria-label="Разделы">
+        <button type="button" class="on" data-rxtab="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span>Каталог</span>
+        </button>
+        <button type="button" data-rxtab="cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg>
+          <span>Корзина<span class="rx-tab-badge" id="rxTabCartCount"></span></span>
+        </button>
+        <button type="button" data-rxtab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>
+          <span>Профиль</span>
+        </button>
+      </nav>
+    </section>
 
     <!-- ============ HOME (ГЛАВНАЯ) ============ -->
     <section class="screen active" id="screen-home">
@@ -5838,11 +5992,158 @@ const SKINS = ['classic','expensive','midnight','ocean','sunset','mint','sakura'
 function currentSkin() {
   return SKINS.indexOf(settings.skin) >= 0 ? settings.skin : 'classic';
 }
+const RX_WORD = { love: 'Love', is: 'Is', ml: 'мл', mg: 'мг' };
+function rxScheme() { return document.documentElement.getAttribute('data-rxscheme') === 'dark' ? 'dark' : 'light'; }
 function currentUi() {
-  return 'classic';
+  return settings.ui === 'new' ? 'new' : 'classic';
 }
 function applyUi() {
-  document.documentElement.setAttribute('data-ui', 'classic');
+  const ui = currentUi();
+  document.documentElement.setAttribute('data-ui', ui);
+  try {
+    if (ui === 'new') {
+      const tg = (window.Telegram && Telegram.WebApp && Telegram.WebApp.themeParams) || {};
+      const dark = tg.bg_color ? String(tg.bg_color).toLowerCase() === '#212121' || /^#0|^#1[0-9a-f]|^#2[0-6]/.test(String(tg.bg_color).toLowerCase()) : false;
+      document.documentElement.setAttribute('data-rxscheme', dark ? 'dark' : 'light');
+    } else {
+      document.documentElement.removeAttribute('data-rxscheme');
+    }
+  } catch (e) {}
+  if (ui === 'new') {
+    const active = document.querySelector('.screen.active');
+    if (!active || active.id === 'screen-home' || active.id === 'screen-catalog') rxActivate();
+    else rxRender();
+  }
+}
+function rxActivate() {
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  const scr = document.getElementById('screen-new');
+  if (scr) scr.classList.add('active');
+  document.querySelectorAll('#rxTabbar [data-rxtab]').forEach(b => b.classList.toggle('on', b.dataset.rxtab === 'catalog'));
+  rxRender();
+}
+function rxQty(p) {
+  if (!productInStock(p)) return 0;
+  const groups = p.groups || [];
+  if (!groups.length) return (typeof p.stock === 'number') ? p.stock : null;
+  let total = 0, inf = false;
+  groups.forEach(g => (g.options || []).forEach(o => {
+    if (!o) return;
+    if (typeof o.stock === 'number') total += o.stock; else inf = true;
+  }));
+  return inf ? null : total;
+}
+function rxCard(p) {
+  const rot = Number(p.rot) || 0;
+  const rotCss = rot ? ('transform:rotate(' + rot + 'deg)' + (rot % 180 ? ';scale:1.35' : '')) : '';
+  const hasImg = p.img && String(p.img).trim();
+  const qty = rxQty(p);
+  const soldOut = qty === 0;
+  const meta = [labelFor(p.cat), p.tag && p.tagOn !== false ? p.tag : ''].filter(Boolean).join(' · ');
+  const badge = p.popular ? '<span class="rx-badge-new">✨ Новое</span>' : '';
+  const chip = soldOut
+    ? '<span class="rx-stock-chip out">Нет в наличии</span>'
+    : (typeof qty === 'number' && qty <= 5 ? '<span class="rx-stock-chip">осталось ' + qty + '</span>' : '');
+  return '<button type="button" class="rx-card" data-rxid="' + esc(String(p.id)) + '">'
+    + '<div class="rx-card-photo">'
+    + (hasImg
+      ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async"' + (rotCss ? ' style="' + rotCss + '"' : '') + ' onload="this.classList.add(\'loaded\')" onerror="this.classList.add(\'error\')">'
+      : '<div class="rx-empty">📦</div>')
+    + badge + chip
+    + '</div>'
+    + '<div class="rx-card-body">'
+    + '<div class="rx-card-title">' + esc(p.title || 'Товар') + '</div>'
+    + (meta ? '<div class="rx-card-meta">' + esc(meta) + '</div>' : '')
+    + '<div class="rx-card-price">' + fmt(p.price) + '</div>'
+    + '</div>'
+    + '</button>';
+}
+function rxRender() {
+  const grid = document.getElementById('rxGrid');
+  if (!grid) return;
+  const term = String(rxSearchTerm || '').trim().toLowerCase();
+  const sort = String(rxSortBy || 'default');
+  let list = products.filter(p => !p.hidden);
+  if (rxCat) list = list.filter(p => p.cat === rxCat);
+  if (term) list = list.filter(p => ((p.title || '') + ' ' + (p.desc || '')).toLowerCase().includes(term));
+  if (sort === 'asc') list = list.slice().sort((a, b) => (a.price || 0) - (b.price || 0));
+  else if (sort === 'desc') list = list.slice().sort((a, b) => (b.price || 0) - (a.price || 0));
+  else if (sort === 'name') list = list.slice().sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ru'));
+  grid.innerHTML = list.length
+    ? list.map(rxCard).join('')
+    : '<div class="rx-empty-state"><b>В этой категории пока пусто</b>Загляните позже — магазин пополняется.</div>';
+
+  const chips = document.getElementById('rxChips');
+  if (chips) {
+    const cats = (categories || []).filter(c => c.onHome !== false);
+    const all = [{ key: '', label: 'Все' }].concat(cats.map(c => ({ key: c.key, label: c.label })));
+    chips.innerHTML = all.map(c => {
+      const n = c.key ? products.filter(p => !p.hidden && p.cat === c.key).length : products.filter(p => !p.hidden).length;
+      return '<button type="button" role="tab" class="rx-chip' + ((rxCat || '') === c.key ? ' on' : '') + '" data-rxcat="' + esc(c.key) + '">'
+        + esc(c.label) + '<span class="rx-chip-count">' + n + '</span></button>';
+    }).join('');
+  }
+  const count = document.getElementById('rxCount');
+  if (count) count.textContent = list.length + ' ' + (list.length % 10 === 1 && list.length % 100 !== 11 ? 'товар' : (list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 12 || list.length % 100 > 14) ? 'товара' : 'товаров'));
+  const stockLabel = document.getElementById('rxStockLabel');
+  if (stockLabel) {
+    const inStock = products.filter(p => !p.hidden && productInStock(p)).length;
+    stockLabel.textContent = inStock ? ('В наличии: ' + inStock) : 'Сейчас нет в наличии';
+  }
+  const promoSub = document.getElementById('rxPromoSub');
+  if (promoSub) promoSub.textContent = 'Бесплатно от ' + fmt(Number(settings.freeFrom) || 2000) + ' ₽';
+  const tab = document.getElementById('rxTabCartCount');
+  if (tab) {
+    const { count: c } = cartTotals();
+    tab.textContent = c;
+    tab.classList.toggle('show', c > 0);
+  }
+}
+let rxCat = '';
+let rxSearchTerm = '';
+let rxSortBy = 'default';
+let rxBound = false;
+function rxBind() {
+  if (rxBound) return;
+  rxBound = true;
+  const grid = document.getElementById('rxGrid');
+  if (grid) grid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-rxid]');
+    if (!card) return;
+    const p = products.find(x => String(x.id) === String(card.dataset.rxid));
+    if (p) openSheet(p);
+  });
+  const chips = document.getElementById('rxChips');
+  if (chips) chips.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-rxcat]');
+    if (!c) return;
+    rxCat = c.dataset.rxcat || '';
+    rxRender();
+  });
+  const tabbar = document.getElementById('rxTabbar');
+  if (tabbar && tabbar.parentElement && tabbar.parentElement.id === 'screen-new') document.body.appendChild(tabbar);
+  if (tabbar) tabbar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rxtab]');
+    if (!b) return;
+    const to = b.dataset.rxtab;
+    tabbar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    goto(to);
+  });
+  const sort = document.getElementById('rxSort');
+  if (sort) sort.addEventListener('change', () => { rxSortBy = sort.value; rxRender(); });
+  const sBtn = document.getElementById('rxSearchBtn');
+  const sRow = document.getElementById('rxSearchRow');
+  const sInp = document.getElementById('rxSearchInput');
+  if (sBtn && sRow && sInp) {
+    sBtn.addEventListener('click', () => {
+      sRow.hidden = !sRow.hidden;
+      if (!sRow.hidden) sInp.focus();
+      else { sInp.value = ''; rxSearchTerm = ''; rxRender(); }
+    });
+    sInp.addEventListener('input', () => { rxSearchTerm = sInp.value; rxRender(); });
+  }
+  const promo = document.getElementById('rxPromo');
+  if (promo) promo.addEventListener('click', () => goto('catalog'));
 }
 function renderWalletHero() {
   const box = document.getElementById('walletHero');
@@ -9209,6 +9510,12 @@ function popNavIcon(btn) {
   setTimeout(function () { btn.classList.remove('pop'); }, 520);
 }
 function goto(screenName) {
+  if (currentUi() === 'new' && (screenName === 'catalog' || screenName === 'home')) {
+    rxActivate();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    updateCartUI();
+    return;
+  }
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const scr = document.getElementById('screen-' + screenName);
   if (scr) scr.classList.add('active');
@@ -9807,6 +10114,7 @@ renderHomeGrid();
 renderCatalogGrid('all', '');
 renderGiveawayBanner();
 renderShopStatus();
+try { rxBind(); if (currentUi() === 'new') rxRender(); } catch (e) {}
 updateCartUI();
 updateProfile();
 updatePointsUI();
