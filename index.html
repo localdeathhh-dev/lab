@@ -4309,26 +4309,6 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
 </head>
 <body>
 
-<!-- One-time date-of-birth check (stored only on this device). -->
-<div class="age-gate" id="ageGate">
-  <form class="age-gate-inner glass" id="ageForm" novalidate>
-    <div class="age-brand">cloud<em>.lab</em></div>
-    <div class="age-mascot"><span class="duck-face" data-duck="duck-cool"></span></div>
-    <h2>Вам уже исполнилось 18?</h2>
-    <p>Укажите дату рождения. Магазин доступен только с 18 лет. На этом устройстве мы спросим её один раз.</p>
-    <label class="age-date-label" for="ageBirthDate">Дата рождения</label>
-    <input class="chk-input age-date" id="ageBirthDate" type="text" inputmode="numeric" maxlength="10" placeholder="ДД.ММ.ГГГГ" required autocomplete="bday" aria-describedby="ageError agePrivacy">
-    <p class="age-error" id="ageError" role="alert" aria-live="polite"></p>
-    <button class="age-btn yes" type="submit" id="ageContinue">Продолжить</button>
-    <p class="age-privacy" id="agePrivacy">Дата не отправляется на сервер. На устройстве сохраняется только дата достижения 18 лет.</p>
-  </form>
-</div>
-<div class="age-blocked" id="ageBlocked">
-  <div class="age-mascot"><span class="duck-face" data-duck="duck-cool"></span></div>
-  <h2>Доступ только с 18 лет</h2>
-  <p>Магазин cloud.lab предназначен исключительно для совершеннолетних. До достижения 18 лет доступ закрыт.</p>
-</div>
-
 <div class="app" id="app">
   <div class="bg-glow"><span></span><span></span></div>
 
@@ -4507,9 +4487,7 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
         <div class="cloud-pill"><i id="syncDot"></i><span id="syncLabel">Supabase активно</span></div>
       </div>
 
-      <div class="section" style="padding-top:14px;">
-        <div class="loyalty-card glass" id="loyaltyCard" style="cursor:pointer;"></div>
-      </div>
+      
 
       <div class="stats-grid">
         <div class="stat-box glass tap" id="statOrdersBox" title="Мои заказы">
@@ -4523,53 +4501,15 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
       </div>
 
       <div class="menu-list">
-        <div class="menu-item glass" id="servicesOpenBtn">
-          <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 3.5 3.5 8l8.5 4.5L20.5 8zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></svg></div>
-          <p>Сервис &amp; Trade-in</p>
-          <svg class="chev" viewBox="0 0 24 24" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
-        </div>
-        <div class="menu-item glass" id="openRefBtn">
-          <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4.5 10.5h15V14h-15zM6 14h12v6H6zM12 10.5V20M12 10.5c-1.6 0-4-.8-4-3a1.9 1.9 0 0 1 3.8-.4M12 10.5c1.6 0 4-.8 4-3a1.9 1.9 0 0 0-3.8-.4"/></svg></div>
-          <p>Пригласить друга</p>
+        <div class="menu-item glass" id="reviewsOpenBtn">
+          <div class="ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></div>
+          <p>Отзывы о товарах</p>
           <svg class="chev" viewBox="0 0 24 24" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
         </div>
       </div>
-
-      <p class="age-foot">18+ · Магазин cloud.lab предназначен исключительно для совершеннолетних лиц. Используя мини-приложение, вы подтверждаете достижение 18-летнего возраста.</p>
     </section>
 
     <!-- Админ-панель вынесена в отдельный файл admin.html -->
-
-    <!-- ============ REFERRAL ============ -->
-    <section class="screen" id="screen-referral">
-      <div class="topbar">
-        <div class="gbtn glass" id="refBackBtn"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
-        <div class="topbar-title" style="font-size:21px;">Реферальная программа</div>
-        <div style="width:38px;"></div>
-      </div>
-      <div class="ref-hero glass">
-        <div class="emoji">✦</div>
-        <h2>Дарите привилегии друзьям</h2>
-        <p>Друг получит <b>500 бонусов</b> после оплаты первого заказа, и столько же начислится на ваш баланс</p>
-        <div class="ref-code-box">
-          <div><span>Персональный код</span><br><b id="refCodeVal">CL-0000</b></div>
-          <div class="gbtn" id="copyRefBtn" title="Скопировать">
-            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          </div>
-        </div>
-        <div class="ref-share-btn" id="shareRefBtn">
-          Поделиться приглашением в Telegram
-          <svg viewBox="0 0 24 24" stroke-width="2.3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </div>
-      </div>
-      <div class="ref-stats">
-        <div class="stat-box glass"><b id="refInvited">0</b><span>Приглашено гостей</span></div>
-        <div class="stat-box glass"><b id="refEarned">0</b><span>Начислено бонусов</span></div>
-      </div>
-      <div class="section" style="padding-top:16px;">
-        <p class="note" style="text-align:center;">Бонусами можно оплачивать заказы при оформлении (100 бонусов = 1 ₽)</p>
-      </div>
-    </section>
 
     <!-- ============ MY ORDERS ============ -->
     <section class="screen" id="screen-myorders">
@@ -4581,34 +4521,14 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
       <div class="section" style="padding-top:8px;" id="myOrdersList"></div>
     </section>
 
-    <!-- ============ STATUSES ============ -->
-    <section class="screen" id="screen-statuses">
+    <!-- ============ REVIEWS ============ -->
+    <section class="screen" id="screen-reviews">
       <div class="topbar">
-        <div class="gbtn glass" id="statusesBack"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
-        <div class="topbar-title" style="font-size:21px;">Клуб привилегий</div>
+        <div class="gbtn glass" id="reviewsBack"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="topbar-title" style="font-size:21px;">Отзывы о товарах</div>
         <div style="width:38px;"></div>
       </div>
-      <div class="section" style="padding-top:8px;" id="statusesList"></div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="screen" id="screen-services">
-      <div class="topbar">
-        <div class="gbtn glass" id="servicesBack"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
-        <div class="topbar-title" style="font-size:21px;">Сервис &amp; Trade-in</div>
-        <div style="width:38px;"></div>
-      </div>
-      <div class="section" style="padding-top:8px;" id="servicesList"></div>
-    </section>
-
-    <!-- ============ SERVICE REQUEST ============ -->
-    <section class="screen" id="screen-svcreq">
-      <div class="topbar">
-        <div class="gbtn glass" id="svcreqBack"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
-        <div class="topbar-title" style="font-size:21px;">Заявка на сервис</div>
-        <div style="width:38px;"></div>
-      </div>
-      <div class="section" style="padding-top:8px;" id="svcreqBody"></div>
+      <div class="section" style="padding-top:8px;" id="reviewsBody"></div>
     </section>
 
     <!-- ============ GIVEAWAY ============ -->
@@ -4768,10 +4688,8 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
   <div class="mixed-inputs"><label>Наличными, ₽<input class="chk-input" id="mixedCash" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label><label>Переводом, ₽<input class="chk-input" id="mixedTransfer" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label></div>
   <p class="mixed-status" id="mixedStatus" aria-live="polite"></p>
 </div>
-<div class="method-chip" data-pay="points" id="payPointsChip" style="display:none;">Баллы</div>
     <p class="note" id="payFeeNote" style="display:none;margin-top:8px;">Комиссия платёжного шлюза: 75 ₽ до 1 000 ₽, от 1 000 ₽ — 25% (макс. 2 500 ₽)</p>
     <p class="note" id="payStarsNote" style="display:none;margin-top:8px;">Курс: 2 Telegram Stars = 1 ₽ · пополнение через <b>Fragment</b></p>
-    <p class="note" id="payPointsNote" style="display:none;margin-top:8px;">Ваш бонусный баланс: <b id="payPointsBal"></b></p>
   </div>
   <div class="chk-field">
     <div class="chk-label"><i class="lic"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M4.5 6.5h15v4a2 2 0 0 0 0 4v3h-15v-3a2 2 0 0 0 0-4zM14.5 6.5v11"/></svg></i>Промокод</div>
@@ -5307,7 +5225,7 @@ const DEFAULT_CATS = [
 ];
 const CAT_PALETTE = ['#8e8e93', '#a1a1a6', '#636366', '#c7c7cc', '#aeaeb2', '#48484a', '#7c7c80'];
 const DEFAULT_BANNERS = [
-  { tag: 'Бонусная программа', title: 'Приглашай друга — получайте привилегии', on: true, color: '#1c1c1e' },
+  { tag: 'Новинки', title: 'Свежие поступления каждую неделю', on: true, color: '#1c1c1e' },
   { tag: 'FREE', title: 'Бесплатная доставка от 2 000 ₽', on: true, color: '#232326' },
   { tag: 'Новинка', title: 'Новая линейка уже в магазине', on: true, color: '#2a2a2e' }
 ];
@@ -7442,7 +7360,7 @@ function updateCheckoutTotals() {
   const delivery = (chkMethod === 'delivery' && chkDistrict) ? districtPrice(chkDistrict) : 0;
   const promoD = promoDiscountFor();
   const base = subtotal - promoD;
-  const discount = usePoints ? Math.min(pointsDiscountMax(), base + delivery) : 0;
+  const discount = 0;
   const afterPoints = base + delivery - discount;
   const fee = checkoutFee(afterPoints);
   renderPaymentTotal(afterPoints + fee, fee);
@@ -7457,9 +7375,11 @@ function updateCheckoutTotals() {
   document.getElementById('payStarsNote').textContent = 'Курс: 2 ⭐ = 1 ₽ · к оплате ' + Math.ceil((afterPoints + fee) * 2) + ' ⭐';
 }
 function refreshPayChips() {
+  usePoints = false;
   const chip = document.getElementById('payPointsChip');
   const note = document.getElementById('payPointsNote');
   const bal = document.getElementById('payPointsBal');
+  if (!chip || !note || !bal) return;
   const pts = getPoints();
   if (pts >= 1000) {
     chip.style.display = 'inline-flex';
@@ -7478,7 +7398,7 @@ function openCheckout() {
   chkMethod = 'pickup'; chkDistrict = null; chkPay = null; chkPromo = null;
   const pi = document.getElementById('chkPromo'); if (pi) pi.value = '';
   const pn = document.getElementById('promoNote'); if (pn) pn.style.display = 'none';
-  usePoints = !!(LS.get('cl_use_points', 0) && getPoints() >= 1000);
+  usePoints = false;
   mapPick = { lat: null, lon: null, addr: '' };
   chkSheet.querySelectorAll('.method-chip[data-m]').forEach(c => c.classList.toggle('active', c.dataset.m === 'pickup'));
   chkSheet.querySelectorAll('.method-chip[data-pay]').forEach(c => c.classList.remove('active'));
@@ -7626,8 +7546,8 @@ function submitOrder() {
   const delivery = chkMethod === 'pickup' ? 0 : (chkDistrict ? districtPrice(chkDistrict) : 0);
   const promoD = promoDiscountFor();
   const base = subtotal - promoD;
-  const pointsDiscount = usePoints ? Math.min(pointsDiscountMax(), base + delivery) : 0;
-  const pointsUsed = pointsDiscount ? Math.min(getPoints(), pointsDiscount * CONFIG.POINTS_PER_RUB) : 0;
+  const pointsDiscount = 0;
+  const pointsUsed = 0;
   const remainingAfter = base + delivery - pointsDiscount;
   if (remainingAfter > 0 && !chkPay) { toast('Осталось ' + fmt(remainingAfter) + ' — выберите способ оплаты', 'warn'); return; }
   const split=chkPay==='mixed'?mixedPaymentState(remainingAfter,true):null;
@@ -8139,34 +8059,84 @@ function openReferral() {
   goto('referral'); renderReferral();
   pushLayer('referral', () => goto('profile'));
 }
-document.getElementById('openRefBtn').addEventListener('click', openReferral);
-document.getElementById('refBackBtn').addEventListener('click', popLayerUI);
-document.getElementById('copyRefBtn').addEventListener('click', () => {
+
+/* ─────────────────────────── REVIEWS SCREEN (профиль) ─────────────────── */
+function openReviews() {
   haptic('light');
-  const code = myRefCode();
-  try { navigator.clipboard.writeText(code); toast('Код скопирован', 'receipt'); }
-  catch (e) { toast('Код: ' + code, 'receipt'); }
-});
-document.getElementById('shareRefBtn').addEventListener('click', () => {
-  const code = myRefCode();
-  const bu = botUsername();
-  const link = bu ? ('https://t.me/' + bu + '?start=' + code) : '';
-  const text = encodeURIComponent('Заходи в cloud.lab 🛒 Мой код: ' + code + ' — с ним мы оба получим бонусы после первого заказа! ✦');
-  try { if (TG && TG.openTelegramLink) TG.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + text); else window.open('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + text, '_blank'); }
-  catch (e) { toast('Код для друга: ' + code, 'gift'); }
-});
-document.getElementById('loyaltyCard').addEventListener('click', (e) => {
-  if (!e.target.closest('#redeemPointsBtn')) return;
-  haptic('light');
-  const pts = getPoints();
-  if (pts < 1000) { toast('Бонусов пока меньше 1000', 'gem'); return; }
-  showModal({
-    icon: '💎', title: 'Списать бонусы?',
-    text: 'Ваш баланс: ' + pts + ' бонусов = ' + fmt(Math.floor(pts / CONFIG.POINTS_PER_RUB)) + '. Курс: 100 бонусов = 1 ₽. Бонусы спишутся при оформлении следующего заказа.',
-    okText: 'Применить к заказу', cancelText: 'Позже',
-    onOk: () => { LS.set('cl_use_points', 1); toast('Бонусы применятся при оформлении', 'gem'); goto('cart'); }
+  renderReviewsScreen();
+  goto('reviews');
+  pushLayer('reviews', () => goto('profile'));
+}
+function renderReviewsScreen() {
+  const wrap = document.getElementById('reviewsBody');
+  if (!wrap) return;
+  const list = reviews.slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  const isAdmin = (function () { try { return isMeAdmin(); } catch (e) { return false; } })();
+  const items = list.map(r => {
+    const p = products.find(x => String(x.id) === String(r.pid));
+    const title = p ? (p.title || 'Товар') : 'Товар удалён';
+    return '<div class="rev-item glass" style="padding:12px 14px;border-radius:14px;margin-bottom:10px;">'
+      + '<div class="rev-head">' + (typeof starsHTML === 'function' ? starsHTML(r.stars, true) : '')
+      + '<b>' + esc(r.author || 'Аноним') + '</b>'
+      + '<span class="rev-date">' + new Date(r.at || Date.now()).toLocaleDateString('ru-RU') + '</span></div>'
+      + '<div class="note" style="margin:4px 0 8px;">Товар: ' + esc(title) + '</div>'
+      + (r.img ? '<div class="rev-photo" style="margin:8px 0;"><img src="' + esc(r.img) + '" alt="Фото отзыва" loading="lazy" decoding="async"></div>' : '')
+      + (r.text ? '<p style="font-size:13px;color:var(--text-2);line-height:1.45;">' + esc(r.text) + '</p>' : '')
+      + (isAdmin ? '<div class="toolbar" style="margin:10px 0 0;"><button class="btn danger sm" data-revdel="' + esc(r.id) + '">Удалить</button></div>' : '')
+      + '</div>';
+  }).join('');
+  const pickers = products.filter(p => !p.hidden).map(p => '<option value="' + esc(String(p.id)) + '">' + esc(p.title || 'Товар') + '</option>').join('');
+  wrap.innerHTML = '<div class="glass" style="padding:14px;border-radius:16px;margin-bottom:14px;">'
+    + '<div class="variant-label" style="margin-bottom:8px;">Оставить отзыв</div>'
+    + '<select class="chk-input" id="rvProduct" style="margin-bottom:8px;">' + pickers + '</select>'
+    + '<textarea class="chk-input" id="rvText" rows="3" placeholder="Текст отзыва (необязательно)"></textarea>'
+    + '<div class="rev-stars-pick" id="rvStars" style="margin-top:10px;">' + [1,2,3,4,5].map(i => '<span class="star ' + (i<=5?'on':'') + '" data-s="' + i + '">★</span>').join('') + '</div>'
+    + '<input type="hidden" id="rvImg" value="">'
+    + '<div style="display:flex;gap:8px;align-items:center;margin:6px 0 10px;">'
+    + '<div class="mini-btn img-pick" data-for="rvImg" style="flex:none;padding:9px 12px;font-size:11px;">📷 Фото</div>'
+    + '<div id="rvImgPrev" style="display:none;position:relative;width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;"><img id="rvImgPrevImg" style="width:100%;height:100%;object-fit:cover;"><div id="rvImgDel" style="position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">✕</div></div>'
+    + '</div>'
+    + '<div class="chk-submit" id="rvSend" style="padding:12px;font-size:12px;">Опубликовать отзыв</div></div>'
+    + '<div class="variant-label" style="margin:4px 0 10px;">Отзывы (' + list.length + ')</div>'
+    + (items || '<p class="note">Отзывов пока нет — оставьте первый.</p>');
+
+  let pick = 5;
+  const stars = document.getElementById('rvStars');
+  if (stars) {
+    const paint = () => [...stars.querySelectorAll('.star')].forEach((st, i) => st.classList.toggle('on', (i + 1) <= pick));
+    [...stars.children].forEach(st => st.addEventListener('click', () => { haptic('light'); pick = +st.dataset.s; paint(); }));
+    paint();
+  }
+  const rImg = document.getElementById('rvImg');
+  const rPrev = document.getElementById('rvImgPrev');
+  const rPrevImg = document.getElementById('rvImgPrevImg');
+  const syncPrev = () => { const v = rImg.value; rPrev.style.display = v ? 'block' : 'none'; if (v) rPrevImg.src = v; };
+  if (rImg) rImg.addEventListener('input', syncPrev);
+  const delImg = document.getElementById('rvImgDel');
+  if (delImg) delImg.addEventListener('click', () => { rImg.value = ''; syncPrev(); });
+  const send = document.getElementById('rvSend');
+  if (send) send.addEventListener('click', () => {
+    const pid = document.getElementById('rvProduct').value;
+    const text = document.getElementById('rvText').value.trim().slice(0, 500);
+    const img = (rImg.value || '').slice(0, 400000);
+    if (!text && !img) { toast('Напишите отзыв или добавьте фото', 'warn'); return; }
+    const u = getTgUser();
+    const author = (u && (u.name || u.username)) ? (u.name || u.username) : '';
+    reviews.push({ id: 'rv' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), pid, stars: pick, text, img, author, by: myReviewKey(), at: new Date().toISOString() });
+    LS.set('cl_reviews', reviews); syncCloud(true);
+    hapticNotif('success');
+    toast('Отзыв опубликован', 'star');
+    renderReviewsScreen();
   });
-});
+  wrap.querySelectorAll('[data-revdel]').forEach(b => b.addEventListener('click', () => {
+    if (!confirm('Удалить отзыв?')) return;
+    reviews = reviews.filter(r => r.id !== b.dataset.revdel);
+    LS.set('cl_reviews', reviews); syncCloud(true);
+    renderReviewsScreen();
+  }));
+}
+document.getElementById('reviewsOpenBtn').addEventListener('click', openReviews);
+document.getElementById('reviewsBack').addEventListener('click', () => popLayerUI());
 
 /* ───────────────────────────── MY ORDERS ────────────────────────────── */
 function statusChip(st) {
@@ -8251,12 +8221,6 @@ function renderStatuses() {
     renderStatuses();
   });
 }
-document.getElementById('loyaltyCard').addEventListener('click', (e) => {
-  if (e.target.closest('#redeemPointsBtn')) return;
-  openStatuses();
-});
-document.getElementById('statusesBack').addEventListener('click', popLayerUI);
-
 /* ───────────────────────────── SERVICES ─────────────────────────────── */
 function parseSvcFields(txt) {
   return String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
@@ -8343,9 +8307,6 @@ function submitServiceRequest(s) {
   toast('Заявка отправлена — свяжемся с вами', 'gift');
   popLayerUI();
 }
-document.getElementById('servicesOpenBtn').addEventListener('click', openServices);
-document.getElementById('servicesBack').addEventListener('click', popLayerUI);
-document.getElementById('svcreqBack').addEventListener('click', popLayerUI);
 
 /* ───────────────────────────── GIVEAWAY ─────────────────────────────── */
 function activeGiveaway() { return giveaways.find(g => g && g.active && !g.deleted) || null; }
@@ -10157,64 +10118,6 @@ function checkAbandonedCart() {
 setInterval(checkAbandonedCart, 60 * 1000);
 window.addEventListener('pagehide', () => { if (Object.keys(state.cart).length) LS.set('cl_left_at', Date.now()); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkAbandonedCart(); });
-
-/* ──────────────────────────── AGE GATE ──────────────────────────────── */
-(function () {
-  const gate=document.getElementById('ageGate'), blocked=document.getElementById('ageBlocked');
-  const form=document.getElementById('ageForm'), input=document.getElementById('ageBirthDate');
-  const error=document.getElementById('ageError'), key='cloudlab_age_v2';
-  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const today=()=>iso(new Date());
-  function parse(value) {
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return null;
-    const [y,m,d]=value.split('-').map(Number), date=new Date(y,m-1,d);
-    return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d?date:null;
-  }
-  function display(eligibleOn) {
-    gate.style.display='none';
-    const adult=today()>=eligibleOn;
-    blocked.style.display=adult?'none':'flex';
-    document.body.classList.toggle('age-ok', adult);
-    try { if(adult)localStorage.setItem('cloudlab_age_ok','1');else localStorage.removeItem('cloudlab_age_ok'); } catch(e) {}
-    if (adult) {
-      try { refreshShopUI(); } catch(e) {}
-      try { goto('home'); } catch(e) {}
-    }
-  }
-  input.addEventListener('input',()=>{
-    let v=input.value;
-    if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split('-');input.value=d+'.'+m+'.'+y;return;}
-    const digits=v.replace(/\D/g,'').slice(0,8);input.value=digits.slice(0,2)+(digits.length>2?'.'+digits.slice(2,4):'')+(digits.length>4?'.'+digits.slice(4):'');
-  });
-  let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
-  if(saved&&saved.version===2&&parse(saved.eligibleOn)) {
-    display(saved.eligibleOn);
-    // A minor is not asked again; access becomes available after the 18th birthday.
-    setInterval(()=>display(saved.eligibleOn),60000);
-    return;
-  }
-  // Previous yes/no acceptance is intentionally upgraded to one date entry.
-  function acceptAge(e) {
-    if (e) e.preventDefault();
-    error.textContent='';
-    const match=input.value.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-    const value=match?match[3]+'-'+match[2]+'-'+match[1]:'';const birth=parse(value);
-    if(!birth||value<'1900-01-01'||value>today()) {
-      error.textContent='Укажите корректную дату рождения, не позднее сегодняшнего дня.';
-      try { input.focus(); } catch(err) {}
-      return;
-    }
-    // Feb 29 turns into March 1 in a non-leap 18th year (conservative boundary).
-    const eighteenth=new Date(birth.getFullYear()+18,birth.getMonth(),birth.getDate());
-    saved={version:2,eligibleOn:iso(eighteenth)};
-    try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
-    display(saved.eligibleOn);haptic('medium');
-  }
-  form.addEventListener('submit', acceptAge);
-  const ageBtn = document.getElementById('ageContinue');
-  if (ageBtn) ageBtn.addEventListener('click', acceptAge);
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') acceptAge(e); });
-})();
 
 /* ──────────────────────────────── INIT ──────────────────────────────── */
 /* Тема применяется первой — до любой отрисовки */
