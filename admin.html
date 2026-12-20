@@ -990,6 +990,31 @@ async function syncBotSettings(ids) {
     return true;
   } catch (e) { return false; }
 }
+function orderPhoneDigits(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (!d) return '—';
+  if (d[0] === '8') d = '7' + d.slice(1);
+  if (d[0] !== '7') d = '7' + d;
+  return '+' + d;
+}
+function orderReceiptLabel(p) {
+  const at = p.receiptAt || null;
+  const d = at ? new Date(at) : null;
+  if (!d || isNaN(d.getTime())) {
+    return String(p.receiptTime || '').replace(/\s*\(Екатеринбург\)\s*/g, '').trim();
+  }
+  const zone = 'Asia/Yekaterinburg';
+  const fmtDate = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const fmtTime = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: false });
+  const today = fmtDate.format(new Date());
+  const tomorrow = fmtDate.format(new Date(Date.now() + 86400000));
+  const day = fmtDate.format(d);
+  const time = fmtTime.format(d);
+  if (day === today) return time;
+  if (day === tomorrow) return 'завтра, ' + time;
+  const [y, m, dd] = day.split('-');
+  return dd + '.' + m + '.' + y + ', ' + time;
+}
 function orderTelegramText(o) {
   const p = o.payload || {};
   const c = p.customer || {};
@@ -1000,7 +1025,7 @@ function orderTelegramText(o) {
 
   const info = [];
   if (c.name || o.customer_name) info.push('👤 ' + esc(c.name || o.customer_name));
-  info.push('📞 ' + esc(c.phone || o.phone || '—'));
+  info.push('📞 ' + esc(orderPhoneDigits(c.phone || o.phone || '')));
   const tg = c.telegram || o.telegram || '';
   if (tg) info.push('✈️ ' + esc(tg));
   if (p.comment) info.push('💬 ' + esc(p.comment));
@@ -1012,7 +1037,7 @@ function orderTelegramText(o) {
     const addr = [p.district ? esc(p.district) : '', p.address ? esc(p.address) : ''].filter(Boolean).join(' — ');
     info.push('🚚 Доставка' + (addr ? ' — ' + addr : ''));
   }
-  if (p.receiptTime) info.push('⏰ ' + esc(p.receiptTime));
+  { const rl = orderReceiptLabel(p); if (rl) info.push('⏰ ' + esc(rl)); }
   out.push('📁 · Информация');
   info.forEach((line, i) => out.push((i === info.length - 1 ? '└ ' : '├ ') + line));
   out.push('');

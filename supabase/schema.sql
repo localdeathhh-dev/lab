@@ -178,6 +178,11 @@ declare
   v_markup jsonb;
   v_manager text;
   v_client text;
+  v_phone text;
+  v_receipt text;
+  v_rc_at timestamptz;
+  v_rc_day date;
+  v_today date;
   i int;
   n int;
 begin
@@ -224,7 +229,15 @@ begin
   if coalesce(v_customer->>'name', new.customer_name, '') <> '' then
     v_info := v_info || to_jsonb('👤 ' || public.tg_escape(coalesce(v_customer->>'name', new.customer_name)));
   end if;
-  v_info := v_info || to_jsonb('📞 ' || public.tg_escape(coalesce(v_customer->>'phone', new.phone, '—')));
+  v_phone := regexp_replace(coalesce(v_customer->>'phone', new.phone, ''), '[^0-9]', '', 'g');
+  if v_phone = '' then
+    v_phone := '—';
+  else
+    if left(v_phone, 1) = '8' then v_phone := '7' || substr(v_phone, 2); end if;
+    if left(v_phone, 1) <> '7' then v_phone := '7' || v_phone; end if;
+    v_phone := '+' || v_phone;
+  end if;
+  v_info := v_info || to_jsonb('📞 ' || public.tg_escape(v_phone));
   if coalesce(v_customer->>'telegram', new.telegram, '') <> '' then
     v_info := v_info || to_jsonb('✈️ ' || public.tg_escape(coalesce(v_customer->>'telegram', new.telegram)));
   end if;
@@ -240,8 +253,28 @@ begin
     v_info := v_info || to_jsonb('🚚 Доставка' || case when coalesce(new.payload->>'district', '') <> '' then ' — ' || public.tg_escape(new.payload->>'district') else '' end
       || case when coalesce(new.payload->>'address', '') <> '' then ' — ' || public.tg_escape(new.payload->>'address') else '' end);
   end if;
-  if coalesce(new.payload->>'receiptTime', '') <> '' then
-    v_info := v_info || to_jsonb('⏰ ' || public.tg_escape(new.payload->>'receiptTime'));
+  v_receipt := '';
+  v_rc_at := null;
+  begin
+    v_rc_at := nullif(new.payload->>'receiptAt', '')::timestamptz;
+  exception when others then
+    v_rc_at := null;
+  end;
+  v_today := (now() at time zone 'Asia/Yekaterinburg')::date;
+  if v_rc_at is not null then
+    v_rc_day := (v_rc_at at time zone 'Asia/Yekaterinburg')::date;
+    if v_rc_day = v_today then
+      v_receipt := to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'HH24:MI');
+    elsif v_rc_day = v_today + 1 then
+      v_receipt := 'завтра, ' || to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'HH24:MI');
+    else
+      v_receipt := to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'DD.MM.YYYY, HH24:MI');
+    end if;
+  else
+    v_receipt := regexp_replace(coalesce(new.payload->>'receiptTime', ''), '\s*\(Екатеринбург\)\s*', '', 'g');
+  end if;
+  if v_receipt <> '' then
+    v_info := v_info || to_jsonb('⏰ ' || public.tg_escape(v_receipt));
   end if;
 
   v_text := '🛒 · <code>' || public.tg_escape(new.id) || '</code>' || E'\n\n' || '📁 · Информация' || E'\n';
