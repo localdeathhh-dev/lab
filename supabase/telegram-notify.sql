@@ -157,7 +157,7 @@ begin
     v_info := v_info || to_jsonb('🧑‍💼 @' || public.tg_escape(ltrim(v_manager, '@')));
   end if;
   if coalesce(new.payload->>'method', '') = 'pickup' then
-    v_info := v_info || to_jsonb('📦 Самовывоз');
+    v_info := v_info || to_jsonb('📦 Самовывоз'::text);
   else
     v_info := v_info || to_jsonb('🚚 Доставка' || case when coalesce(new.payload->>'district', '') <> '' then ' — ' || public.tg_escape(new.payload->>'district') else '' end
       || case when coalesce(new.payload->>'address', '') <> '' then ' — ' || public.tg_escape(new.payload->>'address') else '' end);
