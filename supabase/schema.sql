@@ -248,7 +248,7 @@ begin
     v_info := v_info || to_jsonb('🧑‍💼 @' || public.tg_escape(ltrim(v_manager, '@')));
   end if;
   if coalesce(new.payload->>'method', '') = 'pickup' then
-    v_info := v_info || to_jsonb('📦 Самовывоз' || case when coalesce(new.payload->>'address', '') <> '' then ' — ' || public.tg_escape(new.payload->>'address') else '' end);
+    v_info := v_info || to_jsonb('📦 Самовывоз');
   else
     v_info := v_info || to_jsonb('🚚 Доставка' || case when coalesce(new.payload->>'district', '') <> '' then ' — ' || public.tg_escape(new.payload->>'district') else '' end
       || case when coalesce(new.payload->>'address', '') <> '' then ' — ' || public.tg_escape(new.payload->>'address') else '' end);
@@ -266,7 +266,7 @@ begin
     if v_rc_day = v_today then
       v_receipt := to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'HH24:MI');
     elsif v_rc_day = v_today + 1 then
-      v_receipt := 'завтра, ' || to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'HH24:MI');
+      v_receipt := 'Завтра, ' || to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'HH24:MI');
     else
       v_receipt := to_char(v_rc_at at time zone 'Asia/Yekaterinburg', 'DD.MM.YYYY, HH24:MI');
     end if;

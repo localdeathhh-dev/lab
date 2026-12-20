@@ -1011,7 +1011,7 @@ function orderReceiptLabel(p) {
   const day = fmtDate.format(d);
   const time = fmtTime.format(d);
   if (day === today) return time;
-  if (day === tomorrow) return 'завтра, ' + time;
+  if (day === tomorrow) return 'Завтра, ' + time;
   const [y, m, dd] = day.split('-');
   return dd + '.' + m + '.' + y + ', ' + time;
 }
@@ -1032,7 +1032,7 @@ function orderTelegramText(o) {
   const manager = p.manager || o.manager;
   if (manager) info.push('🧑‍💼 @' + esc(String(manager).replace(/^@+/, '')));
   if (p.method === 'pickup') {
-    info.push('📦 Самовывоз' + (p.address ? ' — ' + esc(p.address) : ''));
+    info.push('📦 Самовывоз');
   } else {
     const addr = [p.district ? esc(p.district) : '', p.address ? esc(p.address) : ''].filter(Boolean).join(' — ');
     info.push('🚚 Доставка' + (addr ? ' — ' + addr : ''));
