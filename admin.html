@@ -388,6 +388,10 @@ html[data-atheme="sunset"]{--bg:#160912;--surface:#22101c;--surface-2:#2a1422;--
         <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Сверка
       </button>
+      <button class="nav-btn" data-tab="blocks">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M6.2 6.2l11.6 11.6"/></svg>
+        Блокировки
+      </button>
       <button class="nav-btn" data-tab="data">
         <svg viewBox="0 0 24 24"><path d="M5 5.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5zM5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
         Данные
@@ -457,6 +461,7 @@ const TITLES = {
   design: ['Оформление', 'Темы, цвета и витрина'],
   export: ['Выгрузка', 'Отправка товаров в Telegram'],
   audit: ['Сверка', 'Проверка каталога, остатков и заказов'],
+  blocks: ['Блокировки', 'Заблокированные пользователи'],
   data: ['Данные', 'Импорт, экспорт и перенос из JSONBin']
 };
 
@@ -1208,7 +1213,7 @@ async function applyDeepAction() {
 /* ───────────────────────────── data ───────────────────────────── */
 function ensureData() {
   if (!data || typeof data !== 'object' || Array.isArray(data)) data = {};
-  ['products', 'categories', 'banners', 'promos', 'giveaways', 'reviews', 'districts', 'services'].forEach(k => {
+  ['products', 'categories', 'banners', 'promos', 'giveaways', 'reviews', 'districts', 'services', 'blocks'].forEach(k => {
     if (!Array.isArray(data[k])) data[k] = [];
   });
   delete data.orders;
@@ -1335,6 +1340,7 @@ function render() {
   else if (tab === 'design') renderDesign();
   else if (tab === 'export') renderExport();
   else if (tab === 'audit') renderAudit();
+  else if (tab === 'blocks') renderBlocks();
   else if (tab === 'data') renderData();
 }
 
@@ -2728,6 +2734,46 @@ function renderAudit() {
     + '<div class="toolbar" style="margin-top:14px"><button class="btn" id="auditReload">Обновить сверку</button>'
     + '<span class="note">Проверка идёт по данным, загруженным в админку.</span></div>';
   $('#auditReload').addEventListener('click', async () => { await loadData(); render(); toast('Сверка обновлена', 'ok'); });
+}
+
+function renderBlocks() {
+  const list = Array.isArray(data.blocks) ? data.blocks.slice().reverse() : [];
+  const rows = list.map(b => '<div class="card order" data-block="' + esc(b.id) + '">'
+    + '<div class="order-head"><div><b>' + (b.tgId ? 'ID ' + esc(b.tgId) : '@' + esc(b.username || '—')) + '</b>'
+      + '<span class="order-date"> · ' + dt(b.at) + '</span></div>'
+      + '<span class="badge canceled">Заблокирован</span></div>'
+    + '<div class="order-block" style="padding-top:8px">Причина: ' + esc(b.reason || 'не указана') + '</div>'
+    + '<div class="order-actions"><button class="btn ghost sm" data-unblock="' + esc(b.id) + '">Разблокировать</button></div>'
+    + '</div>').join('');
+  $('#content').innerHTML = '<div class="stat-row">'
+    + '<div class="card stat"><span>Заблокировано</span><b style="color:var(--red)">' + list.length + '</b></div>'
+    + '</div>'
+    + '<div class="card pad" style="margin-bottom:14px"><h3 style="font-size:15px;margin-bottom:4px">Заблокировать пользователя</h3>'
+    + '<p class="note" style="margin-bottom:10px">Укажите Telegram ID (цифры) или @username. Заблокированный гость увидит экран «Доступ ограничен» при следующем открытии приложения.</p>'
+    + '<div class="form-grid">'
+    + '<div class="field"><label>Telegram ID или @username</label><input class="input" id="blkTarget" placeholder="7705124098 или @username"></div>'
+    + '<div class="field"><label>Причина (необязательно)</label><input class="input" id="blkReason" placeholder="спорная ситуация"></div>'
+    + '</div><div class="toolbar" style="margin:12px 0 0"><button class="btn danger" id="blkAdd">🚫 Заблокировать</button></div></div>'
+    + (rows || '<div class="card pad" style="text-align:center;color:var(--text-3)">Заблокированных нет</div>');
+  $('#blkAdd').addEventListener('click', async () => {
+    const raw = ($('#blkTarget').value || '').trim().replace(/^@/, '');
+    const reason = ($('#blkReason').value || '').trim().slice(0, 120);
+    if (!raw) { toast('Укажите ID или username', 'err'); return; }
+    const target = /^\d{4,}$/.test(raw) ? { tgId: raw } : { username: raw.toLowerCase() };
+    if (!Array.isArray(data.blocks)) data.blocks = [];
+    const dup = data.blocks.some(b => (target.tgId && String(b.tgId) === target.tgId) || (target.username && String(b.username || '').toLowerCase() === target.username));
+    if (dup) { toast('Уже заблокирован', 'err'); return; }
+    data.blocks.push(Object.assign({ id: 'bl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), reason, at: new Date().toISOString() }, target));
+    try { await saveData(); renderBlocks(); toast('Пользователь заблокирован', 'ok'); }
+    catch (e) { toast('Не удалось сохранить', 'err'); }
+  });
+  bindContentClick(async (e) => {
+    const b = e.target.closest('[data-unblock]');
+    if (!b) return;
+    data.blocks = (data.blocks || []).filter(x => x.id !== b.dataset.unblock);
+    try { await saveData(); renderBlocks(); toast('Пользователь разблокирован', 'ok'); }
+    catch (err) { toast('Не удалось сохранить', 'err'); }
+  });
 }
 
 function renderData() {
