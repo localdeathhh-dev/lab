@@ -4649,7 +4649,7 @@ html[data-ui="new"] #sheet .sheet-bottom-row .qty-inp{color:var(--rtext);backgro
   <div class="mixed-inputs"><label>Наличными, ₽<input class="chk-input" id="mixedCash" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label><label>Переводом, ₽<input class="chk-input" id="mixedTransfer" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label></div>
   <p class="mixed-status" id="mixedStatus" aria-live="polite"></p>
 </div>
-    <p class="note" id="payFeeNote" style="display:none;margin-top:8px;">Комиссия за перевод: 75 ₽</p>
+    <p class="note" id="payFeeNote" style="display:none;margin-top:8px;">Комиссия за перевод: 50 ₽</p>
     <p class="note" id="payStarsNote" style="display:none;margin-top:8px;">Курс: 2 Telegram Stars = 1 ₽ · пополнение через <b>Fragment</b></p>
   </div>
   <div class="chk-field">
@@ -5284,7 +5284,7 @@ const ACCENT_PRESETS = [
 ];
 const PAY_LABELS = { crypto: 'Криптовалюта', transfer: 'Перевод', stars: 'Telegram Stars', cash: 'Наличные', mixed: 'Наличные + перевод' };
 const FEE_METHODS = ['transfer', 'crypto'];
-const TRANSFER_FEE_FLAT = 75;
+const TRANSFER_FEE_FLAT = 50;
 function transferFeeFor(amount) {
   return amount > 0 ? TRANSFER_FEE_FLAT : 0;
 }
