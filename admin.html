@@ -95,6 +95,12 @@ a{color:var(--accent);text-decoration:none}
 .ui-prev.violet .vn{height:18px;margin:0 -8px;background:linear-gradient(180deg,#56438f,#4b3b80);border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;gap:5px}
 .ui-prev.violet .vn i{display:block;width:15px;height:9px;border-radius:99px;background:#e8def8}
 .ui-prev.violet .vn i:nth-child(2){width:10px;border-radius:3px;background:rgba(255,255,255,.18)}
+.ui-prev.violet.vtest{background:#10161f;padding:8px 8px 0;display:flex;flex-direction:column;gap:6px}
+.ui-prev.violet.vtest .vc span{border-radius:4px;background:#1c2530;border:1px solid #2b3745}
+.ui-prev.violet.vtest .vc span::after{display:none}
+.ui-prev.violet.vtest .vn{height:18px;margin:0 -8px;background:#151c26;border-top:1px solid #2b3745;border-radius:0;gap:8px}
+.ui-prev.violet.vtest .vn i{width:12px;height:8px;border-radius:2px;background:#242f3c}
+.ui-prev.violet.vtest .vn i:nth-child(2){width:12px;background:#3d4a5a;border-radius:2px}
 .ui-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.ui-style-grid{grid-template-columns:1fr}}
 .ui-style{border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:left;background:var(--surface);transition:border-color .18s,transform .15s}
@@ -2247,7 +2253,7 @@ function themeCard(t) {
 }
 function renderDesign() {
   const s = data.settings;
-  const ui = (s.ui === 'new' || s.ui === 'liquid' || s.ui === 'violet') ? s.ui : 'classic';
+  const ui = (s.ui === 'new' || s.ui === 'liquid' || s.ui === 'violet' || s.ui === 'violet-test') ? s.ui : 'classic';
   $('#content').innerHTML = '<div class="card pad">'
     + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и таб-панель (по мотивам RaXi). Liquid — минималистичный Liquid Glass: полупрозрачные панели, размытие, плавные пружинные анимации и тактильный отклик Telegram. Violet — витрина с крупным заголовком, лентой уведомлений на главной, карточками с градиентом и нижней панелью; палитра берётся из выбранной темы.</p>'
     + '<div class="ui-style-grid" id="uiStyleGrid">'
@@ -2263,6 +2269,9 @@ function renderDesign() {
     + '<button class="ui-style' + (ui === 'violet' ? ' on' : '') + '" data-ui="violet" type="button">'
     + '<div class="ui-prev violet"><div class="vc"><span></span><span></span></div><div class="vn"><i></i><i></i><i></i></div></div>'
     + '<b>Violet</b><small>Тёмный фиолетовый: крупные заголовки, карточки с плашкой цены, лиловая панель</small></button>'
+    + '<button class="ui-style' + (ui === 'violet-test' ? ' on' : '') + '" data-ui="violet-test" type="button">'
+    + '<div class="ui-prev violet vtest"><div class="vc"><span></span><span></span></div><div class="vn"><i></i><i></i><i></i></div></div>'
+    + '<b>Violet Test</b><small>Сдержанная версия Violet: без анимаций, неона и градиентов, шрифт с засечками</small></button>'
     + '</div></div>'
     + '<div class="design-block"><h3>Тема магазина</h3><p>Выберите общий вид. Он применится у всех гостей после обновления страницы.</p>'
     + '<div class="theme-grid" id="themeGrid">' + THEMES.map(themeCard).join('') + '</div></div>'
@@ -2297,10 +2306,10 @@ function renderDesign() {
     const card = e.target.closest('[data-ui]');
     if (!card) return;
     const pick = card.dataset.ui;
-    data.settings.ui = (pick === 'new' || pick === 'liquid' || pick === 'violet') ? pick : 'classic';
+    data.settings.ui = (pick === 'new' || pick === 'liquid' || pick === 'violet' || pick === 'violet-test') ? pick : 'classic';
     try {
       await saveData(); renderDesign();
-      toast(data.settings.ui === 'liquid' ? 'Включён стиль Liquid' : data.settings.ui === 'new' ? 'Включён стиль New' : data.settings.ui === 'violet' ? 'Включён стиль Violet' : 'Включён классический стиль', 'ok');
+      toast(data.settings.ui === 'liquid' ? 'Включён стиль Liquid' : data.settings.ui === 'new' ? 'Включён стиль New' : data.settings.ui === 'violet-test' ? 'Включён стиль Violet Test' : data.settings.ui === 'violet' ? 'Включён стиль Violet' : 'Включён классический стиль', 'ok');
     }
     catch (err) { toast('Не удалось сохранить стиль', 'err'); }
   });

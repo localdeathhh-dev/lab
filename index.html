@@ -4542,14 +4542,11 @@ html[data-ui="violet"] .vt-search svg{width:17px;height:17px;stroke:currentColor
 html[data-ui="violet"] .vt-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--vt-t1);font-size:14px;-webkit-appearance:none;appearance:none}
 html[data-ui="violet"] .vt-search input::-webkit-search-cancel-button{display:none}
 html[data-ui="violet"] .vt-search input::placeholder{color:var(--vt-t3)}
-html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:0 16px 14px;border-radius:26px;border:1px solid var(--vt-line-2);background:transparent;overflow:hidden}
-html[data-ui="violet"] .vt-seg-nav{flex:none;width:34px;border:0;background:transparent;color:var(--vt-t2);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,background .2s}
-html[data-ui="violet"] .vt-seg-nav:active{background:var(--fill)}
-html[data-ui="violet"] .vt-seg-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-html[data-ui="violet"] .vt-seg-nav[disabled]{opacity:.25;pointer-events:none}
-html[data-ui="violet"] .vt-seg{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:3px}
+html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:2px 16px 16px;border-radius:26px;border:1px solid var(--vt-line-2);background:transparent;overflow:hidden;padding:4px}
+html[data-ui="violet"] .vt-seg{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 html[data-ui="violet"] .vt-seg::-webkit-scrollbar{display:none}
-html[data-ui="violet"] .vt-seg-btn{flex:none;height:38px;border-radius:19px;padding:0 14px;display:inline-flex;align-items:center;gap:0;font-size:13.5px;font-weight:650;color:var(--vt-t2);background:transparent;border:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+html[data-ui="violet"] .vt-seg-btn{flex:none;height:36px;border-radius:18px;padding:0 14px;display:inline-flex;align-items:center;gap:0;font-size:13.5px;font-weight:650;color:var(--vt-t2);background:transparent;border:0;cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:background .2s,color .2s,transform .18s var(--nav-ease)}
+html[data-ui="violet"] .vt-seg-btn:active{transform:scale(.95)}
 html[data-ui="violet"] .vt-seg-ic{display:inline-flex;align-items:center;justify-content:center;width:0;opacity:0;overflow:hidden;margin-right:0;transition:opacity .15s,width .22s var(--nav-ease),margin .22s var(--nav-ease)}
 html[data-ui="violet"] .vt-seg-ic svg,html[data-ui="violet"] .vt-seg-ic > span{width:15px;height:15px;display:block;line-height:15px}
 html[data-ui="violet"] .vt-seg-btn.on{background:var(--vt-on);color:var(--vt-ink)}
@@ -4567,7 +4564,7 @@ html[data-ui="violet"] .vt-card-ph .vt-empty{position:absolute;inset:0;display:g
 html[data-ui="violet"] .vt-card-ph .vt-empty svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.5}
 /* низ карточки: прозрачный градиент в цвет темы, без размытия */
 html[data-ui="violet"] .vt-card-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:4px;padding:22px 10px 9px 11px}
-html[data-ui="violet"] .vt-card-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--accent-soft) 36%,var(--vt-on) 100%);opacity:.9}
+html[data-ui="violet"] .vt-card-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--accent-soft) 45%,var(--vt-on) 100%);opacity:.52}
 html[data-ui="violet"] .vt-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
 html[data-ui="violet"] .vt-card-name{min-width:0;font-size:13px;font-weight:700;color:var(--vt-t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.35)}
 html[data-ui="violet"] .vt-card-tag{flex:none;font-size:12px;font-weight:650;color:var(--vt-t2);white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.35)}
@@ -4603,7 +4600,7 @@ html[data-ui="violet"] .vt-dock-badge.show{display:inline-flex}
 html[data-ui="violet"] body.vt-sheet-open .vt-dock{opacity:0;pointer-events:none;transform:translate(-50%,120%)}
 
 /* ── остальные экраны в единой гамме темы ── */
-html[data-ui="violet"] .topbar{background:transparent;border-bottom:0;padding:calc(var(--st) + var(--tg-top) + var(--top-pad) + 18px) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+html[data-ui="violet"] .topbar{background:transparent;border-bottom:0;padding:calc(var(--st) + var(--tg-top) + var(--top-pad) + 6px) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 html[data-ui="violet"] .topbar-title{flex:1;justify-content:center;text-align:center;color:var(--vt-t1);font-size:29px;font-weight:800;letter-spacing:-.035em}
 html[data-ui="violet"] .topbar-sub{color:var(--vt-t2)}
 html[data-ui="violet"] .topbar .brand-wordmark{display:none}
@@ -4711,9 +4708,15 @@ html[data-ui="violet"] .method-chip,html[data-ui="violet"] .district-chip{backgr
 html[data-ui="violet"] .method-chip.active,html[data-ui="violet"] .district-chip.active{background:var(--vt-on);border-color:transparent;color:var(--vt-ink)}
 html[data-ui="violet"] .district-chip small{background:var(--fill-2);color:var(--vt-t2)}
 html[data-ui="violet"] .district-chip.active small{background:rgba(0,0,0,.14);color:var(--vt-ink)}
-html[data-ui="violet"] .pickup-info{background:var(--vt-card-2)!important;border:1px solid var(--vt-line);border-radius:20px;color:var(--vt-t1)}
-html[data-ui="violet"] .pickup-info p{color:var(--vt-t1)}
-html[data-ui="violet"] .pickup-info small{color:var(--vt-t2)}
+html[data-ui="violet"] .pickup-info{background:var(--vt-card-2)!important;border:1px solid var(--vt-line);border-radius:16px;color:var(--vt-t1);padding:12px 14px;margin-bottom:14px}
+html[data-ui="violet"] .pickup-info p{color:var(--vt-t1);margin:0 0 10px}
+html[data-ui="violet"] .pickup-info p:last-of-type{margin-bottom:0}
+html[data-ui="violet"] .pickup-info small{display:none}
+html[data-ui="violet"] #payRow .pay-card{height:150px}
+html[data-ui="violet"] .pay-model{height:96px}
+html[data-ui="violet"] .pay-caption{padding:12px 15px;align-items:center}
+html[data-ui="violet"] .pay-caption strong{font-size:15px;line-height:1.15}
+html[data-ui="violet"] .pay-caption small{display:none}
 html[data-ui="violet"] .pickup-maps a{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);border-radius:14px}
 html[data-ui="violet"] .receipt-clock{background:var(--vt-card-2);border:1px solid var(--vt-line);border-radius:20px}
 html[data-ui="violet"] .receipt-days button{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t2);border-radius:14px}
@@ -4733,6 +4736,117 @@ html[data-ui="violet"] #payRow .pay-card.active{border-color:var(--vt-on)}
 html[data-ui="violet"] .pay-card.active .pay-check{background:var(--vt-on);color:var(--vt-ink);border-color:transparent}
 html[data-ui="violet"] .pay-check{border-color:var(--vt-line-2)}
 html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
+
+/* короткие переходы появления (срабатывают один раз, без бесконечных циклов) */
+@keyframes vtPane{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes vtCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes vtAddPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+html[data-ui="violet"] .vt-home:not([hidden]),html[data-ui="violet"] .vt-catalog:not([hidden]){animation:vtPane .22s ease both}
+html[data-ui="violet"] .vt-card{animation:vtCardIn .26s ease both}
+html[data-ui="violet"] .vt-card:nth-child(2n){animation-delay:.03s}
+html[data-ui="violet"] .vt-card:nth-child(3n){animation-delay:.06s}
+html[data-ui="violet"] .cart-product,html[data-ui="violet"] .order-card{animation:vtCardIn .24s ease both}
+html[data-ui="violet"] .vt-card-add.in{animation:vtAddPop .3s cubic-bezier(.34,1.56,.64,1)}
+html[data-ui="violet"] .vt-search{transition:border-color .2s ease,background .2s ease}
+html[data-ui="violet"] .checkout-btn,html[data-ui="violet"] .chk-submit,html[data-ui="violet"] .sheet-buy,html[data-ui="violet"] .empty-btn{transition:transform .18s var(--nav-ease),background .2s ease,color .2s ease}
+html[data-ui="violet"] .vt-orders-bar{transition:transform .2s var(--nav-ease),background .2s ease}
+html[data-ui="violet"] .vt-feed-card{transition:transform .18s var(--nav-ease),background .2s ease}
+html[data-ui="violet"] .vt-card-bar .vt-card-add{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+
+/* ══════════════════════════════════════════════════════════════
+   VIOLET TEST — те же экраны и логика Violet, но без AI-слоя:
+   ENERGY 1 / RHYTHM 1 / MOTION 1. Без градиентов, неона, свечения,
+   анимаций, «пилюль» и декоративных стрелок. Заголовки — Georgia
+   (редакционный характер), текст — системный шрифт. Палитра —
+   фон и текст темы, акцент только в виде инверсии (текст на фоне).
+   ══════════════════════════════════════════════════════════════ */
+html[data-vt="test"]{
+  --vt-card:var(--surface);--vt-card-2:var(--surface-2);--vt-card-3:var(--surface-3);
+  --vt-on:var(--text);--vt-on2:var(--text-2);--vt-ink:var(--bg);--vt-ico:var(--surface-2);
+}
+html[data-vt="test"] *,html[data-vt="test"] *::before,html[data-vt="test"] *::after{animation:none!important;transition:none!important;box-shadow:none!important}
+html[data-vt="test"] body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+html[data-vt="test"] .screen{background:var(--bg)!important;background-image:none!important}
+html[data-vt="test"] .vt-title,html[data-vt="test"] .vt-cathead h1,html[data-vt="test"] .topbar-title,html[data-vt="test"] #sheet .sheet-title-block h3,html[data-vt="test"] #chkSheet h3,html[data-vt="test"] .empty h3,html[data-vt="test"] .vt-empty-state b{
+  font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;
+}
+/* главная */
+html[data-vt="test"] .vt-head{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 22px)}
+html[data-vt="test"] .vt-title{text-align:left;font-size:38px;line-height:1.04;margin:0 0 6px}
+html[data-vt="test"] .vt-greet{text-align:left;margin:0 0 22px;font-size:13.5px}
+html[data-vt="test"] .vt-feed{gap:0;padding:0 16px 8px}
+html[data-vt="test"] .vt-feed-card{background:transparent;border:0;border-bottom:1px solid var(--hairline);border-radius:0;padding:14px 0;gap:12px}
+html[data-vt="test"] .vt-feed-card.tap:active{background:transparent;transform:none;opacity:.7}
+html[data-vt="test"] .vt-feed-ic{width:30px;height:30px;border-radius:6px;background:var(--surface-2);color:var(--text-2)}
+html[data-vt="test"] .vt-feed-ic svg{width:16px;height:16px;stroke-width:1.5}
+html[data-vt="test"] .vt-feed-txt b{font-weight:600;letter-spacing:0}
+html[data-vt="test"] .vt-feed-count{background:transparent;color:var(--text-3);border-radius:0;min-width:auto;padding:0;font-weight:600}
+html[data-vt="test"] .vt-stack:not(.open){padding-bottom:0}
+html[data-vt="test"] .vt-stack:not(.open) .vt-stack-front::before,html[data-vt="test"] .vt-stack:not(.open) .vt-stack-front::after{display:none}
+html[data-vt="test"] .vt-stack-more{gap:0}
+html[data-vt="test"] .vt-stack:not(.open) .vt-stack-front:active .vt-feed-card{transform:none;opacity:.7}
+/* каталог */
+html[data-vt="test"] .vt-cathead{position:static;background:transparent;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 20px) 16px 8px}
+html[data-vt="test"] .vt-cathead h1{text-align:left;font-size:34px}
+html[data-vt="test"] .vt-avatar,html[data-vt="test"] .vt-ibtn{border-radius:8px;background:transparent;border:1px solid var(--hairline)}
+html[data-vt="test"] .vt-search{border-radius:8px;background:transparent;border-color:var(--hairline);margin:10px 16px 12px}
+html[data-vt="test"] .vt-seg-wrap{border:0;border-bottom:1px solid var(--hairline);border-radius:0;padding:0;margin:0 16px 14px;overflow-x:auto}
+html[data-vt="test"] .vt-seg{gap:20px;padding:0;overflow:visible}
+html[data-vt="test"] .vt-seg-btn{border-radius:0;height:42px;padding:0;background:transparent;color:var(--text-3);font-weight:500}
+html[data-vt="test"] .vt-seg-btn.on{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
+html[data-vt="test"] .vt-seg-btn:active{transform:none;opacity:.65}
+html[data-vt="test"] .vt-card{aspect-ratio:auto;border-radius:10px;background:var(--surface);border:1px solid var(--hairline);overflow:hidden}
+html[data-vt="test"] .vt-card:active{transform:none;opacity:.82}
+html[data-vt="test"] .vt-card-ph{position:relative;inset:auto;aspect-ratio:1/1;background:var(--surface-2)}
+html[data-vt="test"] .vt-card-ph img{transition:none}
+html[data-vt="test"] .vt-card:active .vt-card-ph img{transform:none}
+html[data-vt="test"] .vt-card-bar{position:relative;padding:10px 11px 11px;gap:3px}
+html[data-vt="test"] .vt-card-bar::before{display:none!important}
+html[data-vt="test"] .vt-card-name,html[data-vt="test"] .vt-card-tag,html[data-vt="test"] .vt-card-price{text-shadow:none}
+html[data-vt="test"] .vt-card-name{font-weight:600}
+html[data-vt="test"] .vt-card-tag{color:var(--text-3);font-weight:500}
+html[data-vt="test"] .vt-card-price{font-weight:600}
+html[data-vt="test"] .vt-card-add{width:26px;height:26px;border-radius:6px;background:var(--surface-2);color:var(--text);border:1px solid var(--hairline)}
+html[data-vt="test"] .vt-card-add:active{transform:none;opacity:.6}
+html[data-vt="test"] .vt-card-new{background:var(--surface-2);color:var(--text-2);border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+/* нижняя панель: плоская, без градиента и прыжков */
+html[data-vt="test"] .vt-dock-in{background:var(--surface);border-top:1px solid var(--hairline);border-radius:0;justify-content:space-around;padding:0 16px env(safe-area-inset-bottom);gap:0}
+html[data-vt="test"] .vt-dock-btn{width:44px;height:40px;border-radius:8px;background:transparent;color:var(--text-3)}
+html[data-vt="test"] .vt-dock-btn:active{transform:none;opacity:.6}
+html[data-vt="test"] #vtDock.on-home .vt-dock-btn[data-vt="home"],html[data-vt="test"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"],html[data-vt="test"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"]{background:var(--surface-3);color:var(--text);width:44px}
+html[data-vt="test"] #vtDock.on-home .vt-dock-btn[data-vt="home"] svg,html[data-vt="test"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"] svg,html[data-vt="test"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"] svg{transform:none}
+html[data-vt="test"] .vt-orders-bar{border-radius:0;background:var(--bg);border-top:1px solid var(--hairline);width:100%;max-width:none;padding:0 16px 14px;margin-bottom:0;font-weight:600;font-size:14px}
+html[data-vt="test"] .vt-ob-r{color:var(--text-2)}
+html[data-vt="test"] .vt-ob-r svg{display:none}
+html[data-vt="test"] .vt-dock-badge{border-radius:4px;background:var(--surface-3);color:var(--text);box-shadow:none}
+/* остальные экраны */
+html[data-vt="test"] .topbar{padding-top:calc(var(--st) + var(--tg-top) + var(--top-pad) + 10px)}
+html[data-vt="test"] .topbar-title{font-size:30px;letter-spacing:0}
+html[data-vt="test"] .glass{background:var(--surface)!important;border:1px solid var(--hairline)!important;border-radius:10px!important;box-shadow:none!important}
+html[data-vt="test"] .cart-product,html[data-vt="test"] .summary,html[data-vt="test"] .free-ship-bar,html[data-vt="test"] .order-card,html[data-vt="test"] .stat-box{border-radius:10px!important}
+html[data-vt="test"] .cart-product .qty-mini{border-radius:8px}
+html[data-vt="test"] .cart-product .qty-mini button{border-radius:6px}
+html[data-vt="test"] .checkout-btn,html[data-vt="test"] .chk-submit,html[data-vt="test"] #sheet .sheet-buy,html[data-vt="test"] .empty-btn,html[data-vt="test"] .success-btn{border-radius:8px!important;background:var(--text)!important;color:var(--bg)!important;box-shadow:none!important}
+html[data-vt="test"] .checkout-btn svg{display:none}
+html[data-vt="test"] .checkout-btn:active,html[data-vt="test"] .chk-submit:active,html[data-vt="test"] #sheet .sheet-buy:active{transform:none;opacity:.8}
+html[data-vt="test"] #sheet,html[data-vt="test"] #chkSheet{border-radius:14px 14px 0 0;box-shadow:none;border-top:1px solid var(--hairline-2);background:var(--bg)}
+html[data-vt="test"] #sheet .sheet-media{border-radius:8px;background:var(--surface-2)}
+html[data-vt="test"] #sheet .sheet-close{border-radius:8px;background:var(--surface-2);color:var(--text)}
+html[data-vt="test"] .sheet-block{background:transparent!important;border:0!important;border-bottom:1px solid var(--hairline)!important;border-radius:0!important;padding:14px 0!important}
+html[data-vt="test"] #sheet .sheet-title-block{padding:14px 0 6px!important}
+html[data-vt="test"] #sheet .sheet-price{color:var(--text)!important}
+html[data-vt="test"] #sheet .strength-chip,html[data-vt="test"] .method-chip,html[data-vt="test"] .district-chip,html[data-vt="test"] .chk-input{border-radius:8px;background:transparent;border:1px solid var(--hairline-2);color:var(--text)}
+html[data-vt="test"] #sheet .strength-chip.active,html[data-vt="test"] .method-chip.active,html[data-vt="test"] .district-chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+html[data-vt="test"] .district-chip.active small{background:transparent;color:var(--bg)}
+html[data-vt="test"] .receipt-days button{border-radius:6px}
+html[data-vt="test"] #chkSheet .sum-total,html[data-vt="test"] .pickup-info,html[data-vt="test"] .receipt-clock{border-radius:10px}
+html[data-vt="test"] #payRow .pay-card{border-radius:10px!important;background:var(--surface)!important}
+html[data-vt="test"] .pay-check{border-radius:6px}
+html[data-vt="test"] .pay-card.active .pay-check{background:var(--text);color:var(--bg)}
+html[data-vt="test"] .vt-feed-empty{padding:36px 16px}
+html[data-vt="test"] .brand-wordmark{display:none}
+html[data-vt="test"] .vt-cathead .vt-avatar,html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:start}
+html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:end}
 
 @media (prefers-reduced-motion: reduce){
   html[data-ui="violet"] *,html[data-ui="violet"] *::before,html[data-ui="violet"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -4820,9 +4934,7 @@ html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
           <input type="search" id="vtSearchInput" placeholder="Поиск по каталогу" autocomplete="off" enterkeyhint="search">
         </label>
         <div class="vt-seg-wrap">
-          <button type="button" class="vt-seg-nav prev" id="vtSegPrev" aria-label="Предыдущие категории"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
           <div class="vt-seg" id="vtSeg" role="tablist"></div>
-          <button type="button" class="vt-seg-nav next" id="vtSegNext" aria-label="Следующие категории"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
         <div class="vt-grid" id="vtGrid"></div>
       </div>
@@ -6450,11 +6562,11 @@ function currentSkin() {
 const RX_WORD = { love: 'Love', is: 'Is', ml: 'мл', mg: 'мг' };
 function rxScheme() { return document.documentElement.getAttribute('data-rxscheme') === 'dark' ? 'dark' : 'light'; }
 function currentUi() {
-  if (settings.ui === 'new' || settings.ui === 'liquid' || settings.ui === 'violet') return settings.ui;
+  if (settings.ui === 'new' || settings.ui === 'liquid' || settings.ui === 'violet' || settings.ui === 'violet-test') return settings.ui;
   return 'classic';
 }
 function isRxUi() { const u = currentUi(); return u === 'new' || u === 'liquid'; }
-function isVtUi() { return currentUi() === 'violet'; }
+function isVtUi() { const u = currentUi(); return u === 'violet' || u === 'violet-test'; }
 function rxApplyScheme() {
   try {
     const tg = (window.Telegram && Telegram.WebApp && Telegram.WebApp.themeParams) || {};
@@ -6470,16 +6582,20 @@ function rxApplyScheme() {
 }
 function applyUi() {
   const ui = currentUi();
-  document.documentElement.setAttribute('data-ui', ui);
+  const vtTest = ui === 'violet-test';
+  /* Violet Test использует тот же экран и ту же логику Violet, но со своим оформлением */
+  document.documentElement.setAttribute('data-ui', vtTest ? 'violet' : ui);
+  if (vtTest) document.documentElement.setAttribute('data-vt', 'test');
+  else document.documentElement.removeAttribute('data-vt');
   if (isRxUi()) rxApplyScheme();
   else document.documentElement.removeAttribute('data-rxscheme');
-  if (ui !== 'violet') { try { hvResetDom(); } catch (e) {} }
+  if (!isVtUi()) { try { hvResetDom(); } catch (e) {} }
   if (isRxUi()) {
     const active = document.querySelector('.screen.active');
     if (!active || active.id === 'screen-home' || active.id === 'screen-catalog') rxActivate();
     else rxRender();
   }
-  if (ui === 'violet') {
+  if (isVtUi()) {
     hvEnsureMounted();
     const scr = document.getElementById('screen-violet');
     if (!scr || !scr.classList.contains('active')) {
@@ -7167,7 +7283,7 @@ function updateCartUI() {
   const uiNow = currentUi();
   const badge = document.getElementById('navCartCount');
   if (badge) {
-    if (!isRxUi() && uiNow !== 'violet' && count > 0) { badge.style.display = 'flex'; badge.textContent = count; }
+    if (!isRxUi() && !isVtUi() && count > 0) { badge.style.display = 'flex'; badge.textContent = count; }
     else badge.style.display = 'none';
   }
   const rt = document.getElementById('rxTabCartCount');
@@ -8275,7 +8391,7 @@ function receiptSelection() {
   const date=day.getUTCFullYear()+'-'+receiptPad(day.getUTCMonth()+1)+'-'+receiptPad(day.getUTCDate());
   const time=receiptPad(receiptHour)+':'+receiptPad(receiptMinute);
   const withinHours = receiptHour >= 10 && (receiptHour < 20 || (receiptHour === 20 && receiptMinute === 0));
-  return {valid:day.getTime()>now.getTime() && withinHours,mode:'scheduled',label:receiptPad(day.getUTCDate())+'.'+receiptPad(day.getUTCMonth()+1)+'.'+day.getUTCFullYear()+', '+time,at:date+'T'+time+':00+05:00',timeZone:receiptZone};
+  return {valid:day.getTime()>now.getTime() && withinHours,mode:'scheduled',label:time,at:date+'T'+time+':00+05:00',timeZone:receiptZone};
 }
 function receiptTimeValid(){return receiptSelection().valid;}
 function paintReceiptClock() {
@@ -8570,9 +8686,19 @@ function statusChip(st) {
 }
 function openMyOrders() {
   haptic('light');
+  const cur = document.querySelector('.screen.active');
+  const origin = cur ? cur.id.replace(/^screen-/, '') : 'home';
   renderMyOrders();
   goto('myorders');
-  pushLayer('myorders', () => goto('profile'));
+  pushLayer('myorders', () => {
+    if (origin === 'violet' || origin === 'home') {
+      if (isVtUi()) hvActivate('home'); else goto('home');
+    } else if (origin && origin !== 'myorders') {
+      goto(origin);
+    } else {
+      goto('home');
+    }
+  });
 }
 function renderMyOrders() {
   const wrap = document.getElementById('myOrdersList');
@@ -10635,12 +10761,6 @@ function hvBind() {
       if (p) { try { haptic('light'); } catch (err) {} openSheet(p); }
     }
   });
-  const seg = document.getElementById('vtSeg');
-  if (seg) seg.addEventListener('scroll', hvSegArrows);
-  const prev = document.getElementById('vtSegPrev');
-  const next = document.getElementById('vtSegNext');
-  if (prev) prev.addEventListener('click', () => hvSegScroll(-1));
-  if (next) next.addEventListener('click', () => hvSegScroll(1));
   const si = document.getElementById('vtSearchInput');
   if (si) si.addEventListener('input', () => { hvSearch = si.value; hvRenderCatalog(); });
   const profs = [document.getElementById('vtProfileBtn'), document.getElementById('vtProfileBtn2')];
@@ -10680,21 +10800,6 @@ function hvBind() {
       try { renderCart(); } catch (err) {}
     }
   });
-}
-
-function hvSegArrows() {
-  const seg = document.getElementById('vtSeg');
-  if (!seg) return;
-  const prev = document.getElementById('vtSegPrev');
-  const next = document.getElementById('vtSegNext');
-  if (prev) prev.disabled = seg.scrollLeft <= 2;
-  if (next) next.disabled = seg.scrollLeft + seg.clientWidth >= seg.scrollWidth - 2;
-}
-function hvSegScroll(dir) {
-  const seg = document.getElementById('vtSeg');
-  if (!seg) return;
-  try { seg.scrollBy({ left: dir * Math.max(120, seg.clientWidth * .7), behavior: 'smooth' }); } catch (e) {}
-  setTimeout(hvSegArrows, 320);
 }
 
 /* ── активация экрана ── */
@@ -10871,8 +10976,6 @@ function hvRenderCatalog() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  try { hvSegArrows(); } catch (e) {}
-
   const term = String(hvSearch || '').trim();
   let list = products.filter(p => !p.hidden);
   if (hvCat) list = list.filter(p => p.cat === hvCat);
