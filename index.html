@@ -4470,253 +4470,240 @@ html[data-ui="liquid"] .chk-input,html[data-ui="liquid"] .input{border-radius:14
    ══════════════════════════════════════════════════════════════ */
 html[data-ui="violet"]{
   color-scheme:dark;
-  --vt-bg:#1b1b1b;--vt-card:#383152;--vt-bar:#514088;
-  --vt-on:#e8def8;--vt-on2:#c3b2f0;--vt-t1:#ffffff;--vt-t2:#cfc8e2;
-  --vt-line:rgba(255,255,255,.09);--vt-ico:rgba(130,100,214,.26);
-  --bg:var(--vt-bg);--bg-soft:#141414;--surface:var(--vt-card);--surface-2:#332d4c;--surface-3:#443a63;--surface-4:#514784;
-  --text:var(--vt-t1);--text-2:var(--vt-t2);--text-3:#a49cbc;--text-on:#ffffff;
-  --hairline:var(--vt-line);--hairline-2:rgba(255,255,255,.18);--fill:rgba(255,255,255,.09);--fill-2:rgba(255,255,255,.14);--fill-3:rgba(255,255,255,.2);
-  --accent:#b79cf5;--accent-2:#8c6fd8;--on-accent:#1c1433;--accent-soft:rgba(183,156,245,.18);
-  --blur-bg:rgba(27,27,27,.94);--blur-nav:rgba(81,64,136,.92);
-  --shadow-1:none;--shadow-2:0 18px 44px -22px rgba(0,0,0,.8);--shadow-3:0 24px 60px -24px rgba(0,0,0,.9);
-  --ov-bg:rgba(8,6,14,.55);--grad:linear-gradient(180deg,#e8def8,#d9caf6);--grad-soft:rgba(183,156,245,.18);
-  --glass-bg:#383152;--glass-brd:var(--vt-line);
-  --blue:#b79cf5;--green:#5fd394;--red:#ff7a7a;--amber:#f0b429;--pink:var(--red);--emerald:var(--green);
+  /* палитра берётся из выбранной темы и скина — меняется вместе с ними */
+  --vt-bg:var(--bg);--vt-bg-2:var(--bg-soft);
+  --vt-card:var(--surface);--vt-card-2:var(--surface-2);--vt-card-3:var(--surface-3);--vt-bar:var(--surface-4);
+  --vt-on:var(--accent);--vt-on2:var(--accent-2);--vt-ink:var(--on-accent);
+  --vt-t1:var(--text);--vt-t2:var(--text-2);--vt-t3:var(--text-3);
+  --vt-line:var(--hairline);--vt-line-2:var(--hairline-2);--vt-ico:var(--accent-soft);
 }
-html[data-ui="violet"] body{background:var(--vt-bg);color:var(--vt-t1);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,Roboto,sans-serif;position:static;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+html[data-ui="violet"] body{background:var(--vt-bg);color:var(--vt-t1);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,Roboto,sans-serif}
 html[data-ui="violet"] body.vt-sheet-open{overflow:hidden}
 html[data-ui="violet"] .app{background:var(--vt-bg);max-width:480px;margin:0 auto;color:var(--vt-t1)}
 html[data-ui="violet"] .bg-glow{display:none}
-html[data-ui="violet"] .screens{max-width:480px;padding:0 0 calc(104px + env(safe-area-inset-bottom))}
-html[data-ui="violet"] .screen{min-height:100dvh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+html[data-ui="violet"] .screens{max-width:480px;padding:0 0 calc(96px + env(safe-area-inset-bottom))}
+html[data-ui="violet"] .screen{min-height:100dvh;padding-bottom:0;background-color:var(--vt-bg);background-image:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 190px,var(--bg) 430px);background-repeat:no-repeat}
 html[data-ui="violet"] #screen-home,html[data-ui="violet"] #screen-catalog{display:none!important}
 html[data-ui="violet"] #navStage{display:none}
 
 /* каркас экрана violet */
-html[data-ui="violet"] #screen-violet{position:relative;overflow:clip}
+html[data-ui="violet"] #screen-violet{position:relative;overflow:visible}
 html[data-ui="violet"] #screen-violet.active{display:block;animation:vtIn .22s ease-out}
 @keyframes vtIn{from{opacity:0}to{opacity:1}}
 html[data-ui="violet"] .vt-home[hidden],html[data-ui="violet"] .vt-catalog[hidden]{display:none!important}
 html[data-ui="violet"] .vt-home:not([hidden]),html[data-ui="violet"] .vt-catalog:not([hidden]){display:block}
 
 /* ── главная ── */
-html[data-ui="violet"] .vt-head{padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 0;background:linear-gradient(180deg,#2b2539 0%,#262132 40%,#1b1b1b 100%)}
-html[data-ui="violet"] .vt-toprow{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;min-height:40px}
-html[data-ui="violet"] .vt-toprow .vt-ibtn{justify-self:end}
-html[data-ui="violet"] .vt-toprow .vt-avatar{justify-self:start}
-html[data-ui="violet"] .vt-logo{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:0;margin:0 auto;color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
-html[data-ui="violet"] .vt-logo svg{width:24px;height:24px;flex:none;color:#c9b8ff}
-html[data-ui="violet"] .vt-logo i{font-style:normal;color:var(--vt-on2)}
+html[data-ui="violet"] .vt-head{padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 0}
+html[data-ui="violet"] .vt-toprow{display:flex;align-items:center;justify-content:center;min-height:40px}
+html[data-ui="violet"] .vt-mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--vt-line);background:var(--fill);color:var(--vt-on);padding:0;cursor:pointer;transition:transform .18s,background .18s}
+html[data-ui="violet"] .vt-mark:active{transform:scale(.92);background:var(--fill-2)}
+html[data-ui="violet"] .vt-mark svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 html[data-ui="violet"] .vt-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;font-weight:750;font-size:14px;flex:none;padding:0;cursor:pointer;overflow:hidden;transition:transform .18s}
 html[data-ui="violet"] .vt-avatar:active{transform:scale(.92)}
 html[data-ui="violet"] .vt-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 html[data-ui="violet"] .vt-ibtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:0;display:grid;place-items:center;color:#fff;cursor:pointer;flex:none;padding:0;transition:transform .18s,background .18s}
 html[data-ui="violet"] .vt-ibtn:active{transform:scale(.92);background:rgba(255,255,255,.14)}
 html[data-ui="violet"] .vt-ibtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html[data-ui="violet"] .vt-title{text-align:center;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.04em;color:#fff;margin:30px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="violet"] .vt-title{text-align:center;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--vt-t1);margin:22px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-ui="violet"] .vt-greet{text-align:center;color:var(--vt-t2);font-size:13.5px;margin:0 0 22px;min-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-ui="violet"] .vt-feed{display:flex;flex-direction:column;gap:12px;padding:0 16px}
-html[data-ui="violet"] .vt-feed-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:22px;background:linear-gradient(180deg,#3b3457,#342e4e);border:1px solid rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:transform .18s,background .2s}
-html[data-ui="violet"] .vt-feed-card:active{transform:scale(.98)}
-html[data-ui="violet"] .vt-feed-card.ghost{background:rgba(81,64,136,.2);border:1px solid rgba(183,156,245,.26)}
-html[data-ui="violet"] .vt-feed-ic{width:42px;height:42px;border-radius:14px;background:var(--vt-ico);display:grid;place-items:center;flex:none;color:#fff}
-html[data-ui="violet"] .vt-feed-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* лента уведомлений на главной: каждая карточка друг под другом, с иконкой и тапом */
+html[data-ui="violet"] .vt-feed{display:flex;flex-direction:column;gap:10px;padding:0 16px 8px}
+html[data-ui="violet"] .vt-feed-card{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:20px;background:var(--vt-card);border:1px solid var(--vt-line);color:var(--vt-t1);cursor:default;transition:transform .18s,background .2s}
+html[data-ui="violet"] .vt-feed-card.tap{cursor:pointer}
+html[data-ui="violet"] .vt-feed-card.tap:active{transform:scale(.98);background:var(--vt-card-2)}
+html[data-ui="violet"] .vt-feed-ic{width:40px;height:40px;border-radius:13px;background:var(--vt-ico);display:grid;place-items:center;flex:none;color:var(--vt-on)}
+html[data-ui="violet"] .vt-feed-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html[data-ui="violet"] .vt-feed-txt{display:flex;flex-direction:column;min-width:0;flex:1}
-html[data-ui="violet"] .vt-feed-txt b{font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-ui="violet"] .vt-feed-txt span{font-size:12.5px;color:var(--vt-t2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-ui="violet"] .vt-feed-orders{display:flex;flex-direction:column;gap:26px;padding:12px 16px 0}
-html[data-ui="violet"] .vt-feed-orders:empty{display:none}
+html[data-ui="violet"] .vt-feed-txt b{font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui="violet"] .vt-feed-txt span{font-size:13px;color:var(--vt-t2);margin-top:2px;white-space:pre-wrap;word-break:break-word}
+html[data-ui="violet"] .vt-feed-time{font-size:11.5px;color:var(--vt-t3);margin-top:5px}
+html[data-ui="violet"] .vt-feed-empty{padding:40px 16px;text-align:center;color:var(--vt-t2);font-size:14px}
 
 /* ── каталог ── */
-html[data-ui="violet"] .vt-cathead{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 12px;position:sticky;top:0;z-index:12;background:rgba(27,27,27,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html[data-ui="violet"] .vt-cathead h1{font-size:31px;font-weight:800;letter-spacing:-.035em;margin:0;color:#fff;text-align:center;line-height:1.1}
+html[data-ui="violet"] .vt-cathead{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 12px;position:sticky;top:0;z-index:12;background:var(--blur-bg);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html[data-ui="violet"] .vt-cathead h1{font-size:31px;font-weight:800;letter-spacing:-.035em;margin:0;color:var(--vt-t1);text-align:center;line-height:1.1}
 html[data-ui="violet"] .vt-cathead .vt-avatar{justify-self:start}
 html[data-ui="violet"] .vt-cathead .vt-ibtn{justify-self:end}
-html[data-ui="violet"] .vt-search{display:flex;align-items:center;gap:9px;margin:0 16px 12px;height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid var(--vt-line);color:var(--vt-t2)}
+html[data-ui="violet"] .vt-search{display:flex;align-items:center;gap:9px;margin:12px 16px 12px;height:44px;padding:0 14px;border-radius:22px;background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t2)}
 html[data-ui="violet"] .vt-search[hidden]{display:none!important}
-html[data-ui="violet"] .vt-search:focus-within{border-color:rgba(183,156,245,.55)}
+html[data-ui="violet"] .vt-search:focus-within{border-color:var(--vt-on)}
 html[data-ui="violet"] .vt-search svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;flex:none}
-html[data-ui="violet"] .vt-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:14px;-webkit-appearance:none;appearance:none}
+html[data-ui="violet"] .vt-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--vt-t1);font-size:14px;-webkit-appearance:none;appearance:none}
 html[data-ui="violet"] .vt-search input::-webkit-search-cancel-button{display:none}
-html[data-ui="violet"] .vt-search input::placeholder{color:#8d86a3}
-html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:0 16px 14px;border-radius:26px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.02);overflow:hidden}
+html[data-ui="violet"] .vt-search input::placeholder{color:var(--vt-t3)}
+html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:0 16px 14px;border-radius:26px;border:1px solid var(--vt-line-2);background:transparent;overflow:hidden}
 html[data-ui="violet"] .vt-seg-nav{flex:none;width:34px;border:0;background:transparent;color:var(--vt-t2);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .2s,background .2s}
-html[data-ui="violet"] .vt-seg-nav:active{background:rgba(255,255,255,.07)}
+html[data-ui="violet"] .vt-seg-nav:active{background:var(--fill)}
 html[data-ui="violet"] .vt-seg-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[data-ui="violet"] .vt-seg-nav[disabled]{opacity:.25;pointer-events:none}
 html[data-ui="violet"] .vt-seg{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:3px}
 html[data-ui="violet"] .vt-seg::-webkit-scrollbar{display:none}
 html[data-ui="violet"] .vt-seg-btn{flex:none;height:38px;border-radius:19px;padding:0 14px;display:inline-flex;align-items:center;gap:0;font-size:13.5px;font-weight:650;color:var(--vt-t2);background:transparent;border:0;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 html[data-ui="violet"] .vt-seg-btn svg{width:0;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s,width .2s,margin .2s}
-html[data-ui="violet"] .vt-seg-btn.on{background:var(--vt-on);color:#2a2150}
+html[data-ui="violet"] .vt-seg-btn.on{background:var(--vt-on);color:var(--vt-ink)}
 html[data-ui="violet"] .vt-seg-btn.on svg{opacity:1;width:14px;margin-right:6px}
 html[data-ui="violet"] .vt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
-html[data-ui="violet"] .vt-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;border-radius:22px;overflow:hidden;background:var(--vt-card);border:1px solid rgba(255,255,255,.07);box-shadow:0 12px 28px -18px rgba(0,0,0,.75);text-align:left;color:#fff;cursor:pointer;transition:transform .18s ease}
+html[data-ui="violet"] .vt-card{position:relative;display:block;width:100%;min-width:0;padding:0;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--vt-card-2);border:0;box-shadow:0 12px 28px -18px rgba(0,0,0,.55);text-align:left;color:var(--vt-t1);cursor:pointer;transition:transform .18s ease}
 html[data-ui="violet"] .vt-card:active{transform:scale(.97)}
-html[data-ui="violet"] .vt-card-ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#463d5c}
-html[data-ui="violet"] .vt-card-ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s ease}
+html[data-ui="violet"] .vt-card-ph{position:absolute;inset:0;overflow:hidden;background:var(--vt-card-3)}
+html[data-ui="violet"] .vt-card-ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s ease,transform .4s ease}
 html[data-ui="violet"] .vt-card-ph img.loaded{opacity:1}
+html[data-ui="violet"] .vt-card:active .vt-card-ph img{transform:scale(1.03)}
 html[data-ui="violet"] .vt-card-ph img.error{visibility:hidden}
-html[data-ui="violet"] .vt-card-ph .vt-empty{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.32)}
-html[data-ui="violet"] .vt-card-ph .vt-empty svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.5}
-html[data-ui="violet"] .vt-card-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(180deg,rgba(20,14,28,0),rgba(20,14,28,.78));pointer-events:none}
-html[data-ui="violet"] .vt-card-name{position:absolute;left:12px;right:54px;bottom:9px;z-index:2;font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-html[data-ui="violet"] .vt-card-tag{position:absolute;right:11px;bottom:9px;z-index:2;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55);white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
-html[data-ui="violet"] .vt-card-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:46px;padding:0 9px 0 12px;background:var(--vt-bar)}
-html[data-ui="violet"] .vt-card-price{font-size:16.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
-html[data-ui="violet"] .vt-card-add{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);color:#fff;flex:none;font-size:13px;font-weight:800}
-html[data-ui="violet"] .vt-card-add svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
-html[data-ui="violet"] .vt-card-add.in{background:var(--vt-on);color:#2a2150}
-html[data-ui="violet"] .vt-card.out .vt-card-bar{background:#3a3550}
-html[data-ui="violet"] .vt-card.out .vt-card-add{opacity:.35}
-html[data-ui="violet"] .vt-card-new{position:absolute;top:10px;left:10px;z-index:2;height:22px;padding:0 8px;border-radius:11px;background:rgba(20,14,28,.64);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-ui="violet"] .vt-card-ph .vt-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--vt-t3)}
+html[data-ui="violet"] .vt-card-ph .vt-empty svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.5}
+/* низ карточки: прозрачный градиент в цвет темы + размытие под ним */
+html[data-ui="violet"] .vt-card-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:5px;padding:34px 11px 10px 12px}
+html[data-ui="violet"] .vt-card-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--accent-soft) 34%,var(--vt-on) 100%);opacity:.92;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+html[data-ui="violet"] .vt-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+html[data-ui="violet"] .vt-card-name{min-width:0;font-size:13px;font-weight:700;color:var(--vt-t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+html[data-ui="violet"] .vt-card-tag{flex:none;font-size:12px;font-weight:650;color:var(--vt-t2);white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+html[data-ui="violet"] .vt-card-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-ui="violet"] .vt-card-price{font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--vt-t1);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+html[data-ui="violet"] .vt-card-add{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--vt-on);color:var(--vt-ink);flex:none;font-size:13px;font-weight:800;box-shadow:0 6px 16px -8px rgba(0,0,0,.55);transition:transform .16s}
+html[data-ui="violet"] .vt-card-add:active{transform:scale(.9)}
+html[data-ui="violet"] .vt-card-add svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+html[data-ui="violet"] .vt-card.out .vt-card-add{opacity:.4}
+html[data-ui="violet"] .vt-card-new{position:absolute;top:10px;left:10px;z-index:3;height:22px;padding:0 8px;border-radius:11px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html[data-ui="violet"] .vt-empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--vt-t2)}
 html[data-ui="violet"] .vt-empty-state b{display:block;color:#fff;font-size:18px;margin-bottom:6px}
 
 /* ── док: главная / каталог / корзина + полоса «Мои заказы» на главной ── */
-html[data-ui="violet"] .vt-dock{display:flex;flex-direction:column;align-items:center;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,480px);z-index:40;padding:0 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none;transition:opacity .22s,transform .3s var(--nav-ease)}
-html[data-ui="violet"] .vt-orders-bar{display:none;pointer-events:auto;position:relative;z-index:1;width:100%;max-width:344px;height:50px;margin-bottom:-16px;padding:0 16px 14px;border:0;border-radius:22px 22px 0 0;background:#383152;color:#fff;font-size:15px;font-weight:700;align-items:center;justify-content:space-between;cursor:pointer;transition:transform .2s}
+html[data-ui="violet"] .vt-dock{display:flex;flex-direction:column;align-items:center;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,480px);z-index:40;padding:0;pointer-events:none;transition:opacity .22s,transform .3s var(--nav-ease)}
+html[data-ui="violet"] .vt-orders-bar{display:none;pointer-events:auto;position:relative;z-index:1;width:calc(100% - 32px);max-width:448px;height:50px;margin-bottom:-14px;padding:0 18px 14px;border:0;border-radius:22px 22px 0 0;background:var(--vt-card);color:var(--vt-t1);font-size:15px;font-weight:700;align-items:center;justify-content:space-between;cursor:pointer;transition:transform .2s}
 html[data-ui="violet"] #vtDock.on-home .vt-orders-bar{display:flex}
-html[data-ui="violet"] #vtDock:not(.on-home):not(.on-cat):not(.on-cart) .vt-dock-in{justify-content:center}
-html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="home"]{background:rgba(255,255,255,.12);color:#fff}
-html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"]{background:var(--vt-on);color:#3a2a7e}
-html[data-ui="violet"] #vtDock:not(.on-home):not(.on-cat):not(.on-cart) .vt-dock-btn{background:rgba(255,255,255,.12);color:#fff}
+html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"],html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"],html[data-ui="violet"] #vtDock.on-home .vt-dock-btn[data-vt="home"]{background:var(--vt-on);color:var(--vt-ink);width:74px}
 html[data-ui="violet"] .vt-orders-bar:active{transform:scale(.985)}
-html[data-ui="violet"] .vt-ob-r{display:inline-flex;align-items:center;gap:4px;color:#e8def8;font-weight:750}
+html[data-ui="violet"] .vt-ob-r{display:inline-flex;align-items:center;gap:4px;color:var(--vt-on);font-weight:750}
 html[data-ui="violet"] .vt-ob-r svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-html[data-ui="violet"] .vt-dock-in{pointer-events:auto;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:344px;height:66px;padding:0 12px;border-radius:24px 24px 4px 4px;background:linear-gradient(180deg,#56438f,#4b3b80);box-shadow:0 -12px 32px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
-html[data-ui="violet"] .vt-dock-btn{width:74px;height:44px;flex:none;border-radius:22px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--vt-on);color:#3a2a7e;position:relative;padding:0;transition:transform .22s var(--nav-ease),background .2s,color .2s,width .26s var(--nav-ease)}
+html[data-ui="violet"] .vt-dock-in{pointer-events:auto;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:calc(68px + env(safe-area-inset-bottom));padding:0 12px env(safe-area-inset-bottom);border-radius:24px 24px 0 0;background:linear-gradient(180deg,var(--vt-card-3),var(--vt-card-2));box-shadow:0 -12px 32px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-ui="violet"] .vt-dock-btn{width:74px;height:44px;flex:none;border-radius:22px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--fill-2);color:var(--vt-t1);position:relative;padding:0;transition:transform .22s var(--nav-ease),background .2s,color .2s,width .26s var(--nav-ease)}
 html[data-ui="violet"] .vt-dock-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 html[data-ui="violet"] .vt-dock-btn:active{transform:scale(.93)}
-html[data-ui="violet"] .vt-dock-btn.mid{width:56px;background:rgba(255,255,255,.12);color:#fff}
-html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn.mid{background:var(--vt-on);color:#3a2a7e;width:74px}
-html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn[data-vt="home"]{background:rgba(255,255,255,.12);color:#fff}
-html[data-ui="violet"] #vtDock.on-home .vt-dock-btn[data-vt="cart"]{width:74px}
-html[data-ui="violet"] .vt-dock-badge{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#1f1830;color:#fff;font-size:10.5px;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 0 2px #514088;font-variant-numeric:tabular-nums}
+html[data-ui="violet"] .vt-dock-badge{position:absolute;top:-5px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--vt-on);color:var(--vt-ink);font-size:10.5px;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--vt-card-2);font-variant-numeric:tabular-nums}
 html[data-ui="violet"] .vt-dock-badge.show{display:inline-flex}
 html[data-ui="violet"] body.vt-sheet-open .vt-dock{opacity:0;pointer-events:none;transform:translate(-50%,120%)}
 
-/* стопка карточек заказов на главной */
-html[data-ui="violet"] .vt-feed-orders{display:flex;flex-direction:column;gap:14px;padding:12px 16px 0}
-html[data-ui="violet"] .vt-order-stack{position:relative;padding-bottom:26px;min-height:84px}
-html[data-ui="violet"] .vt-order-stack .vt-feed-card{position:relative;z-index:2}
-html[data-ui="violet"] .vt-order-stack .vt-feed-card.back{position:absolute;z-index:1;left:16px;right:0;top:36px;opacity:.9;pointer-events:none;transform:rotate(1.5deg)}
-html[data-ui="violet"] .vt-order-stack .vt-feed-card.back .vt-feed-ic{visibility:hidden}
-
-/* ── остальные экраны в тёмной лиловой гамме ── */
-html[data-ui="violet"] .topbar{background:var(--vt-bg);border-bottom:0;padding-top:calc(var(--st) + var(--tg-top) + var(--top-pad) + 14px)}
-html[data-ui="violet"] .topbar-title{color:#fff}
+/* ── остальные экраны в единой гамме темы ── */
+html[data-ui="violet"] .topbar{background:transparent;border-bottom:0;padding:calc(var(--st) + var(--tg-top) + var(--top-pad) + 14px) 16px 12px}
+html[data-ui="violet"] .topbar-title{color:var(--vt-t1);font-weight:800;letter-spacing:-.03em}
 html[data-ui="violet"] .topbar-sub{color:var(--vt-t2)}
-html[data-ui="violet"] .brand-wordmark b{color:#fff!important}
-html[data-ui="violet"] .brand-wordmark b i{color:var(--vt-on2)!important}
-html[data-ui="violet"] .glass{background:linear-gradient(180deg,#3a3355,#332d4c);border:1px solid rgba(255,255,255,.07);box-shadow:none}
-html[data-ui="violet"] .cart-product{border-radius:22px}
-html[data-ui="violet"] .free-ship-bar{background:#302a47;border:1px solid var(--vt-line);border-radius:18px}
-html[data-ui="violet"] .free-ship-track{background:rgba(255,255,255,.1)}
+html[data-ui="violet"] .brand-wordmark b{color:var(--vt-t1)!important}
+html[data-ui="violet"] .brand-wordmark b i{color:var(--vt-on)!important}
+html[data-ui="violet"] .glass{background:var(--vt-card);border:1px solid var(--vt-line);box-shadow:none}
+html[data-ui="violet"] .section{padding:8px 16px 0}
+html[data-ui="violet"] .cart-product{border-radius:22px;padding:14px}
+html[data-ui="violet"] .cart-product-head h4{color:var(--vt-t1)}
+html[data-ui="violet"] .cart-product-head small{color:var(--vt-t2)}
+html[data-ui="violet"] .cart-product .cart-item{border-top-color:var(--vt-line)}
+html[data-ui="violet"] .free-ship-bar{background:var(--vt-card-2);border:1px solid var(--vt-line);border-radius:18px}
+html[data-ui="violet"] .free-ship-bar p{color:var(--vt-t2)}
+html[data-ui="violet"] .free-ship-bar p b{color:var(--vt-t1)}
+html[data-ui="violet"] .free-ship-track{background:var(--fill)}
 html[data-ui="violet"] .free-ship-track i{background:var(--vt-on)}
 html[data-ui="violet"] .summary{border-radius:20px}
-html[data-ui="violet"] .checkout-btn,html[data-ui="violet"] .chk-submit{background:linear-gradient(180deg,#e8def8,#d9caf6)!important;color:#2a2150!important;border-radius:999px;font-weight:700;box-shadow:0 10px 24px -12px rgba(183,156,245,.55)}
+html[data-ui="violet"] .summary .sum-row{color:var(--vt-t2)}
+html[data-ui="violet"] .summary .sum-row span:last-child{color:var(--vt-t1)}
+html[data-ui="violet"] .summary .sum-total span{color:var(--vt-t2)}
+html[data-ui="violet"] .checkout-btn,html[data-ui="violet"] .chk-submit{background:var(--vt-on)!important;color:var(--vt-ink)!important;border-radius:999px;font-weight:750;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
 html[data-ui="violet"] .checkout-btn:active,html[data-ui="violet"] .chk-submit:active{transform:scale(.98)}
-html[data-ui="violet"] .qty-mini button{color:#fff}
-html[data-ui="violet"] .cart-item-price{color:#fff}
+html[data-ui="violet"] .qty-mini button{color:var(--vt-t1)}
+html[data-ui="violet"] .cart-item-price{color:var(--vt-t1)}
 html[data-ui="violet"] .variant-tag{color:var(--vt-on2)}
-html[data-ui="violet"] .empty h3{color:#fff}
+html[data-ui="violet"] .empty h3{color:var(--vt-t1)}
 html[data-ui="violet"] .empty p{color:var(--vt-t2)}
-html[data-ui="violet"] .empty-btn{background:var(--vt-on);color:#2a2150;border-radius:999px}
-html[data-ui="violet"] .avatar-big{background:rgba(183,156,245,.25)}
-html[data-ui="violet"] .avatar-big-inner{background:#443a63;color:#fff}
-html[data-ui="violet"] .profile-head h2{color:#fff}
-html[data-ui="violet"] .cloud-pill{background:rgba(255,255,255,.08);color:var(--vt-t2)}
-html[data-ui="violet"] .stat-box b{color:#fff}
+html[data-ui="violet"] .empty-btn{background:var(--vt-on);color:var(--vt-ink);border-radius:999px}
+html[data-ui="violet"] .avatar-big{background:var(--accent-soft)}
+html[data-ui="violet"] .avatar-big-inner{background:var(--vt-card-3);color:var(--vt-t1)}
+html[data-ui="violet"] .profile-head h2{color:var(--vt-t1)}
+html[data-ui="violet"] .cloud-pill{background:var(--fill);color:var(--vt-t2)}
+html[data-ui="violet"] .stat-box b{color:var(--vt-t1)}
 html[data-ui="violet"] .stat-box span{color:var(--vt-t2)}
 html[data-ui="violet"] .order-card{border-radius:20px}
-html[data-ui="violet"] .order-card b{color:#fff}
-html[data-ui="violet"] .order-total{color:#fff}
-html[data-ui="violet"] .gbtn.glass{background:rgba(255,255,255,.08);border-radius:50%}
-html[data-ui="violet"] .toast{background:#3a3355;border:1px solid rgba(255,255,255,.1)}
-html[data-ui="violet"] .toast p,html[data-ui="violet"] .toast .ic{color:#fff}
-html[data-ui="violet"] .modal-card{background:#332d4c;border:1px solid rgba(255,255,255,.1)}
-html[data-ui="violet"] .modal-card h3{color:#fff}
-html[data-ui="violet"] .m-ok{background:var(--vt-on);color:#2a2150}
-html[data-ui="violet"] .m-cancel{background:rgba(255,255,255,.1);color:#fff;border-color:transparent}
-html[data-ui="violet"] .success-overlay,html[data-ui="violet"] .block-overlay{background:#1b1b1b}
-html[data-ui="violet"] .success-overlay h2,html[data-ui="violet"] .block-overlay b{color:#fff}
+html[data-ui="violet"] .order-card b{color:var(--vt-t1)}
+html[data-ui="violet"] .order-total{color:var(--vt-t1)}
+html[data-ui="violet"] .gbtn.glass{background:var(--fill);border-radius:50%}
+html[data-ui="violet"] .toast{background:var(--vt-card-2);border:1px solid var(--vt-line)}
+html[data-ui="violet"] .toast p,html[data-ui="violet"] .toast .ic{color:var(--vt-t1)}
+html[data-ui="violet"] .modal-card{background:var(--vt-card);border:1px solid var(--vt-line)}
+html[data-ui="violet"] .modal-card h3{color:var(--vt-t1)}
+html[data-ui="violet"] .m-ok{background:var(--vt-on);color:var(--vt-ink)}
+html[data-ui="violet"] .m-cancel{background:var(--fill);color:var(--vt-t1);border-color:transparent}
+html[data-ui="violet"] .success-overlay,html[data-ui="violet"] .block-overlay{background:var(--vt-bg)}
+html[data-ui="violet"] .success-overlay h2,html[data-ui="violet"] .block-overlay b{color:var(--vt-t1)}
 html[data-ui="violet"] .success-overlay p,html[data-ui="violet"] .block-overlay p{color:var(--vt-t2)!important}
-html[data-ui="violet"] .success-btn{background:var(--vt-on);color:#2a2150;border-radius:999px}
+html[data-ui="violet"] .success-btn{background:var(--vt-on);color:var(--vt-ink);border-radius:999px}
 html[data-ui="violet"] .loy-bar i{background:var(--vt-on)}
 
 /* лист товара и оформление */
-html[data-ui="violet"] #overlay.show,html[data-ui="violet"] #chkOverlay.show{background:rgba(8,6,14,.58)}
-html[data-ui="violet"] #sheet,html[data-ui="violet"] #chkSheet{width:min(100vw,480px);max-width:480px;background:#231f33;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:28px 28px 0 0;box-shadow:0 -16px 50px -10px rgba(0,0,0,.72);padding:10px 16px calc(16px + var(--sb));color:#fff}
-html[data-ui="violet"] #chkSheet{background:#252038}
-html[data-ui="violet"] .sheet-handle{background:rgba(255,255,255,.22);margin-bottom:12px}
-html[data-ui="violet"] #sheet .sheet-media{aspect-ratio:4/3;max-height:290px;border-radius:22px;background:#3a3355;border:0}
-html[data-ui="violet"] #sheet .sheet-close{background:rgba(20,14,28,.62);border:0;color:#fff}
-html[data-ui="violet"] .sheet-block{background:#2e2845!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:20px!important;padding:14px 15px!important;box-shadow:none!important}
-html[data-ui="violet"] #sheet .sheet-title-block{background:transparent!important;border:0!important;border-radius:0!important;padding:0 2px 2px!important}
-html[data-ui="violet"] #sheet .sheet-title-block h3{color:#fff;font-size:24px;font-weight:800;letter-spacing:-.03em}
-html[data-ui="violet"] #sheet .sheet-title-block{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-html[data-ui="violet"] #sheet .sheet-title-block h3{flex:1 1 100%;margin:0}
-html[data-ui="violet"] #sheet .sheet-price{margin:0;flex:none}
-html[data-ui="violet"] #sheet .vt-sheet-meta{flex:1 1 auto;font-size:13px;color:#a99fca;line-height:1.3}
-html[data-ui="violet"] #sheet .sheet-price{color:#e8def8!important;font-size:28px;font-weight:800;letter-spacing:-.03em}
+html[data-ui="violet"] #overlay.show,html[data-ui="violet"] #chkOverlay.show{background:rgba(0,0,0,.55)}
+html[data-ui="violet"] #sheet,html[data-ui="violet"] #chkSheet{width:min(100vw,480px);max-width:480px;background:var(--vt-card);border:0;border-top:1px solid var(--vt-line);border-radius:28px 28px 0 0;box-shadow:0 -16px 50px -10px rgba(0,0,0,.5);padding:10px 16px calc(16px + var(--sb));color:var(--vt-t1)}
+html[data-ui="violet"] .sheet-handle{background:var(--fill-3);margin:0 auto 12px;width:40px;height:4px;border-radius:2px}
+html[data-ui="violet"] #sheet .sheet-media{aspect-ratio:4/3;max-height:290px;border-radius:20px;background:var(--vt-card-2);border:0;overflow:hidden}
+html[data-ui="violet"] #sheet .sheet-close{background:rgba(0,0,0,.5);border:0;color:#fff}
+html[data-ui="violet"] .sheet-block{background:var(--vt-card-2)!important;border:1px solid var(--vt-line)!important;border-radius:18px!important;padding:14px 14px!important;box-shadow:none!important}
+html[data-ui="violet"] #sheet .sheet-title-block{display:block!important;background:transparent!important;border:0!important;border-radius:0!important;padding:14px 2px 2px!important}
+html[data-ui="violet"] #sheet .sheet-title-block h3{color:var(--vt-t1);font-size:24px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px;line-height:1.15}
+html[data-ui="violet"] #sheet .sheet-price{display:inline-block;margin:0 10px 0 0;vertical-align:baseline}
+html[data-ui="violet"] #sheet .vt-sheet-meta{display:inline-block;vertical-align:baseline;font-size:13px;color:var(--vt-t3);line-height:1.3}
+html[data-ui="violet"] #sheet .sheet-price{color:var(--vt-on)!important;font-size:28px;font-weight:800;letter-spacing:-.03em}
 html[data-ui="violet"] .sheet .desc{color:var(--vt-t2)}
-html[data-ui="violet"] .variant-label{color:#a99fca}
-html[data-ui="violet"] #sheet .strength-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;height:38px;border-radius:19px;padding:0 15px;font-size:13.5px;font-weight:650;display:inline-flex;align-items:center}
-html[data-ui="violet"] #sheet .strength-chip.active{background:var(--vt-on);color:#2a2150;border-color:transparent}
-html[data-ui="violet"] #sheet .vopt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:12px 8px;padding:4px 2px;margin:0}
+html[data-ui="violet"] .variant-label{color:var(--vt-t3);font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:uppercase}
+html[data-ui="violet"] #sheet .strength-chip{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);height:38px;border-radius:19px;padding:0 15px;font-size:13.5px;font-weight:650;display:inline-flex;align-items:center}
+html[data-ui="violet"] #sheet .strength-chip.active{background:var(--vt-on);color:var(--vt-ink);border-color:transparent}
+html[data-ui="violet"] #sheet .vopt-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:14px 8px;padding:6px 0 2px;margin:0}
 html[data-ui="violet"] #sheet .vopt{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;box-shadow:none}
-html[data-ui="violet"] #sheet .vopt-dot{width:50px!important;height:50px!important;border-radius:50%!important;border:0!important;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-html[data-ui="violet"] #sheet .vopt.on .vopt-dot{box-shadow:0 0 0 3px #2e2845,0 0 0 5px var(--vt-on)}
-html[data-ui="violet"] #sheet .vopt-name{color:#fff;font-size:12.5px;font-weight:600;text-align:center;line-height:1.25}
+html[data-ui="violet"] #sheet .vopt-dot{width:48px!important;height:48px!important;border-radius:50%!important;border:0!important;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-ui="violet"] #sheet .vopt.on .vopt-dot{box-shadow:0 0 0 2px var(--vt-card-2),0 0 0 4px var(--vt-on)}
+html[data-ui="violet"] #sheet .vopt-name{color:var(--vt-t1);font-size:12.5px;font-weight:600;text-align:center;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 html[data-ui="violet"] #sheet .variant-extra{color:var(--vt-t2)}
-html[data-ui="violet"] #sheet .vopt-plus,html[data-ui="violet"] #sheet .vopt-minus{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;margin:0;font-size:16px;line-height:1}
+html[data-ui="violet"] #sheet .vopt-plus,html[data-ui="violet"] #sheet .vopt-minus{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:0;background:var(--fill-2);color:var(--vt-t1);display:flex;align-items:center;justify-content:center;padding:0;margin:0;font-size:16px;line-height:1}
 html[data-ui="violet"] #sheet .vopt-ctl{gap:6px;min-height:28px;justify-content:center}
 html[data-ui="violet"] #sheet .vopt-ctl button svg{margin:0;width:13px;height:13px}
-html[data-ui="violet"] #sheet .vopt.on .vopt-plus{background:var(--vt-on);color:#2a2150}
-html[data-ui="violet"] #sheet .vopt-qty{color:#fff}
-html[data-ui="violet"] #sheet .selflav-row{background:#3a3355;border:1px solid rgba(255,255,255,.08);border-radius:16px;color:#fff}
-html[data-ui="violet"] #sheet .selflav-row .name{color:#fff}
-html[data-ui="violet"] #sheet .selflav-row .qty-mini{background:rgba(255,255,255,.1);border-radius:12px}
-html[data-ui="violet"] #sheet .selflav-row .qty-inp{color:#fff}
+html[data-ui="violet"] #sheet .vopt.on .vopt-plus{background:var(--vt-on);color:var(--vt-ink)}
+html[data-ui="violet"] #sheet .vopt-qty{color:var(--vt-t1)}
+html[data-ui="violet"] #sheet .selflav-row{background:var(--vt-card-3);border:1px solid var(--vt-line);border-radius:14px;color:var(--vt-t1)}
+html[data-ui="violet"] #sheet .selflav-row .name{color:var(--vt-t1)}
+html[data-ui="violet"] #sheet .selflav-row .qty-mini{background:var(--fill);border-radius:12px}
+html[data-ui="violet"] #sheet .selflav-row .qty-inp{color:var(--vt-t1)}
 html[data-ui="violet"] #sheet .selflav-row .rm{color:var(--vt-t2)}
-html[data-ui="violet"] #sheet .multi-hint{color:#a99fca}
-html[data-ui="violet"] #sheet .sheet-bottom-row,html[data-ui="violet"] #chkSheet .sheet-bottom-row{background:#231f33!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0;padding:12px 0 calc(4px + var(--sb))!important;margin:0}
-html[data-ui="violet"] #chkSheet .sheet-bottom-row{background:#252038!important}
-html[data-ui="violet"] #sheet .sheet-buy{background:linear-gradient(180deg,#e8def8,#d9caf6)!important;color:#2a2150!important;border-radius:999px;height:50px;font-weight:750;font-size:16px;box-shadow:0 10px 24px -12px rgba(183,156,245,.55)}
-html[data-ui="violet"] #sheet .sheet-bottom-row .qty-mini{height:50px;border-radius:25px;background:rgba(255,255,255,.09)!important;border:0!important;color:#fff;padding:0 8px}
-html[data-ui="violet"] #sheet .sheet-bottom-row .qty-mini button{color:#fff}
-html[data-ui="violet"] #sheet .sheet-bottom-row .qty-inp{color:#fff;background:transparent;border:0}
-html[data-ui="violet"] #chkSheet h3{color:#fff;font-size:24px;font-weight:800;letter-spacing:-.03em}
-html[data-ui="violet"] .chk-label{color:#c9bfe6;font-size:12px;font-weight:650;letter-spacing:.01em}
-html[data-ui="violet"] .chk-input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#fff;padding:13px 15px;font-size:15px}
-html[data-ui="violet"] .chk-input:focus{border-color:rgba(183,156,245,.65);background:rgba(255,255,255,.1)}
-html[data-ui="violet"] .chk-input::placeholder{color:#8d86a3}
-html[data-ui="violet"] .method-chip,html[data-ui="violet"] .district-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:16px}
-html[data-ui="violet"] .method-chip.active,html[data-ui="violet"] .district-chip.active{background:var(--vt-on);border-color:transparent;color:#2a2150}
-html[data-ui="violet"] .district-chip small{background:rgba(255,255,255,.12);color:var(--vt-t2)}
-html[data-ui="violet"] .district-chip.active small{background:rgba(42,33,80,.14);color:#2a2150}
-html[data-ui="violet"] .pickup-info{background:#2e2845!important;border:1px solid rgba(255,255,255,.08);border-radius:20px;color:#fff}
-html[data-ui="violet"] .pickup-info p{color:#fff}
+html[data-ui="violet"] #sheet .multi-hint{color:var(--vt-t3)}
+html[data-ui="violet"] #sheet .sheet-bottom-row,html[data-ui="violet"] #chkSheet .sheet-bottom-row{background:var(--vt-card)!important;border-top:1px solid var(--vt-line)!important;border-radius:0;padding:12px 0 calc(4px + var(--sb))!important;margin:0}
+html[data-ui="violet"] #sheet .sheet-buy{background:var(--vt-on)!important;color:var(--vt-ink)!important;border-radius:999px;height:50px;font-weight:750;font-size:16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+html[data-ui="violet"] #sheet .sheet-bottom-row .qty-mini{height:50px;border-radius:25px;background:var(--fill)!important;border:0!important;color:var(--vt-t1);padding:0 8px}
+html[data-ui="violet"] #sheet .sheet-bottom-row .qty-mini button{color:var(--vt-t1)}
+html[data-ui="violet"] #sheet .sheet-bottom-row .qty-inp{color:var(--vt-t1);background:transparent;border:0}
+html[data-ui="violet"] #chkSheet h3{color:var(--vt-t1);font-size:24px;font-weight:800;letter-spacing:-.03em}
+html[data-ui="violet"] .chk-label{color:var(--vt-t2);font-size:12px;font-weight:650;letter-spacing:.01em}
+html[data-ui="violet"] .chk-input{background:var(--fill);border:1px solid var(--vt-line);border-radius:16px;color:var(--vt-t1);padding:13px 15px;font-size:15px}
+html[data-ui="violet"] .chk-input:focus{border-color:var(--vt-on);background:var(--fill-2)}
+html[data-ui="violet"] .chk-input::placeholder{color:var(--vt-t3)}
+html[data-ui="violet"] .method-chip,html[data-ui="violet"] .district-chip{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);border-radius:16px}
+html[data-ui="violet"] .method-chip.active,html[data-ui="violet"] .district-chip.active{background:var(--vt-on);border-color:transparent;color:var(--vt-ink)}
+html[data-ui="violet"] .district-chip small{background:var(--fill-2);color:var(--vt-t2)}
+html[data-ui="violet"] .district-chip.active small{background:rgba(0,0,0,.14);color:var(--vt-ink)}
+html[data-ui="violet"] .pickup-info{background:var(--vt-card-2)!important;border:1px solid var(--vt-line);border-radius:20px;color:var(--vt-t1)}
+html[data-ui="violet"] .pickup-info p{color:var(--vt-t1)}
 html[data-ui="violet"] .pickup-info small{color:var(--vt-t2)}
-html[data-ui="violet"] .pickup-maps a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:14px}
-html[data-ui="violet"] .receipt-clock{background:#2e2845;border:1px solid rgba(255,255,255,.08);border-radius:20px}
-html[data-ui="violet"] .receipt-days button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#c9bfe6;border-radius:14px}
-html[data-ui="violet"] .receipt-days button.on{background:var(--vt-on);color:#2a2150;border-color:transparent}
-html[data-ui="violet"] .clock-wheels::before{background:rgba(255,255,255,.07);border-radius:14px}
-html[data-ui="violet"] .clock-wheel button{color:#9e96b6}
-html[data-ui="violet"] .clock-wheel button.on{color:#fff}
-html[data-ui="violet"] .clock-colon{color:#fff}
-html[data-ui="violet"] .receipt-selected{color:#fff}
-html[data-ui="violet"] #chkSheet .sum-total{background:#302a47;border-radius:20px;color:#fff}
-html[data-ui="violet"] #chkSheet .sum-total b{color:#e8def8}
-html[data-ui="violet"] .note{color:#a99fca}
-html[data-ui="violet"] .pay-caption small{color:#a99fca}
-html[data-ui="violet"] .mixed-payment{border-color:rgba(255,255,255,.1);border-radius:18px}
-html[data-ui="violet"] #payRow .pay-card{background:#302a47;border-color:rgba(255,255,255,.1)}
+html[data-ui="violet"] .pickup-maps a{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);border-radius:14px}
+html[data-ui="violet"] .receipt-clock{background:var(--vt-card-2);border:1px solid var(--vt-line);border-radius:20px}
+html[data-ui="violet"] .receipt-days button{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t2);border-radius:14px}
+html[data-ui="violet"] .receipt-days button.on{background:var(--vt-on);color:var(--vt-ink);border-color:transparent}
+html[data-ui="violet"] .clock-wheels::before{background:var(--fill);border-radius:14px}
+html[data-ui="violet"] .clock-wheel button{color:var(--vt-t3)}
+html[data-ui="violet"] .clock-wheel button.on{color:var(--vt-t1)}
+html[data-ui="violet"] .clock-colon{color:var(--vt-t1)}
+html[data-ui="violet"] .receipt-selected{color:var(--vt-t1)}
+html[data-ui="violet"] #chkSheet .sum-total{background:var(--vt-card-2);border-radius:20px;color:var(--vt-t1)}
+html[data-ui="violet"] #chkSheet .sum-total b{color:var(--vt-on)}
+html[data-ui="violet"] .note{color:var(--vt-t2)}
+html[data-ui="violet"] .pay-caption small{color:var(--vt-t3)}
+html[data-ui="violet"] .mixed-payment{border-color:var(--vt-line);border-radius:18px}
+html[data-ui="violet"] #payRow .pay-card{background:var(--vt-card-2);border-color:var(--vt-line)}
 html[data-ui="violet"] #payRow .pay-card.active{border-color:var(--vt-on)}
-html[data-ui="violet"] .pay-card.active .pay-check{background:var(--vt-on);color:#2a2150;border-color:transparent}
-html[data-ui="violet"] .pay-check{border-color:rgba(255,255,255,.22)}
+html[data-ui="violet"] .pay-card.active .pay-check{background:var(--vt-on);color:var(--vt-ink);border-color:transparent}
+html[data-ui="violet"] .pay-check{border-color:var(--vt-line-2)}
 html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
 
 @media (prefers-reduced-motion: reduce){
@@ -4787,17 +4774,12 @@ html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
       <div class="vt-home" id="vtHome">
         <div class="vt-head">
           <div class="vt-toprow">
-            <button type="button" class="vt-avatar" id="vtProfileBtn" aria-label="Профиль"><span id="vtAvatarLetter">?</span></button>
-            <button type="button" class="vt-logo" id="vtLogoBtn" aria-label="cloud.lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.2a4 4 0 0 1-.6-8 5.6 5.6 0 0 1 10.8 1.5 3.4 3.4 0 0 1-.3 6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.4 12.6h5.2M12 11v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>cloud<i>.lab</i></span></button>
-            <button type="button" class="vt-ibtn" id="vtSearchBtn" aria-label="Поиск">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            </button>
+            <button type="button" class="vt-mark" id="vtLogoBtn" aria-label="cloud.lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.2a4 4 0 0 1-.6-8 5.6 5.6 0 0 1 10.8 1.5 3.4 3.4 0 0 1-.3 6.5z"/><path d="M9.4 12.6h5.2M12 11v4"/></svg></button>
           </div>
           <div class="vt-title" id="vtTitle">Cloud.Lab</div>
           <div class="vt-greet" id="vtGreet"></div>
         </div>
         <div class="vt-feed" id="vtFeed"></div>
-        <div class="vt-feed-orders" id="vtOrders"></div>
       </div>
 
       <div class="vt-catalog" id="vtCatalog" hidden>
@@ -6061,6 +6043,7 @@ async function syncOrderStatuses() {
       LS.set('cl_orders', localOrders);
       if (document.getElementById('screen-admin') && document.getElementById('screen-admin').classList.contains('active')) renderAdmin();
       updateProfile();
+      try { if (isVtUi()) hvRender(); } catch (e) {}
     }
   } catch (e) {}
 }
@@ -6287,6 +6270,7 @@ function applyCloudDoc(doc, silent) {
   }
 
   if (changed && !silent) refreshShopUI();
+  else if (changed) { try { if (isVtUi()) hvRender(); } catch (e) {} }
   processRefPending();
   processCashback();
   updateLoyalty();
@@ -10526,32 +10510,8 @@ function hvBind() {
   const home = document.getElementById('vtHome');
   const cat = document.getElementById('vtCatalog');
   if (home) home.addEventListener('click', (e) => {
-    const f = e.target.closest('[data-vtf]');
-    if (f) {
-      try { haptic('light'); } catch (err) {}
-      const act = f.dataset.vtf;
-      if (act === 'catalog') { hvActivate('catalog'); return; }
-      if (act === 'cart') { goto('cart'); return; }
-      if (act === 'search') {
-        hvSearchOpen = true;
-        hvActivate('catalog');
-        const box = document.getElementById('vtSearchBox');
-        const inp = document.getElementById('vtSearchInput');
-        if (box && inp) { box.hidden = false; setTimeout(() => { try { inp.focus(); } catch (err) {} }, 60); }
-        return;
-      }
-      if (act === 'news') {
-        const news = document.getElementById('vtOrders');
-        if (news) { try { news.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {} }
-        return;
-      }
-      if (act === 'orders') { hvOpenOrders(); return; }
-      return;
-    }
     const ord = e.target.closest('[data-vtord]');
     if (ord) { try { haptic('light'); } catch (err) {} openMyOrders(); return; }
-    const orb = e.target.closest('[data-vtordback]');
-    if (orb) { try { haptic('light'); } catch (err) {} openMyOrders(); }
   });
   if (cat) cat.addEventListener('click', (e) => {
     const seg = e.target.closest('[data-vtcat]');
@@ -10604,17 +10564,20 @@ function hvBind() {
   if (sb2) sb2.addEventListener('click', openSearch);
   const dock = hvDockEl();
   if (dock) dock.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-vt]');
-    if (b) {
-      const to = b.dataset.vt;
-      if (to === 'cart' && document.getElementById('screen-cart').classList.contains('active')) return;
-      try { haptic('light'); } catch (err) {}
-      if (to === 'home' || to === 'catalog') hvActivate(to);
-      else goto(to);
-      return;
-    }
     const bar = e.target.closest('#vtOrdersBar');
-    if (bar) { try { haptic('light'); } catch (err) {} openMyOrders(); }
+    if (bar) { try { haptic('light'); } catch (err) {} openMyOrders(); return; }
+    const b = e.target.closest('[data-vt]');
+    if (!b) return;
+    const to = b.dataset.vt;
+    try { haptic('light'); } catch (err) {}
+    if (to === 'home' || to === 'catalog') {
+      if (document.getElementById('screen-violet').classList.contains('active') && hvView === to) return;
+      hvActivate(to);
+    } else if (to === 'cart') {
+      if (document.getElementById('screen-cart').classList.contains('active')) return;
+      goto('cart');
+      try { renderCart(); } catch (err) {}
+    }
   });
 }
 
@@ -10655,7 +10618,7 @@ function hvActivate(view) {
 function hvResetDom() {
   document.body.classList.remove('vt-sheet-open');
   const dock = hvDockEl();
-  if (dock) dock.classList.remove('on-home', 'on-cat');
+  if (dock) dock.classList.remove('on-home', 'on-cat', 'on-cart');
   const scr = document.getElementById('screen-violet');
   if (scr) {
     scr.classList.remove('vt-home-on');
@@ -10702,6 +10665,40 @@ function hvRenderProfileBits() {
   ['vtAvatarLetter', 'vtAvatarLetter2'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = letter; });
   hvRenderDock();
 }
+function hvNewsTime(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return '';
+  try {
+    const d = new Date(n), now = new Date();
+    const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    if (d.toDateString() === now.toDateString()) return 'Сегодня, ' + hm;
+    return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ', ' + hm;
+  } catch (e) { return ''; }
+}
+function hvNewsList() {
+  const src = Array.isArray(settings.news) ? settings.news : [];
+  return src.filter(n => n && n.on !== false && String(n.title || n.text || '').trim())
+    .map(n => ({ id: String(n.id || ''), title: String(n.title || 'Новости').trim(), text: String(n.text || '').trim(), ts: Number(n.ts || n.createdAt || 0) || 0 }))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+/* уведомления о статусе моего заказа: подтверждён / отменён / отдан */
+function hvOrderNotifs() {
+  const out = [];
+  myOrders().forEach(o => {
+    const st = o.status || 'new';
+    let title = '';
+    if (st === 'confirmed') title = 'Заказ ' + o.id + ' подтверждён';
+    else if (st === 'canceled') title = 'Заказ ' + o.id + ' отменён';
+    else if (st === 'done') title = 'Заказ ' + o.id + ' отдан';
+    if (!title) return;
+    const sub = st === 'confirmed' ? 'Мы приняли заказ и скоро свяжемся с вами'
+      : st === 'canceled' ? 'Заказ отменён. Подробности — в «Моих заказах»'
+      : 'Спасибо за покупку!';
+    const ts = Date.parse(o.statusAt || o.updatedAt || o.createdAt || '') || 0;
+    out.push({ title, text: sub, ts, act: 'orders' });
+  });
+  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
 function hvRenderHome() {
   const feed = document.getElementById('vtFeed');
   if (!feed) return;
@@ -10712,56 +10709,35 @@ function hvRenderHome() {
     const fa = hvFa();
     greet.textContent = fa ? ('Привет, ' + fa) : 'Рады видеть';
   }
-  const feedList = [];
-  const catCount = products.filter(p => !p.hidden).length;
-  const { subtotal, count } = cartTotals();
-  feedList.push({
-    act: 'catalog', title: 'Каталог', sub: catCount + ' ' + hvPlural(catCount, ['товар', 'товара', 'товаров']), ic: 'catalog'
-  });
-  feedList.push({
-    act: 'cart', title: 'Корзина', sub: count ? (hvPrice(subtotal) + ' · ' + count + ' шт.') : 'Пока пусто', ic: 'cart'
-  });
-  feedList.push({
-    act: 'search', title: 'Поиск', sub: 'Найти вкус или устройство', ic: 'search'
-  });
-  const news = [];
-  if (settings.acceptOrders !== false) news.push({ t: 'Магазин открыт', s: freeDeliveryFrom() > 0 ? 'Доставка бесплатно от ' + hvPrice(freeDeliveryFrom()) : 'Принимаем заказы' });
-  else news.push({ t: 'Магазин закрыт', s: 'Загляните позже' });
-  news.push({ t: 'Комиссия за перевод ровно ' + hvPrice(TRANSFER_FEE_FLAT), s: '' });
-  feedList.push({ act: 'news', title: news[0].t, sub: news.slice(1).map(x => x.t).join(' · '), ic: 'news' });
-  feed.innerHTML = feedList.map(it => {
-    const svg = it.ic === 'catalog'
-      ? '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'
-      : it.ic === 'cart'
-        ? '<svg viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg>'
-        : it.ic === 'news'
-          ? '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>'
-          : '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
-    return '<button type="button" class="vt-feed-card" data-vtf="' + it.act + '">'
-      + '<span class="vt-feed-ic" aria-hidden="true">' + svg + '</span>'
-      + '<span class="vt-feed-txt"><b>' + esc(it.title) + '</b><span>' + esc(it.sub) + '</span></span>'
-      + '</button>';
-  }).join('');
-
-  const ordWrap = document.getElementById('vtOrders');
-  if (ordWrap) {
-    const mine = myOrders().slice(0, 5);
-    const card = (o, cls, attrs) => {
-      const st = ORDER_STATUS[o.status] || ORDER_STATUS.new;
-      return '<button type="button" class="vt-feed-card' + (cls ? ' ' + cls : '') + '" ' + (attrs || ('data-vtord="' + esc(o.id) + '"')) + '>'
-        + '<span class="vt-feed-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg></span>'
-        + '<span class="vt-feed-txt"><b>Ваш заказ ' + esc(o.id) + '</b><span>' + esc(st.label) + '</span></span>'
-        + '</button>';
-    };
-    let html = '';
-    if (mine.length) {
-      html += '<div class="vt-order-stack">' + card(mine[0], '', 'data-vtord="' + esc(mine[0].id) + '"');
-      if (mine[1]) html += card(mine[1], 'back', 'data-vtordback tabindex="-1" aria-hidden="true"');
-      html += '</div>';
-      mine.slice(2).forEach(o => { html += card(o, '', 'data-vtord="' + esc(o.id) + '"'); });
-    }
-    ordWrap.innerHTML = html;
+  const notifs = [];
+  hvOrderNotifs().slice(0, 12).forEach(n => notifs.push(n));
+  hvNewsList().forEach(n => notifs.push({ title: n.title, text: n.text, ts: n.ts, act: '' }));
+  if (settings.acceptOrders !== false) {
+    notifs.push({
+      title: 'Магазин открыт',
+      text: freeDeliveryFrom() > 0 ? 'Доставка бесплатно от ' + hvPrice(freeDeliveryFrom()) : 'Принимаем заказы',
+      ts: 0, act: ''
+    });
+  } else {
+    notifs.push({ title: 'Магазин закрыт', text: 'Загляните позже — мы скоро вернёмся', ts: 0, act: '' });
   }
+  notifs.push({ title: 'Комиссия за перевод ' + hvPrice(TRANSFER_FEE_FLAT), text: 'Комиссия включена в сумму заказа', ts: 0, act: '' });
+
+  const icOrder = '<svg viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg>';
+  const icNews = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>';
+  if (!notifs.length) {
+    feed.innerHTML = '<div class="vt-feed-empty">Пока нет уведомлений</div>';
+    return;
+  }
+  feed.innerHTML = notifs.map(n => {
+    const time = hvNewsTime(n.ts);
+    return '<div class="vt-feed-card' + (n.act ? ' tap' : '') + '"' + (n.act ? ' data-vtord="' + esc(n.act) + '" role="button" tabindex="0"' : '') + '>'
+      + '<span class="vt-feed-ic" aria-hidden="true">' + (n.act ? icOrder : icNews) + '</span>'
+      + '<span class="vt-feed-txt"><b>' + esc(n.title) + '</b>'
+      + (n.text ? '<span>' + esc(n.text) + '</span>' : '')
+      + (time ? '<span class="vt-feed-time">' + esc(time) + '</span>' : '')
+      + '</span></div>';
+  }).join('');
 }
 function hvRenderCatalog() {
   const seg = document.getElementById('vtSeg');
@@ -10803,13 +10779,14 @@ function hvRenderCatalog() {
       + '<div class="vt-card-ph">'
       + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async"' + (rotCss ? ' style="' + rotCss + '"' : '') + ' onload="this.classList.add(\'loaded\')" onerror="this.classList.add(\'error\')">' : '<span class="vt-empty"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4zM4 7.5l8 4 8-4M12 11.5v9"/></svg></span>')
       + (p.popular ? '<span class="vt-card-new">Новое</span>' : '')
-      + '<span class="vt-card-name">' + esc(p.title || 'Товар') + '</span>'
-      + (tag ? '<span class="vt-card-tag">' + esc(tag) + '</span>' : '')
       + '</div>'
-      + '<div class="vt-card-bar"><span class="vt-card-price">' + hvPrice(p.price) + '</span>'
+      + '<div class="vt-card-bar">'
+      + '<div class="vt-card-meta"><span class="vt-card-name">' + esc(p.title || 'Товар') + '</span>'
+      + (tag ? '<span class="vt-card-tag">' + esc(tag) + '</span>' : '') + '</div>'
+      + '<div class="vt-card-row"><span class="vt-card-price">' + hvPrice(p.price) + '</span>'
       + '<span class="vt-card-add' + (inCart ? ' in' : '') + '" data-vtadd="' + esc(String(p.id)) + '" role="button" aria-label="В корзину">'
       + (inCart > 1 ? '<span>' + inCart + '</span>' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>')
-      + '</span></div>'
+      + '</span></div></div>'
       + '</button>';
   }).join('');
 }
@@ -10833,24 +10810,16 @@ function hvQuickAdd(p) {
 function hvSheetMeta(p) {
   const blk = document.getElementById('sheetTitleBlockVt');
   if (blk) blk.remove();
-  const groups = (p && p.groups) || [];
-  let opts = 0, inf = false;
-  groups.forEach(g => (g.options || []).forEach(o => {
-    if (!o) return;
-    if (typeof o.stock !== 'number' || o.stock > 0) opts++;
-  }));
-  const meta = [];
-  if (opts) meta.push(opts + ' ' + hvPlural(opts, ['вариант', 'варианта', 'вариантов']) + ' в наличии');
-  const tag = (p.tag && p.tagOn !== false) ? String(p.tag) : '';
-  if (tag) meta.push(tag);
-  if (!meta.length) return;
+  /* в стиле Violet под заголовком только тег: «один вариант в наличии» не показываем */
+  const tag = (p && p.tag && p.tagOn !== false) ? String(p.tag) : '';
+  if (!tag) return;
   if (isVtUi()) {
     const titleBlock = document.querySelector('#sheet .sheet-title-block');
     if (titleBlock) {
       const el = document.createElement('div');
       el.className = 'vt-sheet-meta';
       el.id = 'sheetTitleBlockVt';
-      el.textContent = meta.join(' · ');
+      el.textContent = tag;
       titleBlock.appendChild(el);
     }
   }

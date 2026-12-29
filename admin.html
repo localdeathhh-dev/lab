@@ -385,6 +385,10 @@ html[data-atheme="sunset"]{--bg:#160912;--surface:#22101c;--surface-2:#2a1422;--
         <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15.5l4.5-4 3.5 3 3-2.5 5 4"/></svg>
         Баннеры
       </button>
+      <button class="nav-btn" data-tab="news">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>
+        Новости
+      </button>
       <button class="nav-btn" data-tab="design">
         <svg viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
         Оформление
@@ -467,6 +471,7 @@ const TITLES = {
   products: ['Товары', 'Каталог, цены и остатки'],
   categories: ['Категории', 'Разделы каталога'],
   banners: ['Баннеры', 'Промо на главной'],
+  news: ['Новости', 'Лента уведомлений на главной'],
   design: ['Оформление', 'Темы, цвета и витрина'],
   export: ['Выгрузка', 'Отправка товаров в Telegram'],
   audit: ['Сверка', 'Проверка каталога, остатков и заказов'],
@@ -1243,8 +1248,10 @@ function ensureData() {
     accentCustom: false,
     accent1: '#151517',
     accent2: '#3a3a3c',
-    brandsLine: ''
+    brandsLine: '',
+    news: []
   }, data.settings || {});
+  if (!Array.isArray(data.settings.news)) data.settings.news = [];
 }
 
 async function loadData() {
@@ -1346,6 +1353,7 @@ function render() {
   else if (tab === 'products') renderProducts();
   else if (tab === 'categories') renderCategories();
   else if (tab === 'banners') renderBanners();
+  else if (tab === 'news') renderNews();
   else if (tab === 'design') renderDesign();
   else if (tab === 'export') renderExport();
   else if (tab === 'audit') renderAudit();
@@ -1397,6 +1405,7 @@ $('#refreshBtn').addEventListener('click', async () => {
 function statusBadge(status) {
   if (status === 'done') return '<span class="badge done">Отдан</span>';
   if (status === 'canceled') return '<span class="badge canceled">Отменён</span>';
+  if (status === 'confirmed') return '<span class="badge done">Подтверждён</span>';
   if (status === 'new') return '<span class="badge new">Новый</span>';
   return '<span class="badge">' + esc(status || '—') + '</span>';
 }
@@ -1437,7 +1446,8 @@ function orderCard(o) {
     + (p.comment ? '<div class="order-block" style="margin-top:8px">💬 ' + esc(p.comment) + '</div>' : '')
     + '<div class="order-actions">'
       + (status === 'new'
-        ? '<button class="btn ok sm" data-act="done" data-id="' + esc(o.id) + '">✅ Отдан</button>'
+        ? '<button class="btn sm" data-act="confirmed" data-id="' + esc(o.id) + '">✅ Подтвердить</button>'
+          + '<button class="btn ok sm" data-act="done" data-id="' + esc(o.id) + '">📦 Отдан</button>'
           + '<button class="btn danger sm" data-act="cancel" data-id="' + esc(o.id) + '">❌ Отменить</button>'
         : '<button class="btn ghost sm" data-act="new" data-id="' + esc(o.id) + '">Вернуть в новые</button>')
       + '<button class="btn ghost sm" data-act="del" data-id="' + esc(o.id) + '">Удалить</button>'
@@ -1565,12 +1575,14 @@ async function changeOrderStatus(o, status, fromDeep) {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   o.status = status;
   o.stock_moved = moved;
+  if (status === 'confirmed' || status === 'canceled') { try { await notifyCustomerStatus(o, status); } catch (e) {} }
   if (!fromDeep) {
     if (tab === 'orders') renderOrders();
     updateBadge();
   }
   const msg = status === 'done' ? 'Заказ отдан, остатки списаны'
     : status === 'canceled' ? 'Заказ отменён, остатки возвращены'
+    : status === 'confirmed' ? 'Заказ подтверждён, гость уведомлён'
     : 'Заказ возвращён в новые, остатки снова списаны';
   toast(msg, 'ok');
 }
@@ -1591,7 +1603,7 @@ async function onOrderAction(e) {
     } catch (error) { toast('Не удалось удалить заказ', 'err'); }
     return;
   }
-  const status = act === 'done' ? 'done' : act === 'cancel' ? 'canceled' : 'new';
+  const status = act === 'done' ? 'done' : act === 'cancel' ? 'canceled' : act === 'confirmed' ? 'confirmed' : 'new';
   const o = orders.find(x => x.id === id);
   if (!o) return;
   try { await changeOrderStatus(o, status); }
@@ -2165,6 +2177,63 @@ function openBanner(index) {
   });
 }
 
+/* ───────────────────────────── news ───────────────────────────── */
+function renderNews() {
+  const list = (data.settings.news || []).slice().sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+  const cards = list.map((n, i) => '<article class="card order">'
+    + '<div class="order-head"><div><b>' + esc(n.title || 'Новость') + '</b> <span class="order-date">' + dt(new Date(Number(n.ts) || Date.now()).toISOString()) + '</span></div>'
+    + '<span class="badge ' + (n.on === false ? 'done' : 'new') + '">' + (n.on === false ? 'выключена' : 'на главной') + '</span></div>'
+    + (n.text ? '<div class="order-block" style="white-space:pre-wrap;padding:10px 0;color:var(--text-2)">' + esc(n.text) + '</div>' : '')
+    + '<div class="order-actions">'
+    + '<button class="btn ghost sm" data-ntog="' + esc(n.id) + '">' + (n.on === false ? 'Показать' : 'Скрыть') + '</button>'
+    + '<button class="btn danger sm" data-ndel="' + esc(n.id) + '">Удалить</button>'
+    + '</div></article>').join('');
+  $('#content').innerHTML = '<div class="card pad">'
+    + '<div class="design-block"><h3>Новая новость</h3><p>Появится в ленте уведомлений на главной у всех гостей. Пустой текст — только заголовок.</p>'
+    + '<div class="form-grid">'
+    + '<div class="field full"><label>Заголовок</label><input class="input" id="newsTitle" maxlength="90" placeholder="Например: Новая поставка"></div>'
+    + '<div class="field full"><label>Текст</label><textarea class="input" id="newsText" rows="3" maxlength="600" placeholder="Подробности новости"></textarea></div>'
+    + '</div>'
+    + '<div class="form-actions" style="justify-content:flex-start"><button class="btn" id="newsPublish">Опубликовать</button></div>'
+    + '</div></div>'
+    + '<div style="height:14px"></div>'
+    + (cards || '<div class="card pad" style="color:var(--text-3);text-align:center">Новостей пока нет</div>');
+  $('#newsPublish').addEventListener('click', async () => {
+    const title = ($('#newsTitle').value || '').trim();
+    const text = ($('#newsText').value || '').trim();
+    if (title.length < 2 && text.length < 2) { toast('Введите заголовок или текст', 'err'); return; }
+    const item = { id: 'n' + Date.now().toString(36), title: title || 'Новости', text: text, ts: Date.now(), on: true };
+    data.settings.news = (data.settings.news || []).concat([item]).slice(-100);
+    try { await saveData(); toast('Новость опубликована', 'ok'); renderNews(); }
+    catch (e) { toast('Не удалось сохранить', 'err'); }
+  });
+  bindContentClick(async (e) => {
+    const tog = e.target.closest('[data-ntog]');
+    if (tog) {
+      const n = (data.settings.news || []).find(x => String(x.id) === String(tog.dataset.ntog));
+      if (!n) return;
+      n.on = n.on === false;
+      try { await saveData(); renderNews(); } catch (err) { toast('Не удалось сохранить', 'err'); }
+      return;
+    }
+    const del = e.target.closest('[data-ndel]');
+    if (del) {
+      if (!confirm('Удалить новость?')) return;
+      data.settings.news = (data.settings.news || []).filter(x => String(x.id) !== String(del.dataset.ndel));
+      try { await saveData(); renderNews(); } catch (err) { toast('Не удалось сохранить', 'err'); }
+    }
+  });
+}
+
+async function notifyCustomerStatus(o, status) {
+  const chatId = (o.payload && (o.payload.clientChatId || (o.payload.tgUser && o.payload.tgUser.id))) || '';
+  if (!chatId || !tgToken()) return;
+  const text = status === 'confirmed'
+    ? '✅ · Заказ <code>' + esc(o.id) + '</code> подтверждён\n\nМы приняли заказ и скоро передадим его в работу.'
+    : '❌ · Заказ <code>' + esc(o.id) + '</code> отменён\n\nЕсли это ошибка — напишите менеджеру.';
+  try { await tgText(chatId, text); } catch (e) {}
+}
+
 /* ───────────────────────────── design ───────────────────────────── */
 function themeCard(t) {
   const on = data.settings.skin === t.id;
@@ -2179,7 +2248,7 @@ function renderDesign() {
   const s = data.settings;
   const ui = (s.ui === 'new' || s.ui === 'liquid' || s.ui === 'violet') ? s.ui : 'classic';
   $('#content').innerHTML = '<div class="card pad">'
-    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и таб-панель (по мотивам RaXi). Liquid — минималистичный Liquid Glass: полупрозрачные панели, размытие, плавные пружинные анимации и тактильный отклик Telegram. Violet — тёмная лиловая витрина: крупный заголовок, карточки с плашкой цены, стопка заказов и нижняя панель с «Мои заказы».</p>'
+    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и таб-панель (по мотивам RaXi). Liquid — минималистичный Liquid Glass: полупрозрачные панели, размытие, плавные пружинные анимации и тактильный отклик Telegram. Violet — витрина с крупным заголовком, лентой уведомлений на главной, карточками с градиентом и нижней панелью; палитра берётся из выбранной темы.</p>'
     + '<div class="ui-style-grid" id="uiStyleGrid">'
     + '<button class="ui-style' + (ui === 'classic' ? ' on' : '') + '" data-ui="classic" type="button">'
     + '<div class="ui-prev classic"><i></i><div class="row"><span></span><span></span></div></div>'
