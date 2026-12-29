@@ -88,6 +88,13 @@ a{color:var(--accent);text-decoration:none}
 .ui-prev.liquid i{display:block;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 10px rgba(50,70,110,.12);backdrop-filter:blur(8px);aspect-ratio:4/5}
 .ui-prev.new{background:#f2f2f7;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ui-prev.new span{display:block;border-radius:9px;background:linear-gradient(160deg,#c9c9cf,#e6e6ea);aspect-ratio:4/5}
+.ui-prev.violet{background:#1b1b1b;padding:8px 8px 0;display:flex;flex-direction:column;gap:6px}
+.ui-prev.violet .vc{display:flex;gap:6px;flex:1;min-height:0}
+.ui-prev.violet .vc span{flex:1;border-radius:9px;background:linear-gradient(160deg,#4a2a3c,#2a1a26);position:relative;overflow:hidden}
+.ui-prev.violet .vc span::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:#514088}
+.ui-prev.violet .vn{height:18px;margin:0 -8px;background:linear-gradient(180deg,#56438f,#4b3b80);border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;gap:5px}
+.ui-prev.violet .vn i{display:block;width:15px;height:9px;border-radius:99px;background:#e8def8}
+.ui-prev.violet .vn i:nth-child(2){width:10px;border-radius:3px;background:rgba(255,255,255,.18)}
 .ui-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.ui-style-grid{grid-template-columns:1fr}}
 .ui-style{border:1.5px solid var(--line);border-radius:16px;padding:10px;text-align:left;background:var(--surface);transition:border-color .18s,transform .15s}
@@ -2170,11 +2177,11 @@ function themeCard(t) {
 }
 function renderDesign() {
   const s = data.settings;
-  const ui = (s.ui === 'new' || s.ui === 'liquid') ? s.ui : 'classic';
+  const ui = (s.ui === 'new' || s.ui === 'liquid' || s.ui === 'violet') ? s.ui : 'classic';
   $('#content').innerHTML = '<div class="card pad">'
-    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и таб-панель (по мотивам RaXi). Liquid — минималистичный Liquid Glass: полупрозрачные панели, размытие, плавные пружинные анимации и тактильный отклик Telegram.</p>'
+    + '<div class="design-block"><h3>Стиль интерфейса</h3><p>Классика — темы и баннеры. New — сетка 2 колонки, чипы категорий, крупные цены и таб-панель (по мотивам RaXi). Liquid — минималистичный Liquid Glass: полупрозрачные панели, размытие, плавные пружинные анимации и тактильный отклик Telegram. Violet — тёмная лиловая витрина: крупный заголовок, карточки с плашкой цены, стопка заказов и нижняя панель с «Мои заказы».</p>'
     + '<div class="ui-style-grid" id="uiStyleGrid">'
-    + '<button class="ui-style' + (ui !== 'new' ? ' on' : '') + '" data-ui="classic" type="button">'
+    + '<button class="ui-style' + (ui === 'classic' ? ' on' : '') + '" data-ui="classic" type="button">'
     + '<div class="ui-prev classic"><i></i><div class="row"><span></span><span></span></div></div>'
     + '<b>Классика</b><small>Текущий вид: баннеры, крупные фото, темы</small></button>'
     + '<button class="ui-style' + (ui === 'new' ? ' on' : '') + '" data-ui="new" type="button">'
@@ -2183,6 +2190,9 @@ function renderDesign() {
     + '<button class="ui-style' + (ui === 'liquid' ? ' on' : '') + '" data-ui="liquid" type="button">'
     + '<div class="ui-prev liquid"><i></i><i></i><i></i><i></i></div>'
     + '<b>Liquid</b><small>Минимализм, стекло, blur, плавные анимации</small></button>'
+    + '<button class="ui-style' + (ui === 'violet' ? ' on' : '') + '" data-ui="violet" type="button">'
+    + '<div class="ui-prev violet"><div class="vc"><span></span><span></span></div><div class="vn"><i></i><i></i><i></i></div></div>'
+    + '<b>Violet</b><small>Тёмный фиолетовый: крупные заголовки, карточки с плашкой цены, лиловая панель</small></button>'
     + '</div></div>'
     + '<div class="design-block"><h3>Тема магазина</h3><p>Выберите общий вид. Он применится у всех гостей после обновления страницы.</p>'
     + '<div class="theme-grid" id="themeGrid">' + THEMES.map(themeCard).join('') + '</div></div>'
@@ -2215,10 +2225,11 @@ function renderDesign() {
   $('#uiStyleGrid').addEventListener('click', async (e) => {
     const card = e.target.closest('[data-ui]');
     if (!card) return;
-    data.settings.ui = (card.dataset.ui === 'new' || card.dataset.ui === 'liquid') ? card.dataset.ui : 'classic';
+    const pick = card.dataset.ui;
+    data.settings.ui = (pick === 'new' || pick === 'liquid' || pick === 'violet') ? pick : 'classic';
     try {
       await saveData(); renderDesign();
-      toast(data.settings.ui === 'liquid' ? 'Включён стиль Liquid' : data.settings.ui === 'new' ? 'Включён стиль New' : 'Включён классический стиль', 'ok');
+      toast(data.settings.ui === 'liquid' ? 'Включён стиль Liquid' : data.settings.ui === 'new' ? 'Включён стиль New' : data.settings.ui === 'violet' ? 'Включён стиль Violet' : 'Включён классический стиль', 'ok');
     }
     catch (err) { toast('Не удалось сохранить стиль', 'err'); }
   });
