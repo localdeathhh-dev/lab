@@ -1242,6 +1242,7 @@ function ensureData() {
     supportLink: 'https://t.me/',
     topPad: 8,
     acceptOrders: true,
+    deliveryOff: false,
     skin: 'classic',
     ui: 'classic',
     manager: '',
@@ -2279,6 +2280,7 @@ function renderDesign() {
     + '<div class="field full"><label>Бренды на главной (через запятую)</label><input class="input" id="brandsLine" value="' + esc(s.brandsLine || '') + '"></div>'
     + '<div class="field full"><label>Ссылка поддержки</label><input class="input" id="supportLink" value="' + esc(s.supportLink || '') + '"></div>'
     + '<div class="field full"><label class="check"><input type="checkbox" id="acceptOrders"' + (s.acceptOrders !== false ? ' checked' : '') + '><span>Принимать заказы</span></label></div>'
+    + '<div class="field full"><label class="check"><input type="checkbox" id="deliveryOff"' + (s.deliveryOff === true ? ' checked' : '') + '><span>Временно отключить доставку (только самовывоз)</span></label></div>'
     + '</div></div>'
     + '<div class="design-block"><h3>Районы доставки</h3>'
     + '<p>У каждого района своя цена. Галочка «бесплатно» действует только при сумме заказа от «Бесплатная доставка от».</p>'
@@ -2352,6 +2354,7 @@ function renderDesign() {
     data.settings.brandsLine = $('#brandsLine').value.trim();
     data.settings.supportLink = $('#supportLink').value.trim();
     data.settings.acceptOrders = $('#acceptOrders').checked;
+    data.settings.deliveryOff = $('#deliveryOff').checked;
     const a1 = $('#accent1').value;
     const a2 = $('#accent2').value;
     if (a1 !== data.settings.accent1 || a2 !== data.settings.accent2) data.settings.accentCustom = true;
