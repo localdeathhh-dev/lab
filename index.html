@@ -4488,7 +4488,7 @@ html[data-ui="violet"] #navStage{display:none}
 
 /* каркас экрана violet */
 html[data-ui="violet"] #screen-violet{position:relative;overflow:visible}
-html[data-ui="violet"] #screen-violet.active{display:block;animation:vtIn .22s ease-out}
+html[data-ui="violet"] #screen-violet.active{display:block;animation:none}
 @keyframes vtIn{from{opacity:0}to{opacity:1}}
 html[data-ui="violet"] .vt-home[hidden],html[data-ui="violet"] .vt-catalog[hidden]{display:none!important}
 html[data-ui="violet"] .vt-home:not([hidden]),html[data-ui="violet"] .vt-catalog:not([hidden]){display:block}
@@ -4525,8 +4525,14 @@ html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::after{content:"";po
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::before{left:7px;right:7px;top:5px;bottom:-7px}
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::after{left:15px;right:15px;top:10px;bottom:-10px;background:var(--vt-card-3);opacity:.85}
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front:active .vt-feed-card{transform:scale(.985)}
-html[data-ui="violet"] .vt-stack-more{display:flex;flex-direction:column;gap:10px;overflow:hidden;max-height:0;opacity:0;margin-top:0}
+html[data-ui="violet"] .vt-stack-more{display:flex;flex-direction:column;gap:10px;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .42s cubic-bezier(.22,1,.36,1),opacity .2s ease,margin-top .32s cubic-bezier(.22,1,.36,1)}
+html[data-ui="violet"] .vt-stack-more .vt-feed-card{transform:translateY(-16px) scale(.95);opacity:0;transform-origin:50% 0;transition:transform .42s cubic-bezier(.34,1.25,.64,1),opacity .26s ease}
 html[data-ui="violet"] .vt-stack.open .vt-stack-more{max-height:1600px;opacity:1;margin-top:10px}
+html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card{transform:none;opacity:1}
+html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card:nth-child(1){transition-delay:.05s}
+html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card:nth-child(2){transition-delay:.1s}
+html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card:nth-child(3){transition-delay:.15s}
+html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card:nth-child(n+4){transition-delay:.2s}
 html[data-ui="violet"] .vt-feed-count{flex:none;align-self:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--fill-2);color:var(--vt-t2);font-size:11.5px;font-weight:750;display:inline-flex;align-items:center;justify-content:center}
 html[data-ui="violet"] .vt-stack.open .vt-feed-count{display:none}
 
@@ -4542,7 +4548,7 @@ html[data-ui="violet"] .vt-search svg{width:17px;height:17px;stroke:currentColor
 html[data-ui="violet"] .vt-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--vt-t1);font-size:14px;-webkit-appearance:none;appearance:none}
 html[data-ui="violet"] .vt-search input::-webkit-search-cancel-button{display:none}
 html[data-ui="violet"] .vt-search input::placeholder{color:var(--vt-t3)}
-html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:2px 16px 16px;border-radius:24px;border:1px solid var(--vt-line-2);background:transparent;overflow:hidden;padding:2px}
+html[data-ui="violet"] .vt-seg-wrap{display:flex;align-items:stretch;margin:12px 16px 16px;border-radius:24px;border:1px solid var(--vt-line-2);background:transparent;overflow:hidden;padding:2px}
 html[data-ui="violet"] .vt-seg{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 html[data-ui="violet"] .vt-seg::-webkit-scrollbar{display:none}
 html[data-ui="violet"] .vt-seg-btn{flex:none;height:36px;border-radius:16px;padding:0 9px;display:inline-flex;align-items:center;gap:0;font-size:13.5px;font-weight:650;color:var(--vt-t2);background:transparent;border:0;cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:background .2s,color .2s,transform .18s var(--nav-ease)}
@@ -4583,12 +4589,15 @@ html[data-ui="violet"] .vt-empty-state b{display:block;color:#fff;font-size:18px
 html[data-ui="violet"] .vt-dock{display:flex;flex-direction:column;align-items:center;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,480px);z-index:40;padding:0;pointer-events:none;transition:opacity .22s,transform .3s var(--nav-ease)}
 html[data-ui="violet"] .vt-orders-bar{display:none;pointer-events:auto;position:relative;z-index:1;width:calc(100% - 32px);max-width:448px;height:50px;margin-bottom:-14px;padding:0 18px 14px;border:0;border-radius:22px 22px 0 0;background:var(--vt-card);color:var(--vt-t1);font-size:15px;font-weight:700;align-items:center;justify-content:space-between;cursor:pointer;transition:transform .2s}
 html[data-ui="violet"] #vtDock.on-home .vt-orders-bar{display:flex}
-html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"],html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"],html[data-ui="violet"] #vtDock.on-home .vt-dock-btn[data-vt="home"]{background:var(--vt-on);color:var(--vt-ink);width:78px;animation:vtDockPop .34s cubic-bezier(.34,1.56,.64,1)}
+html[data-ui="violet"] .vt-dock-pill{position:absolute;top:0;left:0;width:72px;height:44px;border-radius:22px;background:var(--vt-on);opacity:0;pointer-events:none;z-index:0;transition:transform .4s cubic-bezier(.34,1.3,.64,1),width .32s cubic-bezier(.34,1.3,.64,1),height .3s var(--nav-ease),opacity .18s ease;will-change:transform,width}
+html[data-ui="violet"] .vt-dock-pill.show{opacity:1}
+html[data-ui="violet"] .vt-dock-pill.no-anim{transition:none}
+html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"],html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"],html[data-ui="violet"] #vtDock.on-home .vt-dock-btn[data-vt="home"]{color:var(--vt-ink)}
 html[data-ui="violet"] .vt-orders-bar:active{transform:scale(.985)}
 html[data-ui="violet"] .vt-ob-r{display:inline-flex;align-items:center;gap:4px;color:var(--vt-on);font-weight:750}
 html[data-ui="violet"] .vt-ob-r svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html[data-ui="violet"] .vt-dock-in{pointer-events:auto;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:calc(68px + env(safe-area-inset-bottom));padding:0 12px env(safe-area-inset-bottom);border-radius:24px 24px 0 0;background:linear-gradient(180deg,var(--vt-card-3),var(--vt-card-2));box-shadow:0 -12px 32px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);transition:background .3s,box-shadow .3s}
-html[data-ui="violet"] .vt-dock-btn{width:58px;height:44px;flex:none;border-radius:22px;display:grid;place-items:center;border:0;cursor:pointer;background:var(--fill-2);color:var(--vt-t1);position:relative;padding:0;transition:transform .28s var(--nav-ease),background .25s ease,color .25s ease,width .34s var(--nav-ease),box-shadow .25s ease}
+html[data-ui="violet"] .vt-dock-btn{width:72px;height:44px;flex:none;border-radius:22px;display:grid;place-items:center;border:0;cursor:pointer;background:transparent;color:var(--vt-t2);position:relative;z-index:1;padding:0;transition:transform .28s var(--nav-ease),background .25s ease,color .25s ease}
 html[data-ui="violet"] .vt-dock-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--nav-ease)}
 html[data-ui="violet"] .vt-dock-btn:active{transform:scale(.88)}
 html[data-ui="violet"] #vtDock.on-home .vt-dock-btn[data-vt="home"] svg,html[data-ui="violet"] #vtDock.on-cat .vt-dock-btn[data-vt="catalog"] svg,html[data-ui="violet"] #vtDock.on-cart .vt-dock-btn[data-vt="cart"] svg{transform:scale(1.08)}
@@ -4742,14 +4751,22 @@ html[data-ui="violet"] .pay-card.active .pay-check{background:var(--vt-on);color
 html[data-ui="violet"] .pay-check{border-color:var(--vt-line-2)}
 html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
 
-/* короткие переходы появления (срабатывают один раз, без бесконечных циклов) */
-@keyframes vtPane{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* переходы: направленный слайд вкладок, раскрытие стопки, отклик кнопок */
 @keyframes vtCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes vtAddPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
-html[data-ui="violet"] .vt-home:not([hidden]),html[data-ui="violet"] .vt-catalog:not([hidden]){animation:vtPane .22s ease both}
-html[data-ui="violet"] .vt-card{animation:vtCardIn .26s ease both}
-html[data-ui="violet"] .vt-card:nth-child(2n){animation-delay:.03s}
-html[data-ui="violet"] .vt-card:nth-child(3n){animation-delay:.06s}
+@keyframes vtNotifIn{0%{opacity:0;transform:translateX(-22px) scale(.96)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes vtSlideFromRight{0%{opacity:0;transform:translateX(34px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes vtSlideFromLeft{0%{opacity:0;transform:translateX(-34px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes vtCatNext{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+@keyframes vtCatPrev{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+html[data-ui="violet"] .vt-feed > .vt-new{animation:vtNotifIn .44s cubic-bezier(.22,1.18,.36,1) both}
+html[data-ui="violet"] .vt-feed > .vt-new:nth-child(2){animation-delay:.08s}
+html[data-ui="violet"] .vt-feed > .vt-new:nth-child(3){animation-delay:.16s}
+html[data-ui="violet"] .vt-home.vt-enter-right,html[data-ui="violet"] .vt-catalog.vt-enter-right,html[data-ui="violet"] .screen.active.vt-enter-right{animation:vtSlideFromRight .3s cubic-bezier(.22,1,.36,1) both}
+html[data-ui="violet"] .vt-home.vt-enter-left,html[data-ui="violet"] .vt-catalog.vt-enter-left,html[data-ui="violet"] .screen.active.vt-enter-left{animation:vtSlideFromLeft .3s cubic-bezier(.22,1,.36,1) both}
+html[data-ui="violet"] .vt-grid{transition:transform .24s cubic-bezier(.22,1,.36,1);touch-action:pan-y}
+html[data-ui="violet"] .vt-grid.vt-cat-next{animation:vtCatNext .28s cubic-bezier(.22,1,.36,1) both}
+html[data-ui="violet"] .vt-grid.vt-cat-prev{animation:vtCatPrev .28s cubic-bezier(.22,1,.36,1) both}
 html[data-ui="violet"] .cart-product,html[data-ui="violet"] .order-card{animation:vtCardIn .24s ease both}
 html[data-ui="violet"] .vt-card-add.in{animation:vtAddPop .3s cubic-bezier(.34,1.56,.64,1)}
 html[data-ui="violet"] .vt-search{transition:border-color .2s ease,background .2s ease}
@@ -4795,7 +4812,7 @@ html[data-vt="test"] .vt-cathead{position:static;background:transparent;padding:
 html[data-vt="test"] .vt-cathead h1{text-align:left;font-size:34px}
 html[data-vt="test"] .vt-avatar,html[data-vt="test"] .vt-ibtn{border-radius:8px;background:transparent;border:1px solid var(--hairline)}
 html[data-vt="test"] .vt-search{border-radius:8px;background:transparent;border-color:var(--hairline);margin:10px 16px 12px}
-html[data-vt="test"] .vt-seg-wrap{border:0;border-bottom:1px solid var(--hairline);border-radius:0;padding:0;margin:0 16px 14px;overflow-x:auto}
+html[data-vt="test"] .vt-seg-wrap{border:0;border-bottom:1px solid var(--hairline);border-radius:0;padding:0;margin:12px 16px 14px;overflow-x:auto}
 html[data-vt="test"] .vt-seg{gap:20px;padding:0;overflow:visible}
 html[data-vt="test"] .vt-seg-btn{border-radius:0;height:42px;padding:0;background:transparent;color:var(--text-3);font-weight:500}
 html[data-vt="test"] .vt-seg-btn.on{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
@@ -4950,6 +4967,7 @@ html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:end}
         <span>Мои заказы</span><span class="vt-ob-r"><b id="vtOrdersN">0</b><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>
       <div class="vt-dock-in">
+        <span class="vt-dock-pill" id="vtDockPill" aria-hidden="true"></span>
         <button type="button" class="vt-dock-btn" data-vt="home" aria-label="Главная">
           <svg viewBox="0 0 24 24"><path d="M3.6 10.5 12 3.9l8.4 6.6"/><path d="M5.7 9.4v8.9a1.9 1.9 0 0 0 1.9 1.9h8.8a1.9 1.9 0 0 0 1.9-1.9V9.4"/><path d="M9.9 20.2v-5.4h4.2v5.4"/></svg>
         </button>
@@ -10160,9 +10178,14 @@ function goto(screenName) {
     updateCartUI();
     return;
   }
+  const vtPrevIdx = isVtUi() ? vtActiveIndex() : -1;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const scr = document.getElementById('screen-' + screenName);
   if (scr) scr.classList.add('active');
+  if (isVtUi() && scr) {
+    const vtNextIdx = screenName === 'home' ? 0 : screenName === 'catalog' ? 1 : screenName === 'cart' ? 2 : -1;
+    vtPlayEnter(scr, vtPrevIdx, vtNextIdx);
+  }
   if (navScreens.includes(screenName)) {
     document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
     const nb = document.querySelector('.nav-btn[data-screen="' + screenName + '"]');
@@ -10695,6 +10718,7 @@ let hvCat = '';
 let hvSearch = '';
 let hvBound = false;
 let hvSearchOpen = false;
+let vtSwipeMoved = 0;
 
 function hvDockEl() { return document.getElementById('vtDock'); }
 function hvEsc(s) { return esc(s); }
@@ -10745,11 +10769,15 @@ function hvBind() {
     }
   });
   if (cat) cat.addEventListener('click', (e) => {
+    if (Date.now() - vtSwipeMoved < 350) { e.preventDefault(); e.stopPropagation(); return; }
     const seg = e.target.closest('[data-vtcat]');
     if (seg) {
-      hvCat = seg.dataset.vtcat || '';
+      const newKey = seg.dataset.vtcat || '';
+      const keys = vtCatKeys();
+      const dir = keys.indexOf(newKey) - keys.indexOf(hvCat || '');
+      hvCat = newKey;
       try { haptic('light'); } catch (err) {}
-      hvRenderCatalog();
+      hvRenderCatalog(dir);
       return;
     }
     const add = e.target.closest('[data-vtadd]');
@@ -10765,6 +10793,46 @@ function hvBind() {
       if (p) { try { haptic('light'); } catch (err) {} openSheet(p); }
     }
   });
+  /* свайп по каталогу в любом месте переключает категории влево/вправо */
+  if (cat) {
+    let sw = null;
+    const gridEl = document.getElementById('vtGrid');
+    const resetDrag = () => { if (gridEl) { gridEl.style.transition = ''; gridEl.style.transform = ''; } };
+    cat.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { sw = null; return; }
+      if (e.target.closest('#vtSeg') || e.target.closest('input, textarea')) { sw = null; return; }
+      const t = e.touches[0];
+      sw = { x: t.clientX, y: t.clientY, t: Date.now(), dx: 0, dy: 0, axis: 0, id: t.identifier };
+    }, { passive: true });
+    cat.addEventListener('touchmove', (e) => {
+      if (!sw) return;
+      let t = null;
+      for (let i = 0; i < e.touches.length; i++) if (e.touches[i].identifier === sw.id) t = e.touches[i];
+      if (!t) return;
+      sw.dx = t.clientX - sw.x; sw.dy = t.clientY - sw.y;
+      if (!sw.axis) {
+        if (Math.abs(sw.dx) < 8 && Math.abs(sw.dy) < 8) return;
+        sw.axis = Math.abs(sw.dx) > Math.abs(sw.dy) * 1.35 ? 1 : 2;
+        if (sw.axis === 1 && gridEl) gridEl.style.transition = 'none';
+      }
+      if (sw.axis === 1 && gridEl) {
+        const w = Math.max(-80, Math.min(80, sw.dx)) * 0.3;
+        gridEl.style.transform = 'translateX(' + w + 'px)';
+      }
+    }, { passive: true });
+    const finishSwipe = () => {
+      if (!sw) return;
+      const s = sw; sw = null;
+      resetDrag();
+      if (s.axis !== 1) return;
+      if (Math.abs(s.dx) >= 56 && Date.now() - s.t < 700) {
+        vtSwipeMoved = Date.now();
+        try { hvSwitchCat(s.dx < 0 ? 1 : -1); } catch (err) {}
+      }
+    };
+    cat.addEventListener('touchend', finishSwipe, { passive: true });
+    cat.addEventListener('touchcancel', finishSwipe, { passive: true });
+  }
   const si = document.getElementById('vtSearchInput');
   if (si) si.addEventListener('input', () => { hvSearch = si.value; hvRenderCatalog(); });
   const profs = [document.getElementById('vtProfileBtn'), document.getElementById('vtProfileBtn2')];
@@ -10814,9 +10882,28 @@ function hvBind() {
 }
 
 /* ── активация экрана ── */
+function vtActiveIndex() {
+  const a = document.querySelector('.screen.active');
+  if (!a) return -1;
+  if (a.id === 'screen-violet') return hvView === 'catalog' ? 1 : 0;
+  if (a.id === 'screen-cart') return 2;
+  return -1;
+}
+function vtPlayEnter(el, fromIdx, toIdx) {
+  if (!el) return;
+  el.classList.remove('vt-enter-left', 'vt-enter-right');
+  if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+  void el.offsetWidth;
+  el.classList.add(toIdx > fromIdx ? 'vt-enter-right' : 'vt-enter-left');
+  clearTimeout(el._vtEnterT);
+  el._vtEnterT = setTimeout(() => el.classList.remove('vt-enter-left', 'vt-enter-right'), 420);
+}
 function hvActivate(view) {
-  hvView = view === 'catalog' ? 'catalog' : 'home';
-  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  const nextView = view === 'catalog' ? 'catalog' : 'home';
+  const nextIdx = nextView === 'catalog' ? 1 : 0;
+  const prevIdx = vtActiveIndex();
+  hvView = nextView;
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active', 'vt-enter-left', 'vt-enter-right'));
   const scr = document.getElementById('screen-violet');
   if (scr) {
     scr.classList.add('active');
@@ -10825,6 +10912,7 @@ function hvActivate(view) {
   const h = document.getElementById('vtHome'), c = document.getElementById('vtCatalog');
   if (h) h.hidden = hvView !== 'home';
   if (c) c.hidden = hvView !== 'catalog';
+  vtPlayEnter(hvView === 'home' ? h : c, prevIdx, nextIdx);
   /* дорисовываем после переключения, чтобы блоки получили размеры */
   requestAnimationFrame(() => { try { hvRender(); } catch (e) {} });
   document.body.classList.remove('sheet-open', 'vt-sheet-open');
@@ -10864,9 +10952,43 @@ function hvRenderDock() {
   const inViolet = !!(active && active.id === 'screen-violet');
   const onHome = inViolet && hvView === 'home';
   const onCat = inViolet && hvView === 'catalog';
+  const onCart = !!(active && active.id === 'screen-cart');
   dock.classList.toggle('on-home', onHome);
   dock.classList.toggle('on-cat', onCat);
-  dock.classList.toggle('on-cart', !!(active && active.id === 'screen-cart'));
+  dock.classList.toggle('on-cart', onCart);
+  /* скользящая пилюля под активной кнопкой дока */
+  const pill = document.getElementById('vtDockPill');
+  if (pill) {
+    const key = onHome ? 'home' : onCat ? 'catalog' : onCart ? 'cart' : '';
+    const btn = key ? dock.querySelector('.vt-dock-btn[data-vt="' + key + '"]') : null;
+    const inEl = dock.querySelector('.vt-dock-in');
+    if (btn && inEl) {
+      const r = btn.getBoundingClientRect(), pr = inEl.getBoundingClientRect();
+      if (r.width && pr.width) {
+        const place = () => {
+          pill.style.width = r.width + 'px';
+          pill.style.height = r.height + 'px';
+          pill.style.transform = 'translate(' + (r.left - pr.left) + 'px,' + (r.top - pr.top) + 'px)';
+          pill.classList.add('show');
+        };
+        if (dock.dataset.pillReady !== '1') {
+          pill.classList.add('no-anim');
+          place();
+          dock.dataset.pillReady = '1';
+          requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('no-anim')));
+        } else {
+          const rr = btn.getBoundingClientRect(), ppr = inEl.getBoundingClientRect();
+          pill.style.width = rr.width + 'px';
+          pill.style.height = rr.height + 'px';
+          pill.style.transform = 'translate(' + (rr.left - ppr.left) + 'px,' + (rr.top - ppr.top) + 'px)';
+          pill.classList.add('show');
+        }
+      }
+    } else {
+      pill.classList.remove('show');
+      dock.dataset.pillReady = '';
+    }
+  }
   const n = myOrders().length;
   const e = document.getElementById('vtOrdersN');
   if (e) e.textContent = n;
@@ -10921,9 +11043,9 @@ function hvOrderNotifs() {
 let hvOpenStacks = {};
 const HV_IC_ORDER = '<svg viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg>';
 const HV_IC_NEWS = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>';
-function hvFeedCardHTML(n, count) {
+function hvFeedCardHTML(n, count, cls) {
   const time = hvNewsTime(n.ts);
-  return '<div class="vt-feed-card' + (n.act ? ' tap' : '') + '"' + (n.act ? ' data-vtord="' + esc(n.act) + '" role="button" tabindex="0"' : '') + '>'
+  return '<div class="vt-feed-card' + (n.act ? ' tap' : '') + (cls ? ' ' + cls : '') + '"' + (n.act ? ' data-vtord="' + esc(n.act) + '" role="button" tabindex="0"' : '') + '>'
     + '<span class="vt-feed-ic" aria-hidden="true">' + (n.kind === 'order' ? HV_IC_ORDER : HV_IC_NEWS) + '</span>'
     + '<span class="vt-feed-txt"><b>' + esc(n.title) + '</b>'
     + (n.text ? '<span>' + esc(n.text) + '</span>' : '')
@@ -10933,15 +11055,17 @@ function hvFeedCardHTML(n, count) {
     + '</div>';
 }
 /* уведомления одной темы прячутся стопкой: первая видна, остальные под ней */
-function hvFeedStackHTML(key, items) {
+function hvFeedStackHTML(key, items, isNew) {
   if (!items.length) return '';
-  if (items.length === 1) return hvFeedCardHTML(items[0], 1);
+  const ncls = isNew ? ' vt-new' : '';
+  if (items.length === 1) return hvFeedCardHTML(items[0], 1, ncls);
   const open = !!hvOpenStacks[key];
-  return '<div class="vt-stack' + (open ? ' open' : '') + '" data-vtstack="' + esc(key) + '">'
+  return '<div class="vt-stack' + (open ? ' open' : '') + ncls + '" data-vtstack="' + esc(key) + '">'
     + '<div class="vt-stack-front">' + hvFeedCardHTML(items[0], items.length) + '</div>'
     + '<div class="vt-stack-more">' + items.slice(1).map(n => hvFeedCardHTML(n, 1)).join('') + '</div>'
     + '</div>';
 }
+let hvFeedGroupSig = { orders: '', news: '' };
 function hvRenderHome() {
   const feed = document.getElementById('vtFeed');
   if (!feed) return;
@@ -10954,11 +11078,46 @@ function hvRenderHome() {
   }
   const orders = hvOrderNotifs().slice(0, 12).map(n => Object.assign({ kind: 'order' }, n));
   const news = hvNewsList().map(n => ({ kind: 'news', title: n.title, text: n.text, ts: n.ts, act: '' }));
-
-  const html = hvFeedStackHTML('orders', orders) + hvFeedStackHTML('news', news);
+  const ordersSig = JSON.stringify(orders), newsSig = JSON.stringify(news);
+  const sig = ordersSig + '|' + newsSig;
+  if (feed.dataset.hvSig === sig) return; /* не перерисовываем ленту без изменений: анимация не повторяется */
+  feed.dataset.hvSig = sig;
+  const newOrders = hvFeedGroupSig.orders !== ordersSig;
+  const newNews = hvFeedGroupSig.news !== newsSig;
+  hvFeedGroupSig = { orders: ordersSig, news: newsSig };
+  const html = hvFeedStackHTML('orders', orders, newOrders) + hvFeedStackHTML('news', news, newNews);
   feed.innerHTML = html || '<div class="vt-feed-empty">Пока нет уведомлений</div>';
 }
-function hvRenderCatalog() {
+function vtCatKeys() {
+  const cats = (categories || []).filter(c => c.onHome !== false);
+  return [''].concat(cats.map(c => c.key));
+}
+function hvSwitchCat(dir) {
+  const keys = vtCatKeys();
+  const cur = Math.max(0, keys.indexOf(hvCat || ''));
+  const next = Math.max(0, Math.min(keys.length - 1, cur + dir));
+  if (next === cur) return false;
+  hvCat = keys[next];
+  try { haptic('light'); } catch (e) {}
+  hvRenderCatalog(dir > 0 ? 1 : -1);
+  return true;
+}
+function hvCatalogAnim(grid, dir) {
+  if (!grid) return;
+  grid.classList.remove('vt-cat-next', 'vt-cat-prev');
+  if (!dir) return;
+  void grid.offsetWidth;
+  grid.classList.add(dir > 0 ? 'vt-cat-next' : 'vt-cat-prev');
+  clearTimeout(grid._vtCatT);
+  grid._vtCatT = setTimeout(() => grid.classList.remove('vt-cat-next', 'vt-cat-prev'), 380);
+  const seg = document.getElementById('vtSeg');
+  const on = seg && seg.querySelector('.vt-seg-btn.on');
+  if (seg && on) {
+    const target = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2;
+    try { seg.scrollTo({ left: Math.max(0, target), behavior: 'smooth' }); } catch (e) {}
+  }
+}
+function hvRenderCatalog(dir) {
   const seg = document.getElementById('vtSeg');
   const grid = document.getElementById('vtGrid');
   if (!seg || !grid) return;
@@ -10984,6 +11143,7 @@ function hvRenderCatalog() {
   if (term) list = list.map(p => ({ p, sc: productSearchScore(p, term) })).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).map(x => x.p);
   if (!list.length) {
     grid.innerHTML = '<div class="vt-empty-state"><b>Ничего не найдено</b>' + (term ? 'Попробуйте изменить запрос' : 'Загляните позже — магазин пополняется') + '</div>';
+    hvCatalogAnim(grid, dir);
     return;
   }
   grid.innerHTML = list.map(p => {
@@ -11008,6 +11168,7 @@ function hvRenderCatalog() {
       + '</span></div></div>'
       + '</button>';
   }).join('');
+  hvCatalogAnim(grid, dir);
 }
 
 /* ── добавление в корзину ── */
