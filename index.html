@@ -4525,7 +4525,7 @@ html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::after{content:"";po
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::before{left:7px;right:7px;top:5px;bottom:-7px}
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front::after{left:15px;right:15px;top:10px;bottom:-10px;background:var(--vt-card-3);opacity:.85}
 html[data-ui="violet"] .vt-stack:not(.open) .vt-stack-front:active .vt-feed-card{transform:scale(.985)}
-html[data-ui="violet"] .vt-stack-more{display:flex;flex-direction:column;gap:10px;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .34s var(--nav-ease),opacity .24s ease,margin-top .3s var(--nav-ease)}
+html[data-ui="violet"] .vt-stack-more{display:flex;flex-direction:column;gap:10px;overflow:hidden;max-height:0;opacity:0;margin-top:0}
 html[data-ui="violet"] .vt-stack.open .vt-stack-more{max-height:1600px;opacity:1;margin-top:10px}
 html[data-ui="violet"] .vt-feed-count{flex:none;align-self:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--fill-2);color:var(--vt-t2);font-size:11.5px;font-weight:750;display:inline-flex;align-items:center;justify-content:center}
 html[data-ui="violet"] .vt-stack.open .vt-feed-count{display:none}
@@ -4601,7 +4601,7 @@ html[data-ui="violet"] .vt-dock-badge.show{display:inline-flex}
 html[data-ui="violet"] body.vt-sheet-open .vt-dock{opacity:0;pointer-events:none;transform:translate(-50%,120%)}
 
 /* ── остальные экраны в единой гамме темы ── */
-html[data-ui="violet"] .topbar{background:transparent;border-bottom:0;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+html[data-ui="violet"] .topbar{background:transparent;border-bottom:0;padding:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 14px) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 html[data-ui="violet"] .topbar-title{flex:1;justify-content:center;text-align:center;color:var(--vt-t1);font-size:31px!important;line-height:1.1;font-weight:800;letter-spacing:-.035em}
 html[data-ui="violet"] .topbar-sub{color:var(--vt-t2)}
 html[data-ui="violet"] .topbar .brand-wordmark{display:none}
@@ -4748,10 +4748,6 @@ html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
 @keyframes vtAddPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 html[data-ui="violet"] .vt-home:not([hidden]),html[data-ui="violet"] .vt-catalog:not([hidden]){animation:vtPane .22s ease both}
 html[data-ui="violet"] .vt-card{animation:vtCardIn .26s ease both}
-html[data-ui="violet"] .vt-feed-card{animation:vtCardIn .26s ease both}
-html[data-ui="violet"] .vt-stack:nth-child(2) > .vt-stack-front .vt-feed-card{animation-delay:.05s}
-html[data-ui="violet"] .vt-stack:nth-child(3) > .vt-stack-front .vt-feed-card{animation-delay:.1s}
-html[data-ui="violet"] .vt-stack.open .vt-stack-more .vt-feed-card{animation:vtPane .22s ease both}
 html[data-ui="violet"] .vt-card:nth-child(2n){animation-delay:.03s}
 html[data-ui="violet"] .vt-card:nth-child(3n){animation-delay:.06s}
 html[data-ui="violet"] .cart-product,html[data-ui="violet"] .order-card{animation:vtCardIn .24s ease both}
@@ -4932,7 +4928,7 @@ html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:end}
 
       <div class="vt-catalog" id="vtCatalog" hidden>
         <div class="vt-cathead">
-          <span class="vt-cat-spacer" aria-hidden="true"></span>
+          <button type="button" class="vt-ibtn" id="vtAdminBtn" aria-label="Админ-панель" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.3-2.8 8.2-7 9.6-4.2-1.4-7-5.3-7-9.6V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></button>
           <h1>Каталог</h1>
           <button type="button" class="vt-ibtn" id="vtSearchBtn2" aria-label="Поиск">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -10773,6 +10769,13 @@ function hvBind() {
   if (si) si.addEventListener('input', () => { hvSearch = si.value; hvRenderCatalog(); });
   const profs = [document.getElementById('vtProfileBtn'), document.getElementById('vtProfileBtn2')];
   profs.forEach(b => { if (b) b.addEventListener('click', () => { try { haptic('light'); } catch (err) {} goto('profile'); }); });
+  const adminBtn = document.getElementById('vtAdminBtn');
+  if (adminBtn) adminBtn.addEventListener('click', () => {
+    try { haptic('light'); } catch (err) {}
+    if (!isMeAdmin()) { toast('Доступ только для администраторов', 'block'); return; }
+    try { window.location.href = new URL('admin.html', window.location.href).href; }
+    catch (err) { window.location.href = 'admin.html'; }
+  });
   const logo = document.getElementById('vtLogoBtn');
   if (logo) logo.addEventListener('click', () => { try { haptic('light'); } catch (err) {} hvActivate('home'); });
   const sb1 = document.getElementById('vtSearchBtn');
@@ -10877,6 +10880,8 @@ function hvRenderProfileBits() {
   const u = getTgUser();
   const letter = (u && (u.name || u.username || u.first_name)) ? (String(u.name || u.username || u.first_name).trim().charAt(0) || '?').toUpperCase() : '?';
   ['vtAvatarLetter', 'vtAvatarLetter2'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = letter; });
+  const ab = document.getElementById('vtAdminBtn');
+  if (ab) ab.hidden = !isMeAdmin();
   hvRenderDock();
 }
 function hvNewsTime(ts) {
@@ -10949,19 +10954,8 @@ function hvRenderHome() {
   }
   const orders = hvOrderNotifs().slice(0, 12).map(n => Object.assign({ kind: 'order' }, n));
   const news = hvNewsList().map(n => ({ kind: 'news', title: n.title, text: n.text, ts: n.ts, act: '' }));
-  const info = [];
-  if (settings.acceptOrders !== false) {
-    info.push({
-      kind: 'info', title: 'Магазин открыт',
-      text: freeDeliveryFrom() > 0 ? 'Доставка бесплатно от ' + hvPrice(freeDeliveryFrom()) : 'Принимаем заказы',
-      ts: 0, act: ''
-    });
-  } else {
-    info.push({ kind: 'info', title: 'Магазин закрыт', text: 'Загляните позже — мы скоро вернёмся', ts: 0, act: '' });
-  }
-  info.push({ kind: 'info', title: 'Комиссия за перевод ' + hvPrice(TRANSFER_FEE_FLAT), text: 'Комиссия включена в сумму заказа', ts: 0, act: '' });
 
-  const html = hvFeedStackHTML('orders', orders) + hvFeedStackHTML('news', news) + hvFeedStackHTML('info', info);
+  const html = hvFeedStackHTML('orders', orders) + hvFeedStackHTML('news', news);
   feed.innerHTML = html || '<div class="vt-feed-empty">Пока нет уведомлений</div>';
 }
 function hvRenderCatalog() {
