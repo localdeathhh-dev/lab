@@ -1238,6 +1238,7 @@ function ensureData() {
   });
   delete data.orders;
   delete data.deletedOrders;
+  data.products.forEach(p => { if (p && 'desc' in p) delete p.desc; });
   if (!data.categories.length) data.categories = DEFAULT_CATS.map(c => Object.assign({}, c));
   if (!data.banners.length) data.banners = DEFAULT_BANNERS.map(b => Object.assign({}, b));
   if (!Array.isArray(data.districts) || !data.districts.length) data.districts = DEFAULT_DISTRICTS.map(d => Object.assign({}, d));
@@ -1775,7 +1776,7 @@ function closeModal() { $('#modal').classList.remove('show'); $('#modalCard').in
 function openProduct(id) {
   const isNew = id === null || id === undefined;
   const source = isNew
-    ? { id: Date.now(), cat: (data.categories[0] || {}).key || '', title: '', desc: '', price: 0, img: '', tags: [], groups: [], hidden: false, popular: false }
+    ? { id: Date.now(), cat: (data.categories[0] || {}).key || '', title: '', price: 0, img: '', tags: [], groups: [], hidden: false, popular: false }
     : JSON.parse(JSON.stringify(data.products.find(p => String(p.id) === String(id)) || {}));
   if (!source) return;
   let groups = source.groups || [];
@@ -1787,7 +1788,6 @@ function openProduct(id) {
     + '<div class="field full"><label>Название</label><input class="input" id="pTitle" value="' + esc(source.title || '') + '"></div>'
     + '<div class="field"><label>Цена, ₽</label><input class="input" id="pPrice" type="number" inputmode="numeric" value="' + (Number(source.price) || 0) + '"></div>'
     + '<div class="field"><label>Категория</label><select class="input" id="pCat">' + data.categories.map(c => '<option value="' + esc(c.key) + '"' + (c.key === source.cat ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('') + '</select></div>'
-    + '<div class="field full"><label>Описание</label><textarea class="input" id="pDesc">' + esc(source.desc || '') + '</textarea></div>'
     + '<div class="field full"><label>Фото: ссылка или файл</label><div class="img-row"><input class="input" id="pImg" value="' + esc(source.img || '') + '" placeholder="https://…"><label class="btn ghost sm" style="flex:none">Файл<input id="pImgFile" type="file" accept="image/*" hidden></label>'
     + '<button class="btn ghost sm" id="pRotate" type="button" style="flex:none" title="Повернуть на 90°">↻ 90°</button></div>'
     + '<img class="img-prev" id="pImgPrev" src="' + esc(source.img || '') + '" alt="" style="' + (source.img ? '' : 'display:none') + ';transform:rotate(' + rot + 'deg)"></div>'
@@ -1918,21 +1918,42 @@ function openProduct(id) {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     pickImageFile(f, (uri) => {
+      rot = 0;
       $('#pImg').value = uri;
       const prev = $('#pImgPrev');
       prev.src = uri;
+      prev.style.transform = '';
       prev.style.display = '';
     });
   });
-  $('#pRotate').addEventListener('click', () => {
-    rot = (rot + 90) % 360;
-    const prev = $('#pImgPrev');
-    prev.style.transform = 'rotate(' + rot + 'deg)';
+  $('#pRotate').addEventListener('click', async () => {
+    const input = $('#pImg');
+    const src = input.value.trim();
+    if (!src) { toast('Сначала добавьте фото', 'err'); return; }
+    const btn = $('#pRotate');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const uri = await rotateImageSrc(src, (rot + 90) % 360);
+      rot = 0;
+      input.value = uri;
+      const prev = $('#pImgPrev');
+      prev.src = uri;
+      prev.style.transform = '';
+      prev.style.display = '';
+      toast('Фото повёрнуто', 'ok');
+    } catch (e) {
+      toast('Не удалось повернуть фото' + (e && e.message === 'load' ? ': файл недоступен для обработки' : ''), 'err');
+    }
+    btn.disabled = false;
   });
   $('#pImg').addEventListener('input', () => {
     const prev = $('#pImgPrev');
-    prev.src = $('#pImg').value;
-    prev.style.display = $('#pImg').value ? '' : 'none';
+    const src = $('#pImg').value.trim();
+    rot = 0;
+    prev.style.transform = '';
+    prev.src = src;
+    prev.style.display = src ? '' : 'none';
   });
   $('#pSave').addEventListener('click', async () => {
     const title = $('#pTitle').value.trim();
@@ -1942,7 +1963,6 @@ function openProduct(id) {
       cat: $('#pCat').value,
       title,
       price: Math.max(0, parseInt($('#pPrice').value, 10) || 0),
-      desc: $('#pDesc').value.trim(),
       img: $('#pImg').value.trim(),
       tags: $('#pTags').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3),
       tag: ($('#pBadge') ? $('#pBadge').value.trim() : ''),
@@ -1975,6 +1995,62 @@ function openProduct(id) {
     } catch (error) {
       toast('Не удалось сохранить товар', 'err');
     }
+  });
+}
+
+function uploadImageBlob(blob, ext) {
+  return new Promise((resolve, reject) => {
+    const toData = () => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('read'));
+      reader.readAsDataURL(blob);
+    };
+    if (!session) { toData(); return; }
+    const path = 'products/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    api('/storage/v1/object/media/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': blob.type || 'image/jpeg', 'x-upsert': 'false' },
+      body: blob
+    }).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      resolve(SUPABASE_URL + '/storage/v1/object/public/media/' + path);
+    }).catch(() => {
+      toast('Storage недоступен — фото сохранено в базу', 'warn');
+      toData();
+    });
+  });
+}
+
+function rotateImageSrc(src, deg) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    if (!/^data:/i.test(src)) img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error('empty')); return; }
+        const MAX = 1600;
+        const k = Math.min(1, MAX / Math.max(w, h));
+        const sw = Math.max(1, Math.round(w * k)), sh = Math.max(1, Math.round(h * k));
+        const swap = deg % 180 !== 0;
+        const cw = swap ? sh : sw, ch = swap ? sw : sh;
+        const c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        const ctx = c.getContext('2d');
+        const isPng = /^data:image\/png/i.test(src) || /\.png(\?|#|$)/i.test(src);
+        if (!isPng) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); }
+        ctx.translate(cw / 2, ch / 2);
+        ctx.rotate(deg * Math.PI / 180);
+        ctx.drawImage(img, -sw / 2, -sh / 2, sw, sh);
+        c.toBlob(blob => {
+          if (!blob) { reject(new Error('encode')); return; }
+          uploadImageBlob(blob, isPng ? 'png' : 'jpg').then(resolve, reject);
+        }, isPng ? 'image/png' : 'image/jpeg', 0.9);
+      } catch (e) { reject(e); }
+    };
+    img.onerror = () => reject(new Error('load'));
+    img.src = src;
   });
 }
 
@@ -2517,8 +2593,7 @@ function saveExportOptions() {
     stock: !$('#optStock') || $('#optStock').checked,
     extra: !$('#optExtra') || $('#optExtra').checked,
     hidden: !$('#optHidden') || $('#optHidden').checked,
-    category: !$('#optCategory') || $('#optCategory').checked,
-    desc: !$('#optDesc') || $('#optDesc').checked
+    category: !$('#optCategory') || $('#optCategory').checked
   };
   try { localStorage.setItem('cl_export_opts', JSON.stringify(opts)); } catch (e) {}
   return opts;
@@ -2553,7 +2628,6 @@ function productExportText(product, opts) {
   if (opts.category) head.push('📁 ' + esc(catLabel(product.cat)));
   if (opts.price) head.push('💰 ' + money(price));
   if (opts.count) head.push('🎨 Вариантов: ' + visible.length);
-  if (opts.desc && product.desc) head.push(esc(product.desc));
 
   const lines = visible.map(v => flavorLine(v, opts));
   const tail = '📦 Всего: ' + totalQty + ' шт. — ' + money(totalSum);
@@ -2681,7 +2755,6 @@ function renderExport() {
     + check('optStock', 'Остатки', opts.stock)
     + check('optExtra', 'Наценки', opts.extra)
     + check('optCategory', 'Категория', opts.category)
-    + check('optDesc', 'Описание', opts.desc)
     + check('optHidden', 'Включая скрытые товары', opts.hidden)
     + '</div>'
     + '<div class="toolbar" style="margin-top:12px"><button class="btn" id="exportStart">Выгрузить все товары</button>'

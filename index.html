@@ -3254,7 +3254,7 @@ input[type="color"]::-moz-color-swatch { border: none; border-radius: 8px; }
 #sheetVariants [hidden], #variantEmpty[hidden] { display:none !important; }
 .variant-empty { margin:8px 0; color:var(--text-2); font-size:12px; line-height:1.5; }
 .pickup-info { border-radius:17px; padding:14px 15px; margin:0 0 17px; }
-.pickup-info p { font-size:13px; line-height:1.5; margin:7px 0 12px; }
+.pickup-info p { font-size:13px; line-height:1.5; margin:0 0 12px; }
 .pickup-info small { display:block; color:var(--text-2); font-size:11px; line-height:1.4; margin-top:9px; }
 .pickup-maps { display:flex; gap:8px; }
 .pickup-maps a { flex:1; text-align:center; padding:10px 5px; background:var(--fill); color:var(--text); border:1px solid var(--hairline); border-radius:11px; text-decoration:none; font-size:12px; font-weight:600; }
@@ -4722,16 +4722,16 @@ html[data-ui="violet"] .method-chip,html[data-ui="violet"] .district-chip{backgr
 html[data-ui="violet"] .method-chip.active,html[data-ui="violet"] .district-chip.active{background:var(--vt-on);border-color:transparent;color:var(--vt-ink)}
 html[data-ui="violet"] .district-chip small{background:var(--fill-2);color:var(--vt-t2)}
 html[data-ui="violet"] .district-chip.active small{background:rgba(0,0,0,.14);color:var(--vt-ink)}
-html[data-ui="violet"] .pickup-info{background:var(--vt-card-2)!important;border:1px solid var(--vt-line);border-radius:16px;color:var(--vt-t1);padding:12px 14px;margin-bottom:14px}
-html[data-ui="violet"] .pickup-info p{color:var(--vt-t1);margin:0 0 10px}
-html[data-ui="violet"] .pickup-info p:last-of-type{margin-bottom:0}
+html[data-ui="violet"] .pickup-info{display:flex;flex-direction:column;gap:12px;background:var(--vt-card-2)!important;border:1px solid var(--vt-line);border-radius:16px;color:var(--vt-t1);padding:14px 16px;margin:0 0 14px}
+html[data-ui="violet"] .pickup-info p{color:var(--vt-t1);margin:0;font-size:13.5px;line-height:1.45}
 html[data-ui="violet"] .pickup-info small{display:none}
 html[data-ui="violet"] #payRow .pay-card{height:150px}
 html[data-ui="violet"] .pay-model{height:96px}
 html[data-ui="violet"] .pay-caption{padding:12px 15px;align-items:center}
 html[data-ui="violet"] .pay-caption strong{font-size:15px;line-height:1.15}
 html[data-ui="violet"] .pay-caption small{display:none}
-html[data-ui="violet"] .pickup-maps a{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);border-radius:14px}
+html[data-ui="violet"] .pickup-maps{gap:8px}
+html[data-ui="violet"] .pickup-maps a{padding:11px 8px;background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t1);border-radius:12px;font-size:12.5px;line-height:1.2}
 html[data-ui="violet"] .receipt-clock{background:var(--vt-card-2);border:1px solid var(--vt-line);border-radius:20px}
 html[data-ui="violet"] .receipt-days button{background:var(--fill);border:1px solid var(--vt-line);color:var(--vt-t2);border-radius:14px}
 html[data-ui="violet"] .receipt-days button.on{background:var(--vt-on);color:var(--vt-ink);border-color:transparent}
@@ -4945,7 +4945,7 @@ html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:end}
 
       <div class="vt-catalog" id="vtCatalog" hidden>
         <div class="vt-cathead">
-          <button type="button" class="vt-ibtn" id="vtAdminBtn" aria-label="Админ-панель" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.3-2.8 8.2-7 9.6-4.2-1.4-7-5.3-7-9.6V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></button>
+          <span class="vt-cat-spacer" aria-hidden="true"></span>
           <h1>Каталог</h1>
           <button type="button" class="vt-ibtn" id="vtSearchBtn2" aria-label="Поиск">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -5173,10 +5173,6 @@ html[data-vt="test"] .vt-cathead .vt-ibtn{justify-self:end}
     <div class="sheet-close" id="sheetCloseBtn"><svg viewBox="0 0 24 24" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
   </div>
   <div class="sheet-block glass sheet-title-block"><h3 id="sheetTitle"></h3></div>
-  <div class="sheet-block glass" id="sheetDescBlock">
-    <div class="variant-label">Описание</div>
-    <p class="desc" id="sheetDesc" style="margin:0;"></p>
-  </div>
   <div class="sheet-block glass" id="sheetVariantsBlock"><div id="sheetVariants"></div><p class="variant-empty" id="variantEmpty" hidden>Подходящих вариантов нет. Попробуйте другой запрос.</p></div>
   <div class="sheet-block glass" id="sheetReviews"></div>
   </div>
@@ -6116,6 +6112,7 @@ function catIconSVG(cat, size, sw) {
 }
 /* ─────────────────────────────── STATE ──────────────────────────────── */
 let products = LS.get('cl_products', null);
+if (Array.isArray(products)) products.forEach(p => { if (p && 'desc' in p) delete p.desc; });
 let categories = LS.get('cl_cats', null);
 let banners = LS.get('cl_banners', null);
 let settings = Object.assign({}, DEFAULT_SETTINGS, LS.get('cl_settings', {}));
@@ -6195,7 +6192,7 @@ async function syncOrderStatuses() {
     rows.forEach(r => { if (r && r.id) map[r.id] = r.status; });
     let changed = false;
     localOrders.forEach(o => {
-      if (map[o.id] && map[o.id] !== o.status) { o.status = map[o.id]; changed = true; }
+      if (map[o.id] && map[o.id] !== o.status) { o.status = map[o.id]; o.statusAt = Date.now(); changed = true; }
     });
     if (changed) {
       LS.set('cl_orders', localOrders);
@@ -6376,7 +6373,7 @@ function applyCloudDoc(doc, silent) {
     localOrders = mergeOrders(localOrders, doc.orders, LS.get('cl_ord_del', []));
     LS.set('cl_orders', localOrders); changed = true;
   }
-  if (Array.isArray(doc.products) && doc.products.length) { products = doc.products; LS.set('cl_products', products); changed = true; }
+  if (Array.isArray(doc.products) && doc.products.length) { products = doc.products; products.forEach(p => { if (p && 'desc' in p) delete p.desc; }); LS.set('cl_products', products); changed = true; }
   if (Array.isArray(doc.categories) && doc.categories.length) {
     categories = doc.categories;
     ensureCatColors();
@@ -6688,7 +6685,7 @@ function rxRender() {
   const sort = String(rxSortBy || 'default');
   let list = products.filter(p => !p.hidden);
   if (rxCat) list = list.filter(p => p.cat === rxCat);
-  if (term) list = list.filter(p => ((p.title || '') + ' ' + (p.desc || '')).toLowerCase().includes(term));
+  if (term) list = list.filter(p => (p.title || '').toLowerCase().includes(term));
   if (sort === 'asc') list = list.slice().sort((a, b) => (a.price || 0) - (b.price || 0));
   else if (sort === 'desc') list = list.slice().sort((a, b) => (b.price || 0) - (a.price || 0));
   else if (sort === 'name') list = list.slice().sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ru'));
@@ -7103,7 +7100,7 @@ function searchWordsMatch(query, text) {
 }
 function productSearchScore(p,query) {
   const variants=(p.groups||[]).map(g=>g.label+' '+(g.options||[]).map(o=>typeof o==='string'?o:o.name).join(' ')).join(' ');
-  const all=[p.title,p.desc,labelFor(p.cat),variants].join(' ');
+  const all=[p.title,labelFor(p.cat),variants].join(' ');
   if(!searchWordsMatch(query,all))return 0;
   const q=searchNormalize(query),title=searchNormalize(p.title);
   return title.includes(q)?100:searchWordsMatch(query,p.title)?75:searchWordsMatch(query,variants)?50:10;
@@ -7435,14 +7432,10 @@ function openSheet(p) {
   media.innerHTML = (p.img ? '<img src="' + esc(p.img) + '" alt="" decoding="async"' + (srotCss ? ' style="' + srotCss + '"' : '') + ' onerror="this.style.display=\'none\'">' : '')
     + '<div class="sheet-close" id="sheetCloseBtn2"><svg viewBox="0 0 24 24" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></div>';
   document.getElementById('sheetTitle').textContent = p.title;
-  document.getElementById('sheetDesc').textContent = p.desc || '';
-  document.getElementById('sheetDescBlock').style.display = p.desc ? '' : 'none';
 
   document.getElementById('singleQtyBlock').style.display = (p.groups || []).length === 0 ? 'inline-flex' : 'none';
   const vb = document.getElementById('sheetVariantsBlock');
   if (vb) vb.style.display = (p.groups || []).length ? '' : 'none';
-  const db = document.getElementById('sheetDescBlock');
-  if (db) db.style.display = String(p.desc || '').trim() ? '' : 'none';
   document.getElementById('sheetQtyInp').value = sheetQty;
 
   renderVariantGroups();
@@ -9146,7 +9139,7 @@ function adminProductsHTML() {
   if (adminReviewsId !== null) return adminReviewsHTML();
   if (editProductId !== null) {
     const isNew = editProductId === 'new';
-    const p = isNew ? { id: Date.now(), cat: categories[0] ? categories[0].key : '', title: '', desc: '', price: 0, img: '', groups: [] } : products.find(x => String(x.id) === String(editProductId));
+    const p = isNew ? { id: Date.now(), cat: categories[0] ? categories[0].key : '', title: '', price: 0, img: '', groups: [] } : products.find(x => String(x.id) === String(editProductId));
     if (!p) { editProductId = null; return adminProductsHTML(); }
     editGroups = (p.groups || []).map(g => ({
       label: g.label || '',
@@ -9167,7 +9160,6 @@ function adminProductsHTML() {
       + '<input class="chk-input" id="pf_img" value="' + esc(p.img || '') + '" placeholder="URL фото или выберите из галереи" style="flex:1;min-width:0;">'
       + '<div class="mini-btn img-pick" data-for="pf_img" style="flex:none;padding:12px 14px;">' + ic('camera') + '</div>'
       + '</div><p class="note" style="margin-top:6px;">Камера — выбрать фото из галереи (сожмётся до ~900px) или вставьте ссылку</p></div>'
-      + '<div class="chk-field"><div class="chk-label">Описание</div><textarea class="chk-input" id="pf_desc">' + esc(p.desc || '') + '</textarea></div>'
       + '<div class="chk-field"><div class="chk-label">Свои теги (через запятую, до 3)</div>'
       + '<input class="chk-input" id="pf_tags" value="' + esc((Array.isArray(p.tags) ? p.tags : []).join(', ')) + '" placeholder="новинка, хит, -20%"></div>'
       + '<div class="chk-field"><div class="chk-label">Видимость в каталоге</div>'
@@ -9238,7 +9230,6 @@ function wireAdminProducts() {
     const price = parseInt(body.querySelector('#pf_price').value, 10) || 0;
     let cat = body.querySelector('#pf_cat').value;
     const img = body.querySelector('#pf_img').value.trim();
-    const desc = body.querySelector('#pf_desc').value.trim();
     const tags = (body.querySelector('#pf_tags') ? body.querySelector('#pf_tags').value : '')
       .split(',').map(t => t.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 3);
     const hidden = !body.querySelector('#pf_visible').classList.contains('on');
@@ -9265,9 +9256,9 @@ function wireAdminProducts() {
           return opt;
         })
       }));
-    if (p) { Object.assign(p, { title, price, cat, img, desc, tags, hidden, popular, groups: cleanGroups }); logAction('Изменён товар: ' + title); }
+    if (p) { Object.assign(p, { title, price, cat, img, tags, hidden, popular, groups: cleanGroups }); delete p.desc; logAction('Изменён товар: ' + title); }
     else {
-      products.push({ id: Date.now(), cat, title, desc, tags, price, img, groups: cleanGroups, hidden, popular });
+      products.push({ id: Date.now(), cat, title, tags, price, img, groups: cleanGroups, hidden, popular });
       logAction('Добавлен товар: ' + title);
     }
     editProductId = null;
@@ -10719,6 +10710,18 @@ let hvSearch = '';
 let hvBound = false;
 let hvSearchOpen = false;
 let vtSwipeMoved = 0;
+let vtAdmTaps = [];
+function vtAdmTap() {
+  const now = Date.now();
+  vtAdmTaps = vtAdmTaps.filter(t => now - t < 5000);
+  vtAdmTaps.push(now);
+  if (vtAdmTaps.length >= 7) {
+    vtAdmTaps = [];
+    try { haptic('medium'); } catch (e) {}
+    try { window.location.href = new URL('admin.html', window.location.href).href; }
+    catch (e) { window.location.href = 'admin.html'; }
+  }
+}
 
 function hvDockEl() { return document.getElementById('vtDock'); }
 function hvEsc(s) { return esc(s); }
@@ -10750,16 +10753,34 @@ function hvBind() {
       const key = stack.dataset.vtstack;
       const isOpen = stack.classList.contains('open');
       const front = e.target.closest('.vt-stack-front');
+      const more = stack.querySelector('.vt-stack-more');
       if (!isOpen) {
         try { haptic('light'); } catch (err) {}
         hvOpenStacks[key] = true;
+        if (more) {
+          more.style.maxHeight = '0px';
+          void more.offsetHeight;
+          more.style.maxHeight = more.scrollHeight + 'px';
+        }
         stack.classList.add('open');
         return;
       }
       if (front) {
         try { haptic('light'); } catch (err) {}
         hvOpenStacks[key] = false;
-        stack.classList.remove('open');
+        if (more) {
+          const h = more.getBoundingClientRect().height;
+          more.style.maxHeight = h + 'px';
+          void more.offsetHeight;
+          stack.classList.remove('open');
+          requestAnimationFrame(() => { more.style.maxHeight = '0px'; });
+          clearTimeout(stack._vtClosedT);
+          stack._vtClosedT = setTimeout(() => {
+            if (!stack.classList.contains('open')) more.style.maxHeight = '';
+          }, 470);
+        } else {
+          stack.classList.remove('open');
+        }
         return;
       }
     }
@@ -10837,13 +10858,8 @@ function hvBind() {
   if (si) si.addEventListener('input', () => { hvSearch = si.value; hvRenderCatalog(); });
   const profs = [document.getElementById('vtProfileBtn'), document.getElementById('vtProfileBtn2')];
   profs.forEach(b => { if (b) b.addEventListener('click', () => { try { haptic('light'); } catch (err) {} goto('profile'); }); });
-  const adminBtn = document.getElementById('vtAdminBtn');
-  if (adminBtn) adminBtn.addEventListener('click', () => {
-    try { haptic('light'); } catch (err) {}
-    if (!isMeAdmin()) { toast('Доступ только для администраторов', 'block'); return; }
-    try { window.location.href = new URL('admin.html', window.location.href).href; }
-    catch (err) { window.location.href = 'admin.html'; }
-  });
+  const homeTitle = document.getElementById('vtTitle');
+  if (homeTitle) homeTitle.addEventListener('click', () => vtAdmTap());
   const logo = document.getElementById('vtLogoBtn');
   if (logo) logo.addEventListener('click', () => { try { haptic('light'); } catch (err) {} hvActivate('home'); });
   const sb1 = document.getElementById('vtSearchBtn');
@@ -10869,6 +10885,7 @@ function hvBind() {
     const b = e.target.closest('[data-vt]');
     if (!b) return;
     const to = b.dataset.vt;
+    if (to === 'home') vtAdmTap();
     try { haptic('light'); } catch (err) {}
     if (to === 'home' || to === 'catalog') {
       if (document.getElementById('screen-violet').classList.contains('active') && hvView === to) return;
@@ -11002,8 +11019,6 @@ function hvRenderProfileBits() {
   const u = getTgUser();
   const letter = (u && (u.name || u.username || u.first_name)) ? (String(u.name || u.username || u.first_name).trim().charAt(0) || '?').toUpperCase() : '?';
   ['vtAvatarLetter', 'vtAvatarLetter2'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = letter; });
-  const ab = document.getElementById('vtAdminBtn');
-  if (ab) ab.hidden = !isMeAdmin();
   hvRenderDock();
 }
 function hvNewsTime(ts) {
@@ -11025,6 +11040,7 @@ function hvNewsList() {
 /* уведомления о статусе моего заказа: подтверждён / отменён / отдан */
 function hvOrderNotifs() {
   const out = [];
+  const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
   myOrders().forEach(o => {
     const st = o.status || 'new';
     let title = '';
@@ -11036,6 +11052,8 @@ function hvOrderNotifs() {
       : st === 'canceled' ? 'Заказ отменён. Подробности — в «Моих заказах»'
       : 'Спасибо за покупку!';
     const ts = Date.parse(o.statusAt || o.updatedAt || o.createdAt || '') || 0;
+    /* только заказы, у которых статус менялся не более 2 дней назад */
+    if (!ts || ts < cutoff) return;
     out.push({ title, text: sub, ts, act: 'orders' });
   });
   return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
@@ -11088,9 +11106,11 @@ function hvRenderHome() {
   const html = hvFeedStackHTML('orders', orders, newOrders) + hvFeedStackHTML('news', news, newNews);
   feed.innerHTML = html || '<div class="vt-feed-empty">Пока нет уведомлений</div>';
 }
+function vtCatsVisible() {
+  return (categories || []).filter(c => c && c.onHome !== false && (products || []).some(p => p && !p.hidden && p.cat === c.key));
+}
 function vtCatKeys() {
-  const cats = (categories || []).filter(c => c.onHome !== false);
-  return [''].concat(cats.map(c => c.key));
+  return [''].concat(vtCatsVisible().map(c => c.key));
 }
 function hvSwitchCat(dir) {
   const keys = vtCatKeys();
@@ -11121,7 +11141,7 @@ function hvRenderCatalog(dir) {
   const seg = document.getElementById('vtSeg');
   const grid = document.getElementById('vtGrid');
   if (!seg || !grid) return;
-  const cats = (categories || []).filter(c => c.onHome !== false);
+  const cats = vtCatsVisible();
   const all = [{ key: '', label: 'Все', cat: null }].concat(cats.map(c => ({ key: c.key, label: c.label, cat: c })));
   if (hvCat && !all.some(c => c.key === hvCat)) hvCat = '';
   const segSig = all.map(c => c.key + '=' + c.label + '=' + String((c.cat && (c.cat.emoji || c.cat.icon)) || '')).join('|');
