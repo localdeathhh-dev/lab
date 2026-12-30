@@ -7993,6 +7993,7 @@ function openCheckout() {
   refreshPayChips();
   updateCheckoutTotals();
   chkOverlay.classList.add('show'); chkSheet.classList.add('show');
+  requestAnimationFrame(alignReceiptWheels);
   pushLayer('checkout', closeCheckoutUI);
   chkSheet.querySelector('.sheet-body').scrollTop = 0;
   if (window.CloudPay3D) window.CloudPay3D.open();
@@ -8376,7 +8377,8 @@ function updateMixedPayment(base) {
 ['mixedCash','mixedTransfer'].forEach(id=>document.getElementById(id).addEventListener('input',()=>updateCheckoutTotals()));
 
 let receiptMode='scheduled',receiptDay=0,receiptHour=12,receiptMinute=0;
-let receiptWheelsReady=false,receiptWheelMute=false,receiptEpoch=0,receiptAlignTimer;
+let receiptWheelsBound=false,receiptWheelMute=false,receiptEpoch=0,receiptAlignTimer;
+let receiptHourVals=[],receiptMinVals=[];
 const receiptZone='Asia/Yekaterinburg';
 function receiptNow() {
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:receiptZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
@@ -8415,7 +8417,7 @@ function paintReceiptClock() {
   receiptNormalize();
   document.getElementById('receiptClock').hidden=receiptMode!=='scheduled';
   document.querySelectorAll('[data-receipt-mode]').forEach(b=>b.classList.toggle('on',b.dataset.receiptMode===receiptMode));
-  const todayOpen = receiptTodayOpen(), minM = receiptTodayMin();
+  const todayOpen = receiptTodayOpen();
   document.querySelectorAll('[data-receipt-day]').forEach(b=>{
     const d = +b.dataset.receiptDay;
     const off = d === 0 && !todayOpen;
@@ -8423,51 +8425,115 @@ function paintReceiptClock() {
     b.disabled = off;
     b.classList.toggle('off', off);
   });
-  const hw = document.getElementById('receiptHourWheel'), mw = document.getElementById('receiptMinuteWheel');
-  if (hw) hw.querySelectorAll('[data-clock-value]').forEach(b=>{
-    const v = +b.dataset.clockValue;
-    const past = receiptDay === 0 && (v * 60 + 55 < minM);
-    const on = v === receiptHour;
-    b.classList.toggle('on', on); b.classList.toggle('off', past); b.disabled = past;
-    b.setAttribute('aria-selected', String(on));
-    if (on) hw.setAttribute('aria-activedescendant', b.id);
-  });
-  if (mw) mw.querySelectorAll('[data-clock-value]').forEach(b=>{
-    const v = +b.dataset.clockValue;
-    const pastToday = receiptDay === 0 && (receiptHour * 60 + v < minM);
-    const pastClose = receiptHour >= 20 && v > 0;
-    const off = pastToday || pastClose;
-    const on = v === receiptMinute;
-    b.classList.toggle('on', on); b.classList.toggle('off', off); b.disabled = off;
-    b.setAttribute('aria-selected', String(on));
-    if (on) mw.setAttribute('aria-activedescendant', b.id);
-  });
+  buildReceiptWheels();
   const s=receiptSelection();const rs=document.getElementById('receiptSelected');if(rs)rs.textContent=s.label;
   document.getElementById('receiptTimeError').textContent=s.valid?'':(!todayOpen?'Сегодня время уже недоступно — выберите завтра.':'Выберите время с 10:00 до 20:00.');
 }
-function buildReceiptWheels() {
-  if(receiptWheelsReady)return;receiptWheelsReady=true;
-  const specs=[['receiptHourWheel',Array.from({length:11},(_,i)=>10+i)],['receiptMinuteWheel',Array.from({length:12},(_,i)=>i*5)]];
-  specs.forEach(([id,values])=>{
-    const wheel=document.getElementById(id);
-    wheel.innerHTML=values.map((v,i)=>'<button type="button" role="option" tabindex="-1" id="'+id+'-'+i+'" data-clock-value="'+v+'">'+receiptPad(v)+'</button>').join('');
-    const set=index=>{
-      const i=Math.max(0,Math.min(values.length-1,index));const value=values[i];
-      if(id==='receiptHourWheel'){receiptHour=value;if(receiptHour===20)receiptMinute=0;}
-      else {receiptMinute=value;}
-      const before=receiptDay*1440+receiptHour*60+receiptMinute;
-      receiptNormalize();
-      const after=receiptDay*1440+receiptHour*60+receiptMinute;
-      paintReceiptClock();updateCheckoutTotals();
-      if(after!==before) alignReceiptWheels();
-    };
-    let timer;wheel.addEventListener('scroll',()=>{if(receiptWheelMute)return;clearTimeout(timer);const epoch=receiptEpoch;timer=setTimeout(()=>{if(epoch===receiptEpoch&&receiptMode==='scheduled')set(Math.round(wheel.scrollTop/44));},110);},{passive:true});
-    wheel.querySelectorAll('[data-clock-value]').forEach((b,i)=>b.addEventListener('click',()=>{if(b.disabled)return;set(i);wheel.scrollTo({top:i*44,behavior:'smooth'});}));
-    wheel.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const i=Math.round(wheel.scrollTop/44)+(e.key==='ArrowDown'?1:-1);set(i);wheel.scrollTo({top:Math.max(0,Math.min(values.length-1,i))*44,behavior:'smooth'});});
-    wheel.scrollTop=0;
-  });
+/* в колесе часов на сегодня — только будущие часы, в минутах — только доступные для выбранного часа */
+function receiptHourValues() {
+  if (receiptDay !== 0) return Array.from({length:11},(_,i)=>10+i);
+  const minM = receiptTodayMin();
+  const from = Math.max(10, Math.min(20, Math.floor(minM / 60)));
+  const out = [];
+  for (let h = from; h <= 20; h++) out.push(h);
+  return out;
 }
-function alignReceiptWheels(){clearTimeout(receiptAlignTimer);receiptWheelMute=true;document.getElementById('receiptHourWheel').scrollTop=(receiptHour-10)*44;document.getElementById('receiptMinuteWheel').scrollTop=receiptMinute/5*44;receiptAlignTimer=setTimeout(()=>{receiptWheelMute=false;},150);}
+function receiptMinuteValues() {
+  if (receiptHour >= 20) return [0];
+  const minM = receiptTodayMin();
+  const start = (receiptDay === 0 && receiptHour * 60 < minM) ? (minM % 60) : 0;
+  const out = [];
+  for (let m = start; m < 60; m += 5) out.push(m);
+  return out;
+}
+function receiptQuietWheel() {
+  receiptWheelMute = true;
+  clearTimeout(receiptAlignTimer);
+  receiptAlignTimer = setTimeout(()=>{receiptWheelMute=false;},150);
+}
+function setReceiptValue(id, index) {
+  const values = id === 'receiptHourWheel' ? receiptHourVals : receiptMinVals;
+  if (!values.length) return;
+  const i = Math.max(0, Math.min(values.length - 1, index));
+  const value = values[i];
+  if (id === 'receiptHourWheel') {
+    receiptHour = value;
+    if (receiptHour === 20) receiptMinute = 0;
+  } else {
+    receiptMinute = value;
+  }
+  const before = receiptDay * 1440 + receiptHour * 60 + receiptMinute;
+  receiptNormalize();
+  const after = receiptDay * 1440 + receiptHour * 60 + receiptMinute;
+  paintReceiptClock();
+  updateCheckoutTotals();
+  if (after !== before) alignReceiptWheels();
+}
+function renderReceiptWheel(id, values, active) {
+  const wheel = document.getElementById(id);
+  if (!wheel) return;
+  const prev = id === 'receiptHourWheel' ? receiptHourVals : receiptMinVals;
+  const same = prev.length === values.length && prev.every((v, i) => v === values[i]);
+  if (!same) {
+    if (id === 'receiptHourWheel') receiptHourVals = values.slice();
+    else receiptMinVals = values.slice();
+    wheel.innerHTML = values.map((v, i) => '<button type="button" role="option" tabindex="-1" id="' + id + '-' + i + '" data-clock-value="' + v + '">' + receiptPad(v) + '</button>').join('');
+    wheel.querySelectorAll('[data-clock-value]').forEach((b, i) => {
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        setReceiptValue(id, i);
+        wheel.scrollTo({ top: i * 44, behavior: 'smooth' });
+      });
+    });
+    receiptQuietWheel();
+  }
+  const onIndex = Math.max(0, values.indexOf(active));
+  wheel.querySelectorAll('[data-clock-value]').forEach((b, i) => {
+    const on = i === onIndex;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+    if (on) wheel.setAttribute('aria-activedescendant', b.id);
+  });
+  if (!same) wheel.scrollTop = onIndex * 44;
+}
+function buildReceiptWheels() {
+  if (!receiptWheelsBound) {
+    receiptWheelsBound = true;
+    ['receiptHourWheel', 'receiptMinuteWheel'].forEach(id => {
+      const wheel = document.getElementById(id);
+      if (!wheel) return;
+      let timer;
+      wheel.addEventListener('scroll', () => {
+        if (receiptWheelMute) return;
+        clearTimeout(timer);
+        const epoch = receiptEpoch;
+        timer = setTimeout(() => {
+          if (epoch === receiptEpoch && receiptMode === 'scheduled') setReceiptValue(id, Math.round(wheel.scrollTop / 44));
+        }, 110);
+      }, {passive:true});
+      wheel.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        e.preventDefault();
+        const vals = id === 'receiptHourWheel' ? receiptHourVals : receiptMinVals;
+        if (!vals.length) return;
+        const cur = Math.max(0, Math.min(vals.length - 1, Math.round(wheel.scrollTop / 44)));
+        const next = Math.max(0, Math.min(vals.length - 1, cur + (e.key === 'ArrowDown' ? 1 : -1)));
+        setReceiptValue(id, next);
+        wheel.scrollTo({ top: next * 44, behavior: 'smooth' });
+      });
+    });
+  }
+  renderReceiptWheel('receiptHourWheel', receiptHourValues(), receiptHour);
+  renderReceiptWheel('receiptMinuteWheel', receiptMinuteValues(), receiptMinute);
+}
+function alignReceiptWheels(){
+  clearTimeout(receiptAlignTimer);
+  receiptWheelMute=true;
+  const hw=document.getElementById('receiptHourWheel'), mw=document.getElementById('receiptMinuteWheel');
+  if(hw) hw.scrollTop=Math.max(0,receiptHourVals.indexOf(receiptHour))*44;
+  if(mw) mw.scrollTop=Math.max(0,receiptMinVals.indexOf(receiptMinute))*44;
+  receiptAlignTimer=setTimeout(()=>{receiptWheelMute=false;},150);
+}
 function resetCheckoutExtras() {
   receiptEpoch++;clearTimeout(receiptAlignTimer);receiptWheelMute=false;
   document.getElementById('mixedCash').value='';document.getElementById('mixedTransfer').value='';document.getElementById('mixedPayment').hidden=true;
@@ -8478,7 +8544,7 @@ function resetCheckoutExtras() {
   if (t > RECEIPT_CLOSE_MIN) { receiptDay = 1; receiptHour = 10; receiptMinute = 0; }
   else { receiptDay = 0; receiptHour = Math.floor(t/60); receiptMinute = t%60; }
   receiptNormalize();
-  buildReceiptWheels();paintReceiptClock();
+  paintReceiptClock();alignReceiptWheels();
 }
 document.querySelectorAll('[data-receipt-mode]').forEach(b=>b.addEventListener('click',()=>{receiptMode='scheduled';paintReceiptClock();requestAnimationFrame(alignReceiptWheels);updateCheckoutTotals();}));
 document.querySelectorAll('[data-receipt-day]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;receiptDay=+b.dataset.receiptDay;receiptNormalize();paintReceiptClock();alignReceiptWheels();updateCheckoutTotals();}));
