@@ -4755,6 +4755,7 @@ html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
 @keyframes vtCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes vtAddPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes vtNotifIn{0%{opacity:0;transform:translateX(-22px) scale(.96)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes vtNotifOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-22px) scale(.96)}}
 @keyframes vtSlideFromRight{0%{opacity:0;transform:translateX(34px) scale(.985)}100%{opacity:1;transform:none}}
 @keyframes vtSlideFromLeft{0%{opacity:0;transform:translateX(-34px) scale(.985)}100%{opacity:1;transform:none}}
 @keyframes vtCatNext{0%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
@@ -4762,6 +4763,7 @@ html[data-ui="violet"] .pay-pages i.on{background:var(--vt-on)}
 html[data-ui="violet"] .vt-feed > .vt-new{animation:vtNotifIn .44s cubic-bezier(.22,1.18,.36,1) both}
 html[data-ui="violet"] .vt-feed > .vt-new:nth-child(2){animation-delay:.08s}
 html[data-ui="violet"] .vt-feed > .vt-new:nth-child(3){animation-delay:.16s}
+html[data-ui="violet"] .vt-feed > .vt-leave{animation:vtNotifOut .36s cubic-bezier(.55,0,.75,.25) both;pointer-events:none}
 html[data-ui="violet"] .vt-home.vt-enter-right,html[data-ui="violet"] .vt-catalog.vt-enter-right,html[data-ui="violet"] .screen.active.vt-enter-right{animation:vtSlideFromRight .3s cubic-bezier(.22,1,.36,1) both}
 html[data-ui="violet"] .vt-home.vt-enter-left,html[data-ui="violet"] .vt-catalog.vt-enter-left,html[data-ui="violet"] .screen.active.vt-enter-left{animation:vtSlideFromLeft .3s cubic-bezier(.22,1,.36,1) both}
 html[data-ui="violet"] .vt-grid{transition:transform .24s cubic-bezier(.22,1,.36,1);touch-action:pan-y}
@@ -11054,16 +11056,16 @@ function hvOrderNotifs() {
     const ts = Date.parse(o.statusAt || o.updatedAt || o.createdAt || '') || 0;
     /* только заказы, у которых статус менялся не более 2 дней назад */
     if (!ts || ts < cutoff) return;
-    out.push({ title, text: sub, ts, act: 'orders' });
+    out.push({ key: 'o:' + o.id + ':' + st, title, text: sub, ts, act: 'orders' });
   });
   return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 let hvOpenStacks = {};
 const HV_IC_ORDER = '<svg viewBox="0 0 24 24"><path d="M5.4 8.2h13.2l-1.1 10.6a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8z"/><path d="M9.2 8.2V6.6a2.8 2.8 0 0 1 5.6 0v1.6"/></svg>';
 const HV_IC_NEWS = '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 13h8M8 16h5"/></svg>';
-function hvFeedCardHTML(n, count, cls) {
+function hvFeedCardHTML(n, count, cls, attrs) {
   const time = hvNewsTime(n.ts);
-  return '<div class="vt-feed-card' + (n.act ? ' tap' : '') + (cls ? ' ' + cls : '') + '"' + (n.act ? ' data-vtord="' + esc(n.act) + '" role="button" tabindex="0"' : '') + '>'
+  return '<div class="vt-feed-card' + (n.act ? ' tap' : '') + (cls ? ' ' + cls : '') + '"' + (attrs || '') + (n.act ? ' data-vtord="' + esc(n.act) + '" role="button" tabindex="0"' : '') + '>'
     + '<span class="vt-feed-ic" aria-hidden="true">' + (n.kind === 'order' ? HV_IC_ORDER : HV_IC_NEWS) + '</span>'
     + '<span class="vt-feed-txt"><b>' + esc(n.title) + '</b>'
     + (n.text ? '<span>' + esc(n.text) + '</span>' : '')
@@ -11076,14 +11078,18 @@ function hvFeedCardHTML(n, count, cls) {
 function hvFeedStackHTML(key, items, isNew) {
   if (!items.length) return '';
   const ncls = isNew ? ' vt-new' : '';
-  if (items.length === 1) return hvFeedCardHTML(items[0], 1, ncls);
+  const groupAttr = ' data-vtfeed="' + esc(key) + '"';
+  if (items.length === 1) return hvFeedCardHTML(items[0], 1, ncls, groupAttr);
   const open = !!hvOpenStacks[key];
-  return '<div class="vt-stack' + (open ? ' open' : '') + ncls + '" data-vtstack="' + esc(key) + '">'
+  return '<div class="vt-stack' + (open ? ' open' : '') + ncls + '"' + groupAttr + ' data-vtstack="' + esc(key) + '">'
     + '<div class="vt-stack-front">' + hvFeedCardHTML(items[0], items.length) + '</div>'
     + '<div class="vt-stack-more">' + items.slice(1).map(n => hvFeedCardHTML(n, 1)).join('') + '</div>'
     + '</div>';
 }
 let hvFeedGroupSig = { orders: '', news: '' };
+let hvFeedKeys = { orders: [], news: [] };
+let hvFeedPendingSig = '';
+let hvFeedSwapTimer = 0;
 function hvRenderHome() {
   const feed = document.getElementById('vtFeed');
   if (!feed) return;
@@ -11095,16 +11101,57 @@ function hvRenderHome() {
     greet.textContent = fa ? ('Привет, ' + fa) : 'Рады видеть';
   }
   const orders = hvOrderNotifs().slice(0, 12).map(n => Object.assign({ kind: 'order' }, n));
-  const news = hvNewsList().map(n => ({ kind: 'news', title: n.title, text: n.text, ts: n.ts, act: '' }));
+  const news = hvNewsList().map(n => ({
+    kind: 'news',
+    key: 'n:' + (n.id || (n.title + '|' + n.ts)),
+    title: n.title, text: n.text, ts: n.ts, act: ''
+  }));
   const ordersSig = JSON.stringify(orders), newsSig = JSON.stringify(news);
   const sig = ordersSig + '|' + newsSig;
-  if (feed.dataset.hvSig === sig) return; /* не перерисовываем ленту без изменений: анимация не повторяется */
-  feed.dataset.hvSig = sig;
+  if (feed.dataset.hvSig === sig) {
+    if (hvFeedPendingSig) {
+      clearTimeout(hvFeedSwapTimer); hvFeedSwapTimer = 0; hvFeedPendingSig = '';
+      Array.prototype.forEach.call(feed.children, el => { if (el.classList) el.classList.remove('vt-leave'); });
+    }
+    return;
+  }
+  if (hvFeedPendingSig === sig) return;
   const newOrders = hvFeedGroupSig.orders !== ordersSig;
   const newNews = hvFeedGroupSig.news !== newsSig;
-  hvFeedGroupSig = { orders: ordersSig, news: newsSig };
+  const ordersKeys = orders.map(n => n.key || '');
+  const newsKeys = news.map(n => n.key || '');
+  const removed = hvFeedKeys.orders.some(k => ordersKeys.indexOf(k) < 0) || hvFeedKeys.news.some(k => newsKeys.indexOf(k) < 0);
   const html = hvFeedStackHTML('orders', orders, newOrders) + hvFeedStackHTML('news', news, newNews);
-  feed.innerHTML = html || '<div class="vt-feed-empty">Пока нет уведомлений</div>';
+  const commit = () => {
+    hvFeedSwapTimer = 0;
+    hvFeedPendingSig = '';
+    hvFeedGroupSig = { orders: ordersSig, news: newsSig };
+    hvFeedKeys = { orders: ordersKeys, news: newsKeys };
+    feed.dataset.hvSig = sig;
+    feed.innerHTML = html || '<div class="vt-feed-empty">Пока нет уведомлений</div>';
+  };
+  if (!removed) {
+    clearTimeout(hvFeedSwapTimer);
+    commit();
+    return;
+  }
+  /* уведомление исчезло: сначала плавно уводим его влево, затем показываем новое состояние */
+  hvFeedPendingSig = sig;
+  const oldGroups = {};
+  Array.prototype.forEach.call(feed.children, el => {
+    if (el.dataset && el.dataset.vtfeed) oldGroups[el.dataset.vtfeed] = el;
+  });
+  ['orders', 'news'].forEach(k => {
+    const keys = k === 'orders' ? ordersKeys : newsKeys;
+    const gone = hvFeedKeys[k].some(x => keys.indexOf(x) < 0);
+    const el = oldGroups[k];
+    if (gone && el) {
+      el.classList.remove('vt-new');
+      el.classList.add('vt-leave');
+    }
+  });
+  clearTimeout(hvFeedSwapTimer);
+  hvFeedSwapTimer = setTimeout(commit, 380);
 }
 function vtCatsVisible() {
   return (categories || []).filter(c => c && c.onHome !== false && (products || []).some(p => p && !p.hidden && p.cat === c.key));
